@@ -1,0 +1,23 @@
+# VIMS design
+
+Single-page website for **VIMS design**, a design and marketing agency.
+
+Plain HTML, CSS and JavaScript in one file (`index.html`). No build step, no dependencies. Fonts load from Google Fonts.
+
+## Run locally
+Open `index.html` in a browser.
+
+## Deploy
+Works on any static host: GitHub Pages, Netlify, Cloudflare Pages, Vercel.
+
+## Features
+- Loader counter, custom cursor, magnetic buttons
+- Hero with a cursor-reactive "bending space" grid (click for a ripple)
+- Scroll parallax and word-by-word reveal
+- Count-up stats, story-style work carousel, expanding service panels, process timeline
+- Light/dark theme with a circular reveal transition
+
+## To do before launch
+- Replace the placeholder work cards with real projects
+- Replace the placeholder client names
+- Set the real email (`hello@vimsdesign.com`) and WhatsApp link
