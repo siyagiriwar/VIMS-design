@@ -38,6 +38,38 @@ header p{color:var(--mut);max-width:520px}
 .meta h3{font-size:22px;margin:6px 0 2px}
 .meta span{color:var(--mut);font-size:15px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:50px;background:var(--ink);color:var(--bg);font:500 15px Outfit,sans-serif;border:0;cursor:pointer}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
+.card.feat .meta{padding:clamp(22px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:8px;order:-1}
+.card.feat .meta h3{font-size:clamp(28px,3.6vw,54px);margin:8px 0 2px}
+.card.feat .meta p{color:var(--mut);font-size:16px;max-width:420px;margin-top:10px}
+.vw{margin-top:20px;display:inline-flex;gap:10px;font-weight:500;border-bottom:1px solid var(--acc);padding-bottom:3px;align-self:flex-start;color:var(--ink)!important;font-size:16px!important}
+.mos{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;padding:6px;aspect-ratio:16/10}
+.mos div{overflow:hidden;border-radius:14px}
+.mos div:first-child{grid-row:1/3}
+.mos img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .8s}
+.card.feat:hover .mos img{transform:scale(1.06)}
+#cs{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s}
+#cs.o{transform:none;visibility:visible;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#cx{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,44px);z-index:5;height:46px;padding:0 20px;border-radius:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);color:var(--ink);font:500 14px Outfit,sans-serif;cursor:pointer}
+.cw{padding:clamp(84px,11vh,120px) clamp(16px,4vw,70px) 80px;max-width:1500px;margin:0 auto}
+.cw h2{font:800 clamp(34px,6vw,84px)/1.05 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:14px 0 14px}
+.lead{color:var(--mut);max-width:560px;margin-bottom:40px}
+.col{columns:3;column-gap:14px}
+.col figure{break-inside:avoid;margin:0 0 14px;overflow:hidden;border-radius:16px;cursor:zoom-in;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.col figure.in{opacity:1;transform:none}
+.col img{width:100%;height:auto;display:block;object-fit:cover;object-position:50% 28%;transition:transform .8s}
+.col figure:hover img{transform:scale(1.05)}
+.end{text-align:center;margin-top:50px}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(3,5,25,.95);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;cursor:zoom-out}
+#lb.o{opacity:1;visibility:visible;transition:opacity .4s}
+#lb img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
+#lb span{position:absolute;bottom:18px;color:#fff;font-size:13px;letter-spacing:.2em}
+.lbn{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.lbn[data-d=p]{left:16px}.lbn[data-d=n]{right:16px}
+body.lock{overflow:hidden}
+@media(max-width:900px){.col{columns:2}.card.feat{grid-template-columns:1fr}.card.feat .meta{order:0}}
 </style>
 </head>
 <body>
@@ -54,6 +86,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
   <div class="grid" id="g"></div>
   <footer><span>© 2026 VIMS design</span><a href="index.html#contact">Start a project ↗</a></footer>
 </main>
+<div id="cs" role="dialog" aria-modal="true" aria-label="Project"><button id="cx" aria-label="Close project">Close ✕</button><div class="cw" id="cb"></div></div>
+<div id="lb"><button class="lbn" data-d="p" aria-label="Previous">←</button><img alt=""><button class="lbn" data-d="n" aria-label="Next">→</button><span></span></div>
 <script>
 /* ============ ADD YOUR PROJECTS HERE ============
    cat   = category (filter buttons are made from these automatically)
@@ -61,7 +95,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
    img   = optional image path, e.g. 'work/project-1.jpg'  (leave '' for the colour tile)
    url   = optional link to a case study / live site / Behance ('' = not clickable)
    Keep the same cat spelling to group projects together.                          */
+const LFW=[["01", "Model in a yellow cap and printed jacket backstage"], ["02", "Three models in fedora hats and tailored suits"], ["03", "Two models in glasses looking back over their shoulders"], ["04", "Models in pale blue and grey tailoring"], ["05", "Model holding a beaded gold fringe bag"], ["06", "Model in a black knit backless dress"], ["07", "Model with a beaded fringe veil and striped shirt"], ["08", "Model in a plaid quilted coat"], ["09", "Model in a blue and cream jacket"], ["10", "Model in pink sunglasses and a red and pink dress"], ["11", "Model in a pink bow sleeve and sunglasses"], ["12", "Two models in striped outfits"], ["13", "Model in a floral beaded jacket and cat-eye sunglasses"], ["14", "Model in a floral beaded jacket calling out"], ["15", "Model in red striped shirts with white sunglasses"], ["16", "Model in a crochet mesh top"], ["17", "Model biting a small pink bag"], ["18", "Model carrying a patched tote bag"], ["19", "Model in a floral jacket against a pink curtain"]];
 const P=[
+ {cat:'Photography',title:'Lakmé Fashion Week ’26',client:'19 frames · Backstage & portraits',img:'',url:'',photos:1,mos:['13','02','11','05','19'],blurb:'A collage of photographs from Lakmé Fashion Week ’26.'},
  {cat:'Brand identity',title:'Identity system',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#1d4fff,#0a0f4a)',mark:'Aa'},
  {cat:'UI / UX',title:'App interface',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#00c2ff,#0d1560)',mark:'UI'},
  {cat:'Illustration',title:'Editorial series',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#ff7a59,#3a0f4a)',mark:'✦'},
@@ -73,6 +109,7 @@ const g=document.getElementById('g'),f=document.getElementById('f');
 function draw(c){
   g.innerHTML='';
   P.filter(p=>c==='All'||p.cat===c).forEach(p=>{
+    if(p.photos){g.append(feat(p));return}
     const e=document.createElement(p.url?'a':'div');e.className='card';
     if(p.url){e.href=p.url;e.target='_blank';e.rel='noopener'}
     const pic=document.createElement('div');pic.className='pic'+(p.img?' has':'');
@@ -90,6 +127,23 @@ function draw(c){
   f.append(b);
 });
 draw('All');
+/* ---- featured photo project + collage viewer ---- */
+const cs=document.getElementById('cs'),cb=document.getElementById('cb'),lb=document.getElementById('lb'),RAT=['2/3','1/1','3/4','2/3','4/5','2/3','1/1','3/4'];let li=0;
+function feat(p){const e=document.createElement('button');e.type='button';e.className='card feat';
+ e.innerHTML=`<div class="mos">${p.mos.map(i=>`<div><img src="assets/lfw26/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">View the collage ↗</span></div>`;
+ e.onclick=()=>openCase(p);return e}
+function closeCase(){cs.classList.remove('o');document.body.classList.remove('lock')}
+function openCase(p){if(!cb.dataset.b){cb.dataset.b=1;
+ cb.innerHTML=`<div class="eyebrow">${p.cat} · ${LFW.length} frames</div><h2>${p.title}</h2><p class="lead">${p.blurb}</p><div class="col">${LFW.map((x,i)=>`<figure data-i="${i}"><img src="assets/lfw26/${x[0]}.webp" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${RAT[i%RAT.length]}"></figure>`).join('')}</div><div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
+ document.getElementById('cb2').onclick=closeCase;
+ const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
+ cb.querySelectorAll('figure').forEach(f=>io?io.observe(f):f.classList.add('in'))}
+ cs.classList.add('o');document.body.classList.add('lock');cs.scrollTop=0}
+function showLb(i){li=(i+LFW.length)%LFW.length;const m=lb.querySelector('img');m.src='assets/lfw26/'+LFW[li][0]+'-lg.webp';m.alt=LFW[li][1];lb.querySelector('span').textContent=(li+1)+' / '+LFW.length}
+cb.addEventListener('click',e=>{const f=e.target.closest('figure[data-i]');if(f){showLb(+f.dataset.i);lb.classList.add('o')}});
+lb.addEventListener('click',e=>{const b=e.target.closest('.lbn');if(b){showLb(li+(b.dataset.d==='p'?-1:1));return}lb.classList.remove('o')});
+document.getElementById('cx').onclick=closeCase;
+addEventListener('keydown',e=>{const o=lb.classList.contains('o');if(e.key==='Escape'){o?lb.classList.remove('o'):closeCase()}if(o&&e.key==='ArrowRight')showLb(li+1);if(o&&e.key==='ArrowLeft')showLb(li-1)});
 const R=document.documentElement;
 document.getElementById('tg').onclick=()=>{R.dataset.theme=R.dataset.theme==='light'?'dark':'light'};
 </script>
