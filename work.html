@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work — VIMS design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b36;--bg2:#0d1560;--ink:#fff;--mut:#a9b2de;--acc:#5cb8ff;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.14);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f1f4ff;--bg2:#dbe4ff;--ink:#0a1040;--mut:#4a547f;--acc:#1f5fff;--card:rgba(10,16,64,.05);--line:rgba(10,16,64,.15);color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(120% 60% at 85% 0,var(--bg2),var(--bg) 60%) no-repeat,var(--bg);color:var(--ink);font:300 17px/1.6 Outfit,system-ui,sans-serif;min-height:100vh;transition:background .4s,color .4s}
+h1,h3,.logo{font-family:"Plus Jakarta Sans",Outfit,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+a{color:inherit;text-decoration:none}.acc{color:var(--acc)}
+.wrap{padding:0 clamp(20px,5vw,90px)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,3vw,44px)}
+.logo{font-size:24px}
+.nr{display:flex;gap:18px;align-items:center}
+.back{font-weight:400;border-bottom:1px solid var(--acc);padding-bottom:2px}
+.tg{width:54px;height:30px;border-radius:30px;border:1px solid var(--line);background:var(--card);position:relative;cursor:pointer}
+.tg i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform .4s}
+:root[data-theme="light"] .tg i{transform:translateX(24px)}
+header{padding:clamp(40px,7vw,90px) 0 30px}
+h1{font-size:clamp(44px,8vw,110px);margin-bottom:18px}
+header p{color:var(--mut);max-width:520px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 40px}
+.filters button{font:400 15px Outfit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:40px;padding:9px 20px;cursor:pointer;transition:background .25s,border-color .25s}
+.filters button:hover{border-color:var(--acc)}
+.filters button.on{background:var(--acc);border-color:var(--acc);color:#070b36}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding-bottom:110px}
+.card{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--acc)}
+.pic{aspect-ratio:4/5;display:grid;place-items:center;font:800 clamp(56px,9vw,96px) "Plus Jakarta Sans";color:rgba(255,255,255,.85);background-size:cover;background-position:center}
+.pic.has{color:transparent}
+.meta{padding:18px 20px 22px}
+.meta small{color:var(--acc);font-weight:500;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.meta h3{font-size:22px;margin:6px 0 2px}
+.meta span{color:var(--mut);font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">VIMS<span class="acc">.</span></a>
+  <div class="nr"><a href="index.html#work" class="back">← Back to home</a><button class="tg" id="tg" aria-label="Toggle theme"><i></i></button></div>
+</nav>
+<main class="wrap">
+  <header>
+    <h1>All our <span class="acc">work.</span></h1>
+    <p>Every project in one place. Filter by discipline, or just scroll.</p>
+    <div class="filters" id="f"></div>
+  </header>
+  <div class="grid" id="g"></div>
+  <footer><span>© 2026 VIMS design</span><a href="index.html#contact">Start a project ↗</a></footer>
+</main>
+<script>
+/* ============ ADD YOUR PROJECTS HERE ============
+   cat   = category (filter buttons are made from these automatically)
+   title = project name,  client = client / brand name
+   img   = optional image path, e.g. 'work/project-1.jpg'  (leave '' for the colour tile)
+   url   = optional link to a case study / live site / Behance ('' = not clickable)
+   Keep the same cat spelling to group projects together.                          */
+const P=[
+ {cat:'Brand identity',title:'Identity system',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#1d4fff,#0a0f4a)',mark:'Aa'},
+ {cat:'UI / UX',title:'App interface',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#00c2ff,#0d1560)',mark:'UI'},
+ {cat:'Illustration',title:'Editorial series',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#ff7a59,#3a0f4a)',mark:'✦'},
+ {cat:'Photography',title:'Campaign shoot',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#6a5cff,#0a1040)',mark:'◐'},
+ {cat:'Wearables',title:'Wearable interface',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#2de2b3,#08305a)',mark:'◎'},
+ {cat:'Social',title:'Launch content',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#ffd166,#7a1f5c)',mark:'↗'}
+];
+const g=document.getElementById('g'),f=document.getElementById('f');
+function draw(c){
+  g.innerHTML='';
+  P.filter(p=>c==='All'||p.cat===c).forEach(p=>{
+    const e=document.createElement(p.url?'a':'div');e.className='card';
+    if(p.url){e.href=p.url;e.target='_blank';e.rel='noopener'}
+    const pic=document.createElement('div');pic.className='pic'+(p.img?' has':'');
+    pic.style.backgroundImage=p.img?`url("${p.img}")`:p.grad;pic.textContent=p.mark||'';
+    const m=document.createElement('div');m.className='meta';
+    const s=document.createElement('small');s.textContent=p.cat;
+    const h=document.createElement('h3');h.textContent=p.title;
+    const sp=document.createElement('span');sp.textContent=p.client;
+    m.append(s,h,sp);e.append(pic,m);g.append(e);
+  });
+}
+['All',...new Set(P.map(p=>p.cat))].forEach((c,i)=>{
+  const b=document.createElement('button');b.textContent=c;if(!i)b.className='on';
+  b.onclick=()=>{f.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(c)};
+  f.append(b);
+});
+draw('All');
+const R=document.documentElement;
+document.getElementById('tg').onclick=()=>{R.dataset.theme=R.dataset.theme==='light'?'dark':'light'};
+</script>
+</body>
+</html>
