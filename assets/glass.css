@@ -1,0 +1,60 @@
+/* VIMS glass layer: Apple-style glass surfaces + micro-interactions.
+   Loaded after each page's own CSS (index.html, work.html). Remove the <link> to switch it off. */
+:root{--gl-bg:rgba(255,255,255,.07);--gl-bg2:rgba(255,255,255,.13);--gl-bd:rgba(255,255,255,.2);
+--gl-hi:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.04);
+--gl-sh:0 14px 44px rgba(2,5,40,.38);--gl-blur:blur(22px) saturate(180%);--glow:rgba(255,255,255,.16);
+--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="light"]{--gl-bg:rgba(255,255,255,.55);--gl-bg2:rgba(255,255,255,.8);--gl-bd:rgba(255,255,255,.9);
+--gl-hi:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(10,16,64,.05),0 0 0 1px rgba(10,16,64,.05);
+--gl-sh:0 14px 44px rgba(31,95,255,.16);--glow:rgba(255,255,255,.75)}
+
+/* ambient light behind the glass, so there is something to refract */
+html::before,html::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:64vmax;height:64vmax;border-radius:50%;will-change:transform}
+html::before{left:-18vmax;top:-14vmax;background:radial-gradient(circle,rgba(31,95,255,.55),transparent 66%);animation:orbA 28s ease-in-out infinite alternate}
+html::after{right:-22vmax;bottom:-24vmax;background:radial-gradient(circle,rgba(122,77,255,.42),transparent 66%);animation:orbB 34s ease-in-out infinite alternate}
+:root[data-theme="light"] html::before,:root[data-theme="light"] html::after{opacity:.45}
+@keyframes orbA{to{transform:translate3d(14vmax,10vmax,0) scale(1.1)}}
+@keyframes orbB{to{transform:translate3d(-12vmax,-8vmax,0) scale(1.15)}}
+
+/* glass surfaces */
+nav.s{background:color-mix(in srgb,var(--bg) 40%,transparent);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);box-shadow:var(--gl-hi),0 1px 0 var(--gl-bd)}
+.st,.card,.fc figure,.btn.ghost,.tg,.ar button,.filters button:not(.on),#cx,.lbn,.wa{
+background:var(--gl-bg);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-color:var(--gl-bd);box-shadow:var(--gl-hi),var(--gl-sh)}
+.btn.ghost,.tg,.ar button,.filters button,#cx,.lbn{box-shadow:var(--gl-hi),0 6px 22px rgba(2,5,40,.22)}
+.pn,.chips span{border-color:var(--gl-bd);box-shadow:var(--gl-hi),var(--gl-sh)}
+.btn:not(.ghost){box-shadow:0 8px 30px rgba(31,95,255,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+#mm{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%)}
+#founders{background:color-mix(in srgb,var(--bg) 76%,transparent);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%)}
+#lb{background:rgba(3,5,25,.62);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
+#lb img{box-shadow:0 30px 90px rgba(0,0,0,.55);border-radius:14px}
+.card:hover,.st:hover{border-color:var(--acc)}
+@media(max-width:700px){.st,.card,.fc figure{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}}
+
+/* work page nav becomes a sticky glass bar */
+nav:has(.back){position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 42%,transparent);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);box-shadow:var(--gl-hi),0 1px 0 var(--gl-bd)}
+.card,.st,.pn,.fc figure,.chips span{position:relative}
+.card::after,.st::after,.pn::after,.fc figure::after,.chips span::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .45s;
+background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 58%)}
+.card:hover::after,.st:hover::after,.pn:hover::after,.fc figure:hover::after,.chips span:hover::after{opacity:1}
+
+/* springy micro-interactions (uses the individual `scale` property so it stacks with existing transforms) */
+.btn,.tg,.ar button,.filters button,#cx,.lbn,.wa,.fbk,.links a{transition:scale .55s var(--spring),background .3s,border-color .3s,box-shadow .3s,color .3s,transform .3s}
+.btn:hover,.ar button:hover,.filters button:hover,#cx:hover,.lbn:hover,.wa:hover{scale:1.05}
+.tg:hover{scale:1.06}
+.btn:active,.tg:active,.ar button:active,.filters button:active,#cx:active,.lbn:active,.wa:active{scale:.93;transition-duration:.12s}
+.card:active,.st:active{scale:.985;transition:scale .15s}
+.card,.st{transition:transform .5s var(--ease),border-color .35s,scale .5s var(--spring),opacity .8s}
+@media(hover:hover) and (pointer:fine){
+.card:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.st:hover{transform:perspective(900px) translateY(-10px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.fc figure{transition:transform .5s var(--ease)}
+.fc:hover figure{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}
+
+/* blur-in on reveal, soft page fade between pages */
+@keyframes blurin{from{filter:blur(9px)}}
+.rv.in,.col figure.in{animation:blurin .9s var(--ease) backwards}
+@keyframes pgin{from{opacity:0}}
+body{animation:pgin .55s var(--ease) backwards}
+html.leaving body{opacity:0;transition:opacity .26s ease}
+@media(prefers-reduced-motion:reduce){html::before,html::after{animation:none}.rv.in,.col figure.in,body{animation:none}
+.btn,.tg,.ar button,.filters button,#cx,.lbn,.wa,.card,.st{transition:none}.card:hover,.st:hover{transform:none}}
