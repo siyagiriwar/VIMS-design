@@ -23,8 +23,16 @@ section{padding:clamp(70px,11vw,150px) 0;position:relative}
 /* loader */
 #ld{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
 #ld.go{transform:translateY(-100%)}
-#ld b{font:800 clamp(60px,14vw,180px) "Plus Jakarta Sans";letter-spacing:-.03em}
-#ld small{display:block;text-align:center;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--mut)}
+#ld .lw{display:grid;justify-items:center;gap:24px}
+#lgo{width:58px;height:auto;overflow:visible}
+#lgo .lo{fill:none;stroke:var(--acc);stroke-width:9;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:lodraw .95s cubic-bezier(.6,0,.2,1) .1s forwards,lofade .45s ease 1.05s forwards}
+#lgo .lf{fill:var(--ink);opacity:0;transform-origin:50% 60%;animation:lofill .6s cubic-bezier(.2,.8,.2,1) .8s forwards;filter:drop-shadow(0 0 14px rgba(92,184,255,.4))}
+@keyframes lodraw{to{stroke-dashoffset:0}}
+@keyframes lofade{to{opacity:0}}
+@keyframes lofill{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+.lbar{width:104px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:inherit}
+@media(prefers-reduced-motion:reduce){#lgo .lf{opacity:1}#lgo .lo{display:none}}
 /* cursor */
 #cd,#cr{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;display:none}
 #cd{width:7px;height:7px;background:var(--ink);margin:-3.5px}
@@ -317,7 +325,7 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 <script defer src="assets/glass.js?v=2"></script>
 </head>
 <body>
-<div id="ld"><div><b id="lc">000</b><small>Loading the studio</small></div></div>
+<div id="ld"><div class="lw"><svg id="lgo" viewBox="0 0 641 529" aria-hidden="true"><path class="lo" pathLength="1" d="M640 78L640 0L594 0L547 0L538 0L528 0L516 6Q505 13 497 18Q489 23 478 34Q467 45 463 52Q459 59 456 66Q454 73 448 102Q442 130 438 160Q433 190 428 240Q423 291 420 308Q418 324 415 330Q412 337 408 342Q403 346 400 348Q398 349 392 350Q387 352 381 352Q375 351 372 350Q368 348 364 344Q360 341 358 338Q356 334 327 207Q298 80 294 71Q290 62 286 57Q283 52 276 45Q270 38 262 32Q254 25 246 20Q238 15 229 11Q220 7 210 4L201 0L180 0L159 0L158 0L158 0L98 0L38 0L38 0L37 0L18 0L0 0L0 31L0 62L4 64Q7 67 14 74Q21 81 32 94Q42 107 50 120Q59 133 70 153Q80 173 89 195Q98 217 143 342Q188 467 198 492Q209 517 212 520Q215 524 226 526Q236 527 260 527Q283 527 284 528Q284 528 341 528Q398 527 398 526Q399 526 408 526Q418 526 422 523Q426 520 431 512Q436 503 441 491Q446 479 456 450Q467 420 484 378Q501 336 508 318Q514 299 532 261Q549 223 554 215Q560 207 568 199Q577 191 584 186Q592 181 616 168L640 155L640 78Z"/><path class="lf" d="M640 78L640 0L594 0L547 0L538 0L528 0L516 6Q505 13 497 18Q489 23 478 34Q467 45 463 52Q459 59 456 66Q454 73 448 102Q442 130 438 160Q433 190 428 240Q423 291 420 308Q418 324 415 330Q412 337 408 342Q403 346 400 348Q398 349 392 350Q387 352 381 352Q375 351 372 350Q368 348 364 344Q360 341 358 338Q356 334 327 207Q298 80 294 71Q290 62 286 57Q283 52 276 45Q270 38 262 32Q254 25 246 20Q238 15 229 11Q220 7 210 4L201 0L180 0L159 0L158 0L158 0L98 0L38 0L38 0L37 0L18 0L0 0L0 31L0 62L4 64Q7 67 14 74Q21 81 32 94Q42 107 50 120Q59 133 70 153Q80 173 89 195Q98 217 143 342Q188 467 198 492Q209 517 212 520Q215 524 226 526Q236 527 260 527Q283 527 284 528Q284 528 341 528Q398 527 398 526Q399 526 408 526Q418 526 422 523Q426 520 431 512Q436 503 441 491Q446 479 456 450Q467 420 484 378Q501 336 508 318Q514 299 532 261Q549 223 554 215Q560 207 568 199Q577 191 584 186Q592 181 616 168L640 155L640 78Z"/></svg><div class="lbar"><i id="lfill"></i></div></div></div>
 <div id="cd"></div><div id="cr"></div>
 
 <nav id="nav">
@@ -408,7 +416,8 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 <script>
 const $=s=>document.querySelector(s),R=document.documentElement;
 /* loader */
-let c=0;const lc=$('#lc'),iv=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(iv);setTimeout(()=>{$('#ld').classList.add('go');$('#ht').classList.add('in')},250)}lc.textContent=String(c).padStart(3,'0')},40);
+const lf=$('#lfill'),t0=performance.now();let fin=0;const done=()=>{if(fin++)return;Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>{$('#ld').classList.add('go');$('#ht').classList.add('in')},220))};
+(function fr(t){const k=Math.min(1,(t-t0)/1800);lf.style.width=(100*(1-Math.pow(1-k,3)))+'%';k<1?requestAnimationFrame(fr):done()})(t0);
 /* hero title: letter reveal */
 $('#ht').innerHTML=['VIMS','design'].map((w,i)=>`<span class="mask">${[...w].map((l,j)=>`<span class="ch" style="transition-delay:${(i*4+j)*70}ms">${l}</span>`).join('')}</span>`).join(' ');
 /* topo lines */
