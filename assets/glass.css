@@ -58,3 +58,29 @@ body{animation:pgin .55s var(--ease) backwards}
 html.leaving body{opacity:0;transition:opacity .26s ease}
 @media(prefers-reduced-motion:reduce){html::before,html::after{animation:none}.rv.in,.col figure.in,body{animation:none}
 .btn,.tg,.ar button,.filters button,#cx,.lbn,.wa,.card,.st{transition:none}.card:hover,.st:hover{transform:none}}
+
+/* nav: current page + links on the work page */
+.links a[aria-current]{color:var(--acc)}
+nav:has(.back) .links{display:flex;gap:clamp(18px,2.4vw,34px);font-size:15px}
+nav:has(.back) .links a{color:var(--ink);transition:color .3s}
+nav:has(.back) .links a:hover{color:var(--acc)}
+@media(max-width:800px){nav:has(.back) .links{display:none}}
+
+/* inner pages (services / about / contact) */
+#reach{padding-top:clamp(110px,14vw,170px)}
+#team{padding-top:clamp(30px,5vw,70px)}
+.cg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);margin-top:clamp(30px,5vw,56px);align-items:start}
+.cfm{display:grid;gap:18px}
+.cfm label{display:grid;gap:8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cfm input,.cfm textarea{font:400 17px/1.4 Outfit,sans-serif;color:var(--ink);background:var(--gl-bg);border:1px solid var(--gl-bd);border-radius:18px;padding:16px 18px;outline:0;box-shadow:var(--gl-hi);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);transition:border-color .3s,box-shadow .3s;text-transform:none;letter-spacing:0;resize:vertical}
+.cfm input:focus,.cfm textarea:focus{border-color:var(--acc);box-shadow:var(--gl-hi),0 0 0 4px rgba(92,184,255,.18)}
+.cfm .btn{justify-self:start;margin-top:6px}
+.cc{display:grid;gap:16px}
+.cc a{display:block;padding:22px 24px;border:1px solid var(--gl-bd);border-radius:22px;background:var(--gl-bg);box-shadow:var(--gl-hi),var(--gl-sh);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);font:800 clamp(18px,2vw,24px)/1.2 "Plus Jakarta Sans",sans-serif;transition:border-color .3s,scale .5s var(--spring)}
+.cc a small{display:block;font:400 12px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.cc a:hover{border-color:var(--acc);scale:1.02}
+@media(max-width:800px){.cg{grid-template-columns:1fr}}
+
+/* mobile fixes: stat lines no longer cut through the numbers, no custom cursor on touch, room for the WhatsApp button */
+@media(max-width:800px){.stat{padding:24px 0 30px}.stat b{line-height:.95;padding-bottom:6px}#about{padding-bottom:110px}}
+@media(hover:none),(pointer:coarse){#cd,#cr{display:none!important}}

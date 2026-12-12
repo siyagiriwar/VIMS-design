@@ -19,3 +19,6 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 let u;try{u=new URL(a.href,location.href)}catch(_){return}if(u.origin!==location.origin||u.pathname===location.pathname||reduce)return;
 e.preventDefault();document.documentElement.classList.add('leaving');setTimeout(()=>{location.href=a.href},260)});
 addEventListener('pageshow',()=>document.documentElement.classList.remove('leaving'))})();
+/* remember light/dark choice across pages */
+(()=>{const R=document.documentElement;try{const t=localStorage.getItem('vims-theme');if(t&&R.dataset.theme!==t)R.dataset.theme=t;
+new MutationObserver(()=>{try{localStorage.setItem('vims-theme',R.dataset.theme||'dark')}catch(e){}}).observe(R,{attributes:true,attributeFilter:['data-theme']})}catch(e){}})();
