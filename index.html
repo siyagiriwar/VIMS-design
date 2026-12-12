@@ -85,10 +85,10 @@ nav .tg.sp i:after{animation:sp .7s cubic-bezier(.2,.9,.3,1.2)}
 .hf s{display:inline-block;width:60px;height:1px;background:var(--ink);margin-left:12px;vertical-align:middle;text-decoration:none;animation:ln 2s infinite}
 @keyframes ln{50%{transform:scaleX(.2);transform-origin:left}}
 /* marquee */
-.mq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.mq{overflow:hidden;background:#fff;color:#1f5fff;border-block:1px solid rgba(10,16,64,.12);padding:18px 0;white-space:nowrap}
 .mq div{display:inline-flex;gap:40px;animation:mq 30s linear infinite;font:800 clamp(22px,3vw,40px) "Plus Jakarta Sans";letter-spacing:-.03em;text-transform:uppercase}
 .mq:hover div{animation-play-state:paused}
-.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--ink)}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px #1f5fff}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* about */
 #st{font-size:clamp(24px,min(3vw,5.4vh),46px);line-height:1.15;margin:20px 0 44px;max-width:1300px}
