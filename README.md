@@ -16,6 +16,8 @@ Works on any static host: GitHub Pages, Netlify, Cloudflare Pages, Vercel.
 - Scroll parallax and word-by-word reveal
 - Count-up stats, story-style work carousel, expanding service panels, process timeline
 - Light/dark theme with a circular reveal transition
+- Brand layer (`assets/brand.css`, `assets/brand/`): VIMS DESIGN logo and favicon, V-pattern family from the brand book (used in a few places only), lime spark used sparingly
+- About page: philosophy, vision, mission, purpose, aim, positioning, values, personality, commitment and founders (linked from the About dropdown in the nav)
 
 ## To do before launch
 - Replace the placeholder work cards with real projects
