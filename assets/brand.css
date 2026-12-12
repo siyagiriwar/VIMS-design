@@ -3,6 +3,18 @@
    Loaded last on every page. Patterns live in assets/brand/. Lime is used sparingly: one highlight per layout. */
 :root{--lime:#B7EF32;--navy:#070B36;--blue:#1F5FFF;--sky:#5CB8FF;--peri:#DBE4FF}
 html{scroll-padding-top:90px}
+/* ---------- calmer palette: deeper navy, less saturation (overrides page :root values) ---------- */
+html:root{--bg:#05071a;--bg2:#0b0f2c;--mut:#9399b6;--acc:#86aee0;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.1)}
+html:root[data-theme="light"]{--bg:#f3f4f8;--bg2:#e3e6ef;--ink:#0a0f33;--mut:#545a77;--acc:#2a46a8;--card:rgba(10,15,51,.04);--line:rgba(10,15,51,.12)}
+html::before{background:radial-gradient(circle,rgba(38,58,140,.22),transparent 66%)}
+html::after{background:radial-gradient(circle,rgba(52,48,110,.14),transparent 66%)}
+html[data-theme="light"]::before{background:radial-gradient(circle,rgba(42,70,168,.1),transparent 66%)}
+html[data-theme="light"]::after{background:radial-gradient(circle,rgba(70,60,140,.06),transparent 66%)}
+.btn:not(.ghost){box-shadow:0 8px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+.mq{color:#0a0f33}.mq span:nth-child(even){-webkit-text-stroke:1px #0a0f33}
+.mq.b2{background:var(--bg2);color:var(--ink);border-block:1px solid var(--line)}
+.mq.b2 span:nth-child(even){-webkit-text-stroke:1px var(--ink)}
+
 
 /* ---------- logo: the VIMS DESIGN lockup (2026 update), coloured by the theme ---------- */
 nav .logo,footer .logo{display:block;height:36px;aspect-ratio:1120/369;font-size:0!important;line-height:0;color:transparent!important;
