@@ -329,7 +329,7 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
   <canvas id="bend" aria-hidden="true"></canvas>
   <h1 id="ht" aria-label="VIMS design"></h1>
   <p>We design brands people<span id="rot"><span>remember.</span><span>talk about.</span><span>fall for.</span></span></p>
-  <div class="hb"><a href="#contact" class="btn mag">Start a project <b>↗</b></a><a href="#work" class="btn ghost mag">See the work <b>↗</b></a></div>
+  <div class="hb"><a href="#contact" class="btn mag">Start a project <b>↗</b></a><a href="work.html" class="btn ghost mag">See the work <b>↗</b></a></div>
   <div class="hf"><span>Design & marketing agency</span><span>Scroll<s></s></span><span>New Delhi</span></div>
 </header>
 
@@ -418,7 +418,7 @@ hero.addEventListener('mouseleave',()=>{tx=ty=-999});
 hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();rip.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()})});
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
 function P(i,j,t){let px=i*G,py=j*G;const wv=Math.sin(px*.012+t*.0006)*Math.cos(py*.012+t*.0005)*5;px+=wv;py+=wv;
-if(mx>-500){const dx=mx-px,dy=my-py,d2=dx*dx+dy*dy,f=Math.exp(-d2/(2*150*150)),d=Math.sqrt(d2)||1;const K=touch?22:55;px+=dx/d*f*K;py+=dy/d*f*K}
+if(mx>-500){const dx=mx-px,dy=my-py,d2=dx*dx+dy*dy,f=Math.exp(-d2/(2*150*150)),d=Math.sqrt(d2)||1;const K=touch?.3:.55;px+=dx*f*K;py+=dy*f*K}
 for(const r of rip){const age=(t-r.t)/1000,dx=px-r.x,dy=py-r.y,d=Math.sqrt(dx*dx+dy*dy)||1,front=age*420,k=Math.exp(-Math.pow((d-front)/70,2))*Math.exp(-age*1.4)*38;px+=dx/d*k;py+=dy/d*k}
 return[px,py]}
 function fr(t){requestAnimationFrame(fr);if(!vis)return;rip=rip.filter(r=>t-r.t<2800);
