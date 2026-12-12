@@ -26,6 +26,16 @@ footer .logo{height:52px}
 mark.lime{white-space:nowrap;background:var(--lime);color:#070B36;padding:0 .22em;border-radius:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #cta h2 .acc{background:linear-gradient(var(--lime),var(--lime)) left 98%/100% .065em no-repeat;padding-bottom:.04em}
 
+/* hero "See the work": lime outline, fills lime on hover */
+.hb .btn.ghost{border:1.5px solid var(--lime);transition:background .35s,color .35s,border-color .35s}
+.hb .btn.ghost b{color:var(--lime);transition:color .35s}
+.hb .btn.ghost:hover{background:var(--lime);color:#070B36}
+.hb .btn.ghost:hover b{color:#070B36}
+:root[data-theme="light"] .hb .btn.ghost{border-color:#8CC21E}
+:root[data-theme="light"] .hb .btn.ghost b{color:#6E9E14}
+:root[data-theme="light"] .hb .btn.ghost:hover{background:var(--lime);border-color:var(--lime)}
+:root[data-theme="light"] .hb .btn.ghost:hover b{color:#070B36}
+
 /* ---------- patterns, used in a few places only ---------- */
 /* services panels: a different V pattern per panel, only when the panel is open */
 .pn:after{content:"";position:absolute;inset:0;pointer-events:none;background:url(brand/p-wave.svg) center/cover no-repeat;opacity:0;transition:opacity .9s;
