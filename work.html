@@ -146,6 +146,27 @@ body.lock{overflow:hidden}
 .card.feat .mos.ux{grid-template-rows:1fr}
 .card:not(.feat) .pic{aspect-ratio:16/10;flex:1}
 @media(max-width:820px){.grid{grid-template-columns:1fr}}
+
+/* ---- Fanblade case study ---- */
+.fb-bd{margin:0 0 14px}.fb-bd img,.fb-bd video{cursor:zoom-in}.fb-bd video{cursor:default;aspect-ratio:16/9;object-fit:cover}
+.fb-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:stretch}.fb-col .fb-bd{margin:0}
+.fb-sw{grid-template-columns:repeat(4,1fr)}
+.fb-note{color:var(--mut);font-size:14px;margin:0}
+.fb-looks{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.fb-looks li{padding:16px 16px 0 0;font-size:14px;color:var(--mut)}.fb-looks b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:4px}
+.fb-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fb-two .fb-bd{margin:0}
+.fb-two+.bk-cap{margin:10px 0 14px}
+.fb-lead{color:var(--mut);max-width:620px;margin:-6px 0 26px}
+.fb-look{margin-bottom:34px}.fb-look h4{font:800 20px "Plus Jakarta Sans",sans-serif;margin:0 0 14px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.fb-look h4 span{font:400 14px Outfit,sans-serif;color:var(--mut)}
+.fb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.fb-grid.c3{grid-template-columns:repeat(3,1fr);max-width:78%}
+.fb-grid figure{margin:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#efece6;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.fb-grid figure.in{opacity:1;transform:none}
+.fb-grid img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;transition:transform .8s}.fb-grid figure:hover img{transform:scale(1.04)}
+.fb-scroll{max-height:80vh;overflow:auto;border-radius:18px;border:1px solid var(--line);overscroll-behavior:contain}.fb-scroll .fb-bd{margin:0}.fb-scroll img{border-radius:0}
+.end .btn{margin:0 6px}
+@media(max-width:900px){.fb-col,.fb-two{grid-template-columns:1fr}.fb-looks{grid-template-columns:1fr 1fr}.fb-grid,.fb-grid.c3{grid-template-columns:repeat(3,1fr);max-width:none}}
+@media(max-width:600px){.fb-grid,.fb-grid.c3{grid-template-columns:1fr 1fr}.fb-looks{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
 <link rel="stylesheet" href="assets/type.css?v=3">
@@ -182,8 +203,13 @@ const MFW=[["01", "Model in a white shirt with black patches and a polka dot sca
 const BRCH=[["01", "BRCH. logo on a burgundy cover over the shop interior"], ["02", "Logo concept: the sando motif sits inside the letter B"], ["03", "BRCH. wordmark in black and white on sando-pattern backgrounds"], ["04", "Multi-coloured BRCH. wordmark in cherry rose and midnight violet"], ["05", "Stacked BRCH. emblem in black and white on pattern backgrounds"], ["06", "Colour palette: crimson violet, lemon chiffon, midnight violet, honey bronze, cherry rose, coffee bean"], ["07", "Sando, burger and fries pattern in four colourways"], ["08", "Pattern printed on burgundy wrapping paper around a burger"], ["09", "Brioche display typeface, uppercase letters and numbers"], ["10", "Instagram profile mockup with the emblem as the profile picture"], ["11", "Burgundy and cream paper bags with the logo and Made to be craved line"], ["12", "Seal stickers in burgundy, coffee and cherry with the sando icon"], ["13", "Sando box dieline with the wordmark and character illustrations"], ["14", "Cream napkins with the BRCH. logo and sando icon"], ["15", "Character system: Waiting, It’s mine and Yummy illustrations"], ["18", "Burger box and sando box dielines in honey and coffee colourways with the wordmark and characters"], ["16", "Sando box mockups: BRCH. wordmark, character illustrations, checker band, dieline and a tray with burger and fries", "1201/800"], ["17", "Burger box mockups: burgundy box with the BRCH. wordmark and pronunciation, open box with burger, and the follow us lid", "1201/800"], ["19", "Brand guidelines: cream bag front, back and inside with the BRCH. logo, Made to be craved. line and sando pattern", "1393/710"], ["20", "Brand guidelines: randomising burger, sando and fries bag prints in burgundy and cream", "1393/710"]];
 const LFW=[["01", "Model in a yellow cap and printed jacket backstage"], ["02", "Three models in fedora hats and tailored suits"], ["03", "Two models in glasses looking back over their shoulders"], ["04", "Models in pale blue and grey tailoring"], ["05", "Model holding a beaded gold fringe bag"], ["06", "Model in a black knit backless dress"], ["07", "Model with a beaded fringe veil and striped shirt"], ["08", "Model in a plaid quilted coat"], ["09", "Model in a blue and cream jacket"], ["10", "Model in pink sunglasses and a red and pink dress"], ["11", "Model in a pink bow sleeve and sunglasses"], ["12", "Two models in striped outfits"], ["13", "Model in a floral beaded jacket and cat-eye sunglasses"], ["14", "Model in a floral beaded jacket calling out"], ["15", "Model in red striped shirts with white sunglasses"], ["16", "Model in a crochet mesh top"], ["17", "Model biting a small pink bag"], ["18", "Model carrying a patched tote bag"], ["19", "Model in a floral jacket against a pink curtain"]];
 const SHER=[["01","The emperor on his bolster, the barber with his scissors and four courtiers in arched niches"],["02","Four courtiers seated under green domes and a tiled frieze"],["03","The emperor’s party meets a man under a flowering tree, beside a fire"],["04","The emperor between two pillars, four courtiers in panels beside him"],["05","Torch-bearing guards at a domed palace gate, a man praying in the river"],["06","Courtiers watch the barber light a pyre beside a flowering tree"],["07","Two courtiers walk past crows perched on fences under the sun"],["08","The emperor on his throne under a red canopy, a courtier presenting"],["09","A man stands in the river with folded hands between two trees"],["10","The emperor and a courtier gesture while a man weeps by the river"],["11","The emperor holds court, flanked by attendants with fans"],["12","Three courtiers in arched niches under striped awnings"],["jacket","The full book jacket, unfolded"]];
+const FAN=[["f01","Look 1: lunging low with a blade and chain"],["f02","Look 1: kneeling with a chained blade over the shoulder"],["f03","Look 1: standing with a sheathed katana"],["f04","Look 1: one knee raised, blade held high"],["f05","Look 1: detail of the knit skirt, shorts and blade"],["f06","Look 1, back: the habotai silk top"],["f07","Look 1, detail: the folding fan"],["f08","Look 1: reclining with a chained blade"],
+["f09","Look 2, back: denim vest and satin pants"],["f10","Look 2: standing with a katana"],["f11","Look 2, detail: fan, chains and two hilts"],["f12","Look 2: a gold hilt across the shoulder"],["f13","Look 2: a blade resting on the shoulder"],["f14","Look 2: seated cross-legged with a fan"],
+["f15","Look 4: kneeling in the silk dress with a blade"],["f16","Look 4: a fan raised to the face"],["f17","Look 4, detail: gold cuffs and the fan"],["f18","Look 4: standing in the dress and dupatta"],["f19","Look 4: fan and blade raised"],["f20","Look 4: holding a katana across the body"],
+["moodboard","Moodboard: silk fans, kutch embroidery and blades"],["colour","Colour story board"],["flats","Flats and fabric for the five looks"],["lineup","The five looks illustrated against a desert sky"],["characters","Title board with the character in three outfits"],["looks-a","Looks 1, 2 and 3, illustrated"],["looks-b","Looks 4 and 5, illustrated"],["styling","Styling board: the shoot as a collage"]];
 const P=[
  {id:'sher',layout:'book',cat:'Illustration',title:'Sher-o-Shakkar',client:'Akbar and Birbal’s Adventure · Phad painting',img:'',url:'',photos:SHER,dir:'sher',unit:'spreads',cta:'View the project ↗',blurb:'An illustrated storybook that retells Akbar and Birbal’s tales in the visual language of Phad painting, with a book jacket and motion pieces.'},
+ {id:'fanblade',layout:'fan',cat:'Styling',cats:['Styling','Photography','Illustration'],title:'Fanblade: Silk & Steel',client:'Summer ’25 collection · Five looks',img:'',url:'',photos:FAN,dir:'fanblade',mos:['f03','lineup','f14','f16','f01'],unit:'images',cta:'View the project ↗',blurb:'A streetwear collection that turns the folding fan into armour: research, styling, illustration and a studio photoshoot.'},
  {cat:'Photography',title:'Men’s Fashion Weekend ’26, Jaipur',client:'6 frames · Backstage & portraits',img:'',url:'',photos:MFW,dir:'mfw26',mos:['03','01','04','05','06'],blurb:'Photographs from Men’s Fashion Weekend ’26 in Jaipur.'},
  {cat:'Photography',title:'Lakmé Fashion Week ’26',client:'19 frames · Backstage & portraits',img:'',url:'',photos:LFW,dir:'lfw26',mos:['13','02','11','05','19'],blurb:'A collage of photographs from Lakmé Fashion Week ’26.'},
  {cat:'Photography',title:'Lakmé Fashion Week ’25',client:'11 frames · Backstage & portraits',img:'',url:'',photos:L25,dir:'lfw25',mos:['08','03','05','06','10'],blurb:'A collage of photographs from Lakmé Fashion Week ’25.'},
@@ -197,7 +223,7 @@ const P=[
 const g=document.getElementById('g'),f=document.getElementById('f');
 function draw(c){
   g.innerHTML='';
-  P.filter(p=>c==='All'||p.cat===c).forEach(p=>{
+  P.filter(p=>c==='All'||(p.cats||[p.cat]).includes(c)).forEach(p=>{
     if(p.photos){g.append(feat(p));return}
     const e=document.createElement(p.url?'a':'div');e.className='card';
     if(p.url){e.href=p.url;e.target='_blank';e.rel='noopener'}
@@ -210,7 +236,7 @@ function draw(c){
     m.append(s,h,sp);e.append(pic,m);g.append(e);
   });
 }
-['All',...new Set(P.map(p=>p.cat))].forEach((c,i)=>{
+['All',...new Set(P.flatMap(p=>p.cats||[p.cat]))].forEach((c,i)=>{
   const b=document.createElement('button');b.textContent=c;if(!i)b.className='on';
   b.onclick=()=>{f.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(c)};
   f.append(b);
@@ -221,7 +247,7 @@ const cs=document.getElementById('cs'),cb=document.getElementById('cb'),lb=docum
 function feat(p){const e=document.createElement('button');e.type='button';e.className='card feat';
  if(p.layout==='book'){e.innerHTML=`<div class="mos book"><div><video src="assets/sher/jacket.mp4" poster="assets/sher/jacket-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['01','07','03'].map(i=>`<div><img src="assets/sher/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat} · Publication</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='ux'){e.innerHTML=`<div class="mos ux"><div><img src="assets/nexgen/hero.webp" alt="" loading="lazy"></div></div><div class="meta"><small>${p.cat} · Mobile app</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
- e.innerHTML=`<div class="mos${p.hero?' wide':''}">${p.hero?`<div><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline preload="metadata"></video></div>`:''}${p.mos.map(i=>`<div><img src="assets/${p.dir}/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta||"View the collage ↗"}</span></div>`;
+ e.innerHTML=`<div class="mos${p.hero?' wide':''}">${p.hero?`<div><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline preload="metadata"></video></div>`:''}${p.mos.map(i=>`<div><img src="assets/${p.dir}/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${(p.cats||[p.cat]).join(' · ')}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta||"View the collage ↗"}</span></div>`;
  e.onclick=()=>openCase(p);return e}
 const NX={
     title:'NexGen Hub', tag:'A unified platform for creative discovery', kicker:'UI/UX case study, mobile app, 2025',
@@ -273,9 +299,36 @@ return `<header class="bk-head"><div><div class="eyebrow">Illustration · Public
 <div class="bk-card bk-type"><small>Typography · Black Chancery for titles, Garamond for the story</small><img src="assets/sher/type.webp" alt="Black Chancery and Garamond specimens on Phad red" loading="lazy"></div></div>
 <figure class="bk-fig bk-jk" data-i="12"><img src="assets/sher/jacket.webp" alt="The full book jacket, unfolded" loading="lazy" width="1800" height="551"><figcaption>The full jacket, unfolded: one continuous Phad scene wrapping front, spine and back.</figcaption></figure>
 <div class="end"><button class="btn" id="cb2">Back to all work</button></div>`}
+function fanCase(p){const L=p.photos,ix=k=>L.findIndex(x=>x[0]===k),ph=(a,b)=>L.slice(a,b).map((x,i)=>`<figure data-i="${a+i}"><img src="assets/fanblade/${x[0]}.webp" width="900" height="1350" alt="${x[1]}" loading="lazy"></figure>`).join(''),
+bd=(k,c)=>`<figure class="bk-fig fb-bd${c?' '+c:''}" data-i="${ix(k)}"><img src="assets/fanblade/${k}.webp" alt="${L[ix(k)][1]}" loading="lazy"></figure>`;
+const PAL=[['Charcoal','#323331'],['Blood red','#9F2E14'],['Silk white','#F1EDE4'],['Sun yellow','#E4BD24'],['Electric blue','#2F5283'],['Vivid green','#45793B'],['Lime','#A6BD4A']];
+const LOOKS=[['Look 1','Habotai silk top with a cotton lycra knit skirt.'],['Look 2','Cotton lycra tube top, denim vest, denim shorts and cotton satin pants.'],['Look 3','Silk top with cotton satin pants.'],['Look 4','Habotai silk dress with a habotai silk dupatta.'],['Look 5','Cotton lycra tube top, habotai silk drape and a cotton lycra knit skirt.']];
+return `<header class="bk-head"><div><div class="eyebrow">Fashion collection · 2025</div><h2>Fanblade: Silk &amp; Steel</h2><p class="bk-sub">Where delicate allure meets urban combat: the artistry of the handheld fan, turned into streetwear armour for the modern warrior.</p></div>
+<dl class="bk-meta"><div><dt>Project</dt><dd>Summer ’25 collection</dd></div><div><dt>Category</dt><dd>Streetwear, five looks</dd></div><div><dt>Disciplines</dt><dd>Styling · Photography · Illustration · Visual communication</dd></div><div><dt>Designer</dt><dd>Siya Giriwar</dd></div></dl></header>
+${bd('lineup','bk-hero')}
+<div class="story"><h3>Overview</h3><div><p>Fanblade reimagines the duality of the traditional folding fan: an ethereal accessory that can also be a concealed weapon. The collection carries that tension into casual streetwear.</p><p>Each look holds softness and structure together, in clothes that are both elegant and rebellious.</p></div>
+<h3>Inspiration</h3><div><p>Three things shaped the collection: the fluid grace of silk fans, kutch embroidery, and the razor-sharp precision of combat-ready design.</p><p>The moodboard sums it up in five words: colourful, sharp, bold, rebellious, dynamic.</p></div></div>
+${bd('moodboard')}
+<div class="bk-sec"><h3>Colour story</h3><span>Seven colours</span></div>
+<div class="fb-col">${bd('colour')}<div class="bk-card"><small>Palette</small><div class="bk-sw fb-sw">${PAL.map(c=>`<span><i style="background:${c[1]}"></i><span><b>${c[0]}</b>${c[1]}</span></span>`).join('')}</div><p class="fb-note">Crimson whispers danger beneath sheer layers, white tempers it with silk-like calm, and near-black charcoal works as stealth armour.</p></div></div>
+<div class="bk-sec"><h3>Flats and fabric</h3><span>Five looks</span></div>
+${bd('flats')}
+<ol class="fb-looks">${LOOKS.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('')}</ol>
+<div class="bk-sec"><h3>Illustration</h3><span>An original character, five looks</span></div>
+<div class="fb-two">${bd('characters')}<figure class="bk-fig fb-bd"><video src="assets/fanblade/sky.mp4" autoplay muted loop playsinline preload="metadata" aria-label="The painted desert sky with a swirling sun, animated"></video></figure></div>
+<p class="bk-cap">The looks are drawn on an original character in full-figure poses with fans and blades, against a painted desert sky with a swirling sun.</p>
+<div class="fb-two">${bd('looks-a')}${bd('looks-b')}</div>
+<div class="bk-sec"><h3>The photoshoot</h3><span>${20} photographs · tap any to enlarge</span></div>
+<p class="fb-lead">Styled and shot in the studio, with face paint, gold jewellery, folding fans, blades and chains completing each look.</p>
+<div class="fb-look"><h4>Look 1 <span>Habotai silk top · cotton lycra knit skirt</span></h4><div class="fb-grid">${ph(0,8)}</div></div>
+<div class="fb-look"><h4>Look 2 <span>Tube top · denim vest · cotton satin pants</span></h4><div class="fb-grid c3">${ph(8,14)}</div></div>
+<div class="fb-look"><h4>Look 4 <span>Habotai silk dress · silk dupatta</span></h4><div class="fb-grid c3">${ph(14,20)}</div></div>
+<div class="bk-sec"><h3>Styling board</h3><span>Scroll inside the frame</span></div>
+<div class="fb-scroll">${bd('styling')}</div>
+<div class="end"><a class="btn" href="https://www.behance.net/gallery/224374171/FANBLADE-a-summer25-collection" target="_blank" rel="noopener">View on Behance <b>↗</b></a> <button class="btn ghost" id="cb2">Back to all work</button></div>`}
 function closeCase(){if(cur&&cur.id&&location.hash==='#'+cur.id)history.replaceState(null,'',location.pathname);cs.querySelectorAll('video').forEach(v=>v.pause());cs.classList.remove('o');document.body.classList.remove('lock')}
 function openCase(p){cur=p;if(cb.dataset.b!==p.dir){cb.dataset.b=p.dir;
- cb.innerHTML=p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
+ cb.innerHTML=p.layout==='fan'?fanCase(p):p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
  document.getElementById('cb2').onclick=closeCase;
  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
  cb.querySelectorAll('figure').forEach(f=>io?io.observe(f):f.classList.add('in'))}
