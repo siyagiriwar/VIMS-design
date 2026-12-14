@@ -225,6 +225,14 @@ body.lock{overflow:hidden}
 .mos.ai>div{position:relative;overflow:hidden}.mos.ai img,.mos.ai video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .mos.ai video{opacity:0;transition:opacity .4s}.mos.ai video.on{opacity:1}.mos.ai .ai-play{z-index:1}
 .ai-top{justify-content:flex-end}
+
+/* shorter project cards */
+.card.feat .mos{aspect-ratio:16/8}
+.card.feat .meta{padding:clamp(16px,1.8vw,26px)!important;gap:4px}
+.card.feat .meta h3{margin:4px 0 0}
+.card.feat .meta p{margin-top:6px}
+.card.feat .vw{padding-top:10px}
+.mos video{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
 <link rel="stylesheet" href="assets/type.css?v=3">
@@ -301,7 +309,7 @@ const AIF=[{id:'mogu-mogu',name:'Mogu Mogu',brand:'Mogu Mogu Watermelon',tag:'A 
 const AIPH=AIF.flatMap(f=>f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]).concat(f.still?[[f.still[0],f.name+': '+f.still[1]]]:[]));
 const P=[
  {id:'sher',layout:'book',cat:'Illustration',title:'Sher-o-Shakkar',client:'Akbar and Birbal’s Adventure · Phad painting',img:'',url:'',photos:SHER,dir:'sher',unit:'spreads',cta:'View the project ↗',blurb:'An illustrated storybook that retells Akbar and Birbal’s tales in the visual language of Phad painting, with a book jacket and motion pieces.'},
- {id:'fanblade',layout:'fan',cat:'Styling',cats:['Styling','Photography','Illustration'],title:'Fanblade: Silk & Steel',client:'Summer ’25 collection · Five looks',img:'',url:'',photos:FAN,dir:'fanblade',mos:['f03','lineup','f14','f16','f01'],unit:'images',cta:'View the project ↗',blurb:'A streetwear collection that turns the folding fan into armour: research, styling, illustration and a studio photoshoot.'},
+ {id:'fanblade',layout:'fan',cat:'Styling',cats:['Styling','Photography','Illustration'],title:'Fanblade: Silk & Steel',client:'Summer ’25 collection · Five looks',img:'',url:'',photos:FAN,dir:'fanblade',mos:['f03','sky.mp4','f14','f16','f01'],unit:'images',cta:'View the project ↗',blurb:'A streetwear collection that turns the folding fan into armour: research, styling, illustration and a studio photoshoot.'},
  ...AIF.map(f=>({id:f.id,layout:'film',film:f.id,cat:'AI films',title:f.name,client:'AI commercial · '+f.len,img:'',url:'',photos:f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]),dir:'ai-'+f.id,unit:'frames',cta:'Watch the film ↗',blurb:f.overview})),
  {cat:'Photography',title:'Men’s Fashion Weekend ’26, Jaipur',client:'22 frames · Backstage & portraits',img:'',url:'',photos:MFW,dir:'mfw26',mos:['10','04','12','16','22'],blurb:'Backstage portraits from Men’s Fashion Weekend ’26 in Jaipur: nautical prints, monochrome tailoring and earthy textures.'},
  {cat:'Photography',title:'Lakmé Fashion Week ’26',client:'19 frames · Backstage & portraits',img:'',url:'',photos:LFW,dir:'lfw26',mos:['13','02','11','05','19'],blurb:'A collage of photographs from Lakmé Fashion Week ’26.'},
@@ -341,7 +349,7 @@ function feat(p){const e=document.createElement('button');e.type='button';e.clas
  if(p.layout==='film'){const f=AIF.find(x=>x.id===p.film);e.innerHTML=`<div class="mos ai"><div><img src="${f.poster}" alt="" loading="lazy"><video src="${f.video}" muted loop playsinline preload="none"></video><span class="ai-play">▶</span></div></div><div class="meta"><small>AI film · ${f.brand}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;const v=e.querySelector('video');e.onmouseenter=()=>{v.play().then(()=>v.classList.add('on')).catch(()=>{})};e.onmouseleave=()=>{v.pause();v.classList.remove('on')};e.onclick=()=>openCase(p);return e}
  if(p.layout==='book'){e.innerHTML=`<div class="mos book"><div><video src="assets/sher/jacket.mp4" poster="assets/sher/jacket-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['01','07','03'].map(i=>`<div><img src="assets/sher/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat} · Publication</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='ux'){e.innerHTML=`<div class="mos ux"><div><img src="assets/nexgen/hero.webp" alt="" loading="lazy"></div></div><div class="meta"><small>${p.cat} · Mobile app</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
- e.innerHTML=`<div class="mos${p.hero?' wide':''}">${p.hero?`<div><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline preload="metadata"></video></div>`:''}${p.mos.map(i=>`<div><img src="assets/${p.dir}/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${(p.cats||[p.cat]).join(' · ')}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta||"View the collage ↗"}</span></div>`;
+ e.innerHTML=`<div class="mos${p.hero?' wide':''}">${p.hero?`<div><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline preload="metadata"></video></div>`:''}${p.mos.map(i=>/\.mp4$/.test(i)?`<div><video src="assets/${p.dir}/${i}" autoplay muted loop playsinline preload="metadata"></video></div>`:`<div><img src="assets/${p.dir}/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${(p.cats||[p.cat]).join(' · ')}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta||"View the collage ↗"}</span></div>`;
  e.onclick=()=>openCase(p);return e}
 const NX={
     title:'NexGen Hub', tag:'A unified platform for creative discovery', kicker:'UI/UX case study, mobile app, 2025',
