@@ -120,6 +120,17 @@ body.lock{overflow:hidden}
 @media(max-width:900px){.bk-head,.bk-flip{grid-template-columns:1fr}}
 @media(max-width:600px){.bk-grid{grid-template-columns:1fr}.bk-sys{grid-template-columns:1fr}.bk-meta{grid-template-columns:1fr}.bk-meta div:nth-child(odd){padding-right:0}}
 
+/* ---- UI/UX case study (NexGen Hub) ---- */
+.mos.ux{grid-template-columns:1fr;aspect-ratio:auto}.mos.ux div{aspect-ratio:16/10}.mos.ux img{object-position:50% 40%}
+.ux-hero img{aspect-ratio:auto;border-radius:22px}
+.ux-feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ux-feat h4{font:800 clamp(20px,2vw,26px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:0}.ux-feat p{color:var(--mut);margin:0}
+.ux-b{display:grid;gap:clamp(16px,2.4vw,30px)}
+.ux-b figure{margin:0;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.ux-b figure.in{opacity:1;transform:none}
+.ux-b img{width:100%;height:auto;display:block;border-radius:18px;background:#0b0b10}
+.ux-b figcaption{color:var(--mut);font-size:13px;letter-spacing:.04em;margin-top:10px}
+.end .btn+.btn{margin-left:10px}
+@media(max-width:800px){.ux-feat{grid-template-columns:1fr}}
 @media(max-width:900px){.col{columns:2}.card.feat{grid-template-columns:1fr}.card.feat .meta{order:0}}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
@@ -164,7 +175,7 @@ const P=[
  {cat:'Photography',title:'Lakmé Fashion Week ’25',client:'11 frames · Backstage & portraits',img:'',url:'',photos:L25,dir:'lfw25',mos:['08','03','05','06','10'],blurb:'A collage of photographs from Lakmé Fashion Week ’25.'},
  {cat:'Photography',title:'Test Shoot',client:'Muse: Navee Rautela · 13 frames',img:'',url:'',photos:TS,dir:'testshoot',credit:'Navee Rautela',mos:['13','06','08','04','11'],blurb:'A portrait test shoot.'},
  {cat:'Brand identity',title:'BRCH. Brioche Sandos',client:'Logo · Packaging · Motion',img:'',url:'',photos:BRCH,dir:'brch',unit:'slides',ratio:'16/9',cta:'View the project ↗',story:[["Overview",["BRCH. is a contemporary food brand built around bold flavours, soft brioche and thoughtfully crafted sandos. It brings comfort and creativity together to make everyday eating feel a little more exciting.","Premium in experience but easy to approach, the identity is designed to feel fresh, memorable and full of character, from the logo down to the seal on the bag."]],["The name and the mark",["BRCH is shorthand for brioche: simplified, bold and easy to remember. A small sando motif sits inside the B, tying the identity straight to the product, and the full stop gives the name its confidence.","The emblem stacks the letters into a compact block that works on stickers, social media and merchandise wherever the full wordmark is too wide."]],["Philosophy",["Good food doesn\u2019t need to be complicated. Familiar yet exciting, premium without being intimidating, playful without trying too hard.","Everything, from the sando to the packaging, carries the same energy: confident, considered and unmistakably BRCH."]],["Voice",["Confident, playful and straight up. Short, sharp lines with no jargon and no trying too hard to sound premium.","On packaging that becomes \u201cMade to be craved.\u201d, a pronunciation guide on every burger box, and a nudge to follow @brchsandos inside the lid."]]],hero:'logo-16x9',mos:['02','08','13'],blurb:'A full brand identity for a brioche sando brand: logo, pattern, packaging and menu motion.',lead:'BRCH. is a contemporary food brand built around bold flavours, soft brioche and thoughtfully crafted sandos. We shaped its identity from the name outwards: a chunky BRCH. wordmark with a sando hiding inside the B, a compact emblem, a warm burgundy and honey palette, and a repeatable pattern drawn from the sando, burger and fries icons. The system carries across bags, wraps, seal stickers, sando, burger and fries boxes, napkins, a social profile and a cast of illustrated characters, with the line Made to be craved. and the promise Good bread. Brighter days. Motion pieces for the logo and the menu bring it to life on screen.',videos:[['menu-16x9','Menu video','16/9'],['menu-9x16','Menu video, vertical','9/16']]},
- {cat:'UI / UX',title:'App interface',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#00c2ff,#0d1560)',mark:'UI'},
+ {id:'nexgen',layout:'ux',cat:'UI / UX',title:'NexGen Hub',client:'Mobile app · Research, UX and UI · 2025',img:'',url:'',photos:[],dir:'nexgen',cta:'View the case study ↗',blurb:'A unified platform where emerging filmmakers, photographers, models and creators find collaborators, rent affordable studios and gain visibility.'},
  {cat:'Photography',title:'Campaign shoot',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#6a5cff,#0a1040)',mark:'◐'},
  {cat:'Wearables',title:'Wearable interface',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#2de2b3,#08305a)',mark:'◎'},
  {cat:'Social',title:'Launch content',client:'Client name',img:'',url:'',grad:'linear-gradient(160deg,#ffd166,#7a1f5c)',mark:'↗'}
@@ -195,8 +206,43 @@ draw('All');
 const cs=document.getElementById('cs'),cb=document.getElementById('cb'),lb=document.getElementById('lb'),RAT=['2/3','1/1','3/4','2/3','4/5','2/3','1/1','3/4'];let li=0,cur=null;
 function feat(p){const e=document.createElement('button');e.type='button';e.className='card feat';
  if(p.layout==='book'){e.innerHTML=`<div class="mos book"><div><video src="assets/sher/jacket.mp4" poster="assets/sher/jacket-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['01','07','03'].map(i=>`<div><img src="assets/sher/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat} · Publication</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
+ if(p.layout==='ux'){e.innerHTML=`<div class="mos ux"><div><img src="assets/nexgen/hero.webp" alt="" loading="lazy"></div></div><div class="meta"><small>${p.cat} · Mobile app</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  e.innerHTML=`<div class="mos${p.hero?' wide':''}">${p.hero?`<div><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline preload="metadata"></video></div>`:''}${p.mos.map(i=>`<div><img src="assets/${p.dir}/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta||"View the collage ↗"}</span></div>`;
  e.onclick=()=>openCase(p);return e}
+const NX={
+    title:'NexGen Hub', tag:'A unified platform for creative discovery', kicker:'UI/UX case study, mobile app, 2025',
+    meta:[['Industry','Social media'],['Category','Mobile app'],['Year','2025'],['Timeline','3–4 weeks research, 2–3 weeks solution, 2–3 weeks prototype']],
+    hero:{img:'assets/nexgen/hero.webp', h:1040},
+    sections:[
+      ['Overview',['NexGen is a platform that helps aspiring filmmakers, photographers, models and content creators connect for collaborations, access affordable studios and equipment, and gain visibility.','Unlike other professional-focused apps, it is designed for students and emerging talent building their creative careers.']],
+      ['The problem',['Creators struggle to find reliable collaborators, because opportunities are scattered across social media platforms.','Most rental options cater to professionals, which makes them unaffordable for students and emerging creators.','Young creators also find it hard to show their work and get recognised in competitive professional spaces.']],
+      ['Solution',['One platform where emerging creators can find collaborators, access studios and equipment, and showcase their work. Centralised opportunities, transparent profiles and student-friendly rentals reduce the reliance on scattered social media searches and make collaboration more organised, accessible and reliable.']],
+      ['Research',['The project ran in three phases: research and discovery, solution and user flow, then low-fidelity wireframes through to an interactive prototype.','A competitive analysis looked at Collabspace, VeedMe, ShareGrid and Peerspace. The gap was a space that combines collaboration, rentals and visibility, made for students and early creators rather than only professionals.','Interviews and surveys backed it up. One participant said that after a match, they still need Instagram or email to talk properly.']],
+      ['Users',['Two personas guided the work: Aarav Mehta, a film student in Delhi who relies on unorganised social media to find collaborators and affordable studios, and Sara Khan, a student model in Mumbai who needs trustworthy photographers and safe, affordable studio spaces.','A five-stage journey map (awareness, onboarding, discovery and collaboration, rentals, achievement) mapped pain points to solutions at each step.']]
+    ],
+    features:[['Discover','Browse featured projects and trending collaborations, and find creators by skill, style or category.'],['Connect','Send a request or message directly. In-app chat keeps briefs and details in one place.'],['Rentals','Search studios by location, availability and facilities, view amenities and book a time slot.']],
+    boards:[
+      ['assets/nexgen/board-01.webp',4760,'Project overview, timeline, project summary, and the research and discovery journey map'],
+      ['assets/nexgen/board-02.webp',3236,'Solution, consumer study and competitive analysis'],
+      ['assets/nexgen/board-03.webp',2163,'Qualitative and quantitative research'],
+      ['assets/nexgen/board-04.webp',4290,'User personas, empathy mapping and information architecture'],
+      ['assets/nexgen/board-05.webp',3660,'User flow and mid-fidelity wireframes'],
+      ['assets/nexgen/board-06.webp',4600,'Visual design: logo, colour, Inter typography, design system, icons and high fidelity'],
+      ['assets/nexgen/board-07.webp',2421,'Flow: discover creators, project preview and connect instantly'],
+      ['assets/nexgen/board-08.webp',3330,'Booking features and conversation'],
+      ['assets/nexgen/board-09.webp',3688,'Connect feature, profile, uploading new projects and onboarding']
+    ],
+    link:['View the full case study on Behance','https://www.behance.net/gallery/238697569/NexGen-Hub-A-Unified-Platform-for-Creative-Discovery'], barLink:'View on Behance'
+  };
+function uxCase(p){const B=NX.boards;return `<header class="bk-head"><div><div class="eyebrow">${NX.kicker}</div><h2>${NX.title}</h2><p class="bk-sub">${NX.tag}</p></div>
+<dl class="bk-meta">${NX.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></header>
+<figure class="bk-fig bk-hero ux-hero"><img src="${NX.hero.img}" width="2000" height="${NX.hero.h||1300}" alt="NexGen Hub mobile app shown in a hand"></figure>
+<div class="story">${NX.sections.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>
+<div class="bk-sec"><h3>Key features</h3><span>Discover · Connect · Rentals</span></div>
+<div class="ux-feat">${NX.features.map((f,i)=>`<div class="bk-card"><small>0${i+1}</small><h4>${f[0]}</h4><p>${f[1]}</p></div>`).join('')}</div>
+<div class="bk-sec"><h3>The full case study</h3><span>${B.length} boards · research to high fidelity</span></div>
+<div class="ux-b">${B.map(b=>`<figure><img src="${b[0]}" width="2000" height="${Math.round(b[1]*2000/2000)}" alt="${b[2]}" loading="lazy"><figcaption>${b[2]}</figcaption></figure>`).join('')}</div>
+<div class="end"><a class="btn" href="${NX.link[1]}" target="_blank" rel="noopener">${NX.link[0]} ↗</a> <button class="btn ghost" id="cb2">Back to all work</button></div>`}
 function bookCase(p){const S=p.photos.slice(0,12),fig=(x,i,c)=>`<figure data-i="${i}"${c?` class="${c}"`:''}><img src="assets/sher/${x[0]}.webp" width="1100" height="770" alt="${x[1]}" loading="lazy"></figure>`;
 const PAL=[['Phad red','#B1262E'],['Forest','#2F5A2A'],['Leaf','#6E9E45'],['Ochre','#E2A93B'],['Indigo','#3551A5'],['Ivory','#FFFAEE']];
 return `<header class="bk-head"><div><div class="eyebrow">Illustration · Publication</div><h2>Sher-o-Shakkar</h2><p class="bk-sub">Akbar and Birbal’s Adventure, retold in the visual language of Phad painting.</p></div>
@@ -215,7 +261,7 @@ return `<header class="bk-head"><div><div class="eyebrow">Illustration · Public
 <div class="end"><button class="btn" id="cb2">Back to all work</button></div>`}
 function closeCase(){if(cur&&cur.id&&location.hash==='#'+cur.id)history.replaceState(null,'',location.pathname);cs.querySelectorAll('video').forEach(v=>v.pause());cs.classList.remove('o');document.body.classList.remove('lock')}
 function openCase(p){cur=p;if(cb.dataset.b!==p.dir){cb.dataset.b=p.dir;
- cb.innerHTML=p.layout==='book'?bookCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
+ cb.innerHTML=p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
  document.getElementById('cb2').onclick=closeCase;
  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
  cb.querySelectorAll('figure').forEach(f=>io?io.observe(f):f.classList.add('in'))}
