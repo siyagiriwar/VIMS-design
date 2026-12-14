@@ -233,6 +233,33 @@ body.lock{overflow:hidden}
 .card.feat .meta p{margin-top:6px}
 .card.feat .vw{padding-top:10px}
 .mos video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---- Rad's Food Corner ---- */
+.card.feat .mos.rd{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.mos.rd>div{position:relative;aspect-ratio:auto!important;grid-row:auto;grid-column:auto}.mos.rd>div:first-child{grid-row:1/3}.mos.rd>div>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mos.rd>div:first-child{background:#B41F24}.mos.rd>div:first-child>video{object-fit:contain}
+.rd-hero video{aspect-ratio:16/9;object-fit:cover;background:#B41F24}
+.rd-f{margin:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#FDFBE4}.rd-f img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}.rd-f:hover img{transform:scale(1.03)}
+.rd-wide{margin:14px 0}.rd-wide img{height:auto}
+.rd-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.rd-two .rd-f{aspect-ratio:1}
+.rd-two .rd-tall{aspect-ratio:3/4}.rd-two .rd-tall img{object-position:50% 25%}
+.rd-note{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,44px);display:flex;align-items:flex-end;background:var(--card)}.rd-note p{color:var(--mut);font-size:clamp(17px,1.4vw,20px);margin:0}
+.rd-story{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:clamp(40px,5vw,70px)}
+.rd-story>div:first-child{padding:clamp(4px,1vw,10px) clamp(0px,2vw,30px) 0 0}.rd-story h3{font:800 clamp(28px,3vw,44px)/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:12px 0 18px}.rd-story p{color:var(--mut);margin:0 0 14px}
+.rd-name{background:#B41F24;color:#FDFBE4;border-radius:22px;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px 18px}
+.rd-name small{grid-column:1/-1;font:600 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.rd-adr{display:flex;gap:6px}.rd-adr span{width:clamp(40px,4vw,58px);aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font:800 clamp(22px,2.4vw,34px) "Bricolage Grotesque",sans-serif;border:1.5px solid rgba(253,251,228,.5)}
+.rd-adr.on span{background:#FDFBE4;color:#B41F24;border-color:#FDFBE4}.rd-name i{font-style:normal;font-size:24px}
+.rd-name p{grid-column:1/-1;margin:8px 0 0;color:rgba(253,251,228,.85)}
+.rd-cw{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rd-cw div{aspect-ratio:4/5;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px rgba(7,11,54,.08)}
+.rd-cw i{display:block;width:100%;aspect-ratio:1584/320;margin-top:30%;-webkit-mask:url(assets/rads/logo.svg) center/contain no-repeat;mask:url(assets/rads/logo.svg) center/contain no-repeat}
+.rd-cw span{font:500 13px Inter,sans-serif;letter-spacing:.06em}.rd-cw b{display:block;font:600 16px Inter,sans-serif;letter-spacing:0;margin-bottom:2px}
+.rd-type{margin-top:14px}.rd-type img{height:auto}
+.rd-masc{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px}.rd-masc .rd-f{aspect-ratio:4/5}
+.rd-m{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8% 10% 4%}.rd-m img{height:auto;max-height:82%;width:auto;max-width:100%;object-fit:contain}
+.rd-m figcaption{margin-top:auto;font:600 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#B41F24}
+.rd-masc .rd-f:last-child img{object-position:50% 50%}
+@media(max-width:900px){.rd-story{grid-template-columns:1fr}.rd-cw{grid-template-columns:1fr 1fr}.rd-masc{grid-template-columns:1fr 1fr}.rd-masc .rd-f:last-child{grid-column:1/-1;aspect-ratio:1}}
+@media(max-width:600px){.rd-two{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
 <link rel="stylesheet" href="assets/type.css?v=3">
@@ -307,7 +334,9 @@ const AIF=[{id:'mogu-mogu',name:'Mogu Mogu',brand:'Mogu Mogu Watermelon',tag:'A 
  storyLine:'Five beats, from the entrance to the brand line.',lab:'num',
  frames:[[0.4,'0:00','bluorng-1','Stepping through the circular portal'],[3,'0:03','bluorng-2','The dragonfly back print'],[6,'0:06','bluorng-3','Close-up with the cap'],[10,'0:10','bluorng-4','Seated under shafts of light'],[14.5,'0:14','bluorng-5','The brand line']]}];
 const AIPH=AIF.flatMap(f=>f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]).concat(f.still?[[f.still[0],f.name+': '+f.still[1]]]:[]));
+const RAD=[["collection","Applications: storefront, apron, menu stand, bags, bowls, cups, chopstick sleeves, coasters and boxes"],["identity-board","Identity board: logo system, palette, type, pattern and illustration in use"],["moodboard","Moodboard: lattice tiles, lacquer red, jade and temple murals"],["construction","Logo and logo construction"],["lockups","Lockups in the four colourways"],["type","Typography: Bahnschrift and OCR-B 10 BT"],["mascot","The mascot: a laughing girl with momos and a Rad’s box"],["momo","The momo character"],["mascot-board","Mascot on brand colours, and with the wordmark"],["mural","Illustration mural of diners with fries, momos and chopsticks"],["chef","Illustration: a chef tossing noodles"],["street","Illustration: street food at the stall"],["menu-set","Menu on a table tent, poster and leaflets"],["menu-standee","Menu board, standee and the badge logo"],["fries-pack","Fries cartons and box sleeves"],["stationery","Stationery: visiting cards, stickers, sleeves and the mural band"],["pattern","Lockup on the line-art food pattern"]];
 const P=[
+ {id:'rads',layout:'rads',cat:'Brand identity',cats:['Brand identity','Illustration'],title:'Rad’s Food Corner',client:'Street food · Chinese cuisine',img:'',url:'',photos:RAD,dir:'rads',unit:'boards',cta:'View the project ↗',blurb:'A playful identity for a mobile Chinese food outlet: name, logo, mascot, illustration, menus and packaging.'},
  {id:'sher',layout:'book',cat:'Illustration',title:'Sher-o-Shakkar',client:'Akbar and Birbal’s Adventure · Phad painting',img:'',url:'',photos:SHER,dir:'sher',unit:'spreads',cta:'View the project ↗',blurb:'An illustrated storybook that retells Akbar and Birbal’s tales in the visual language of Phad painting, with a book jacket and motion pieces.'},
  {id:'fanblade',layout:'fan',cat:'Styling',cats:['Styling','Photography','Illustration'],title:'Fanblade: Silk & Steel',client:'Summer ’25 collection · Five looks',img:'',url:'',photos:FAN,dir:'fanblade',mos:['f03','sky.mp4','f14','f16','f01'],unit:'images',cta:'View the project ↗',blurb:'A streetwear collection that turns the folding fan into armour: research, styling, illustration and a studio photoshoot.'},
  ...AIF.map(f=>({id:f.id,layout:'film',film:f.id,cat:'AI films',title:f.name,client:'AI commercial · '+f.len,img:'',url:'',photos:f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]),dir:'ai-'+f.id,unit:'frames',cta:'Watch the film ↗',blurb:f.overview})),
@@ -347,6 +376,7 @@ draw('All');
 const cs=document.getElementById('cs'),cb=document.getElementById('cb'),lb=document.getElementById('lb'),RAT=['2/3','1/1','3/4','2/3','4/5','2/3','1/1','3/4'];let li=0,cur=null;
 function feat(p){const e=document.createElement('button');e.type='button';e.className='card feat';
  if(p.layout==='film'){const f=AIF.find(x=>x.id===p.film);e.innerHTML=`<div class="mos ai"><div><img src="${f.poster}" alt="" loading="lazy"><video src="${f.video}" muted loop playsinline preload="none"></video><span class="ai-play">▶</span></div></div><div class="meta"><small>AI film · ${f.brand}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;const v=e.querySelector('video');e.onmouseenter=()=>{v.play().then(()=>v.classList.add('on')).catch(()=>{})};e.onmouseleave=()=>{v.pause();v.classList.remove('on')};e.onclick=()=>openCase(p);return e}
+ if(p.layout==='rads'){e.innerHTML=`<div class="mos rd"><div><video src="assets/rads/logo-anim.mp4" poster="assets/rads/logo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['collection','menu-set'].map(i=>`<div><img src="assets/rads/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cats.join(' · ')}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='book'){e.innerHTML=`<div class="mos book"><div><video src="assets/sher/jacket.mp4" poster="assets/sher/jacket-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['01','07','03'].map(i=>`<div><img src="assets/sher/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat} · Publication</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='ux'){e.innerHTML=`<div class="mos ux"><div><img src="assets/nexgen/hero.webp" alt="" loading="lazy"></div></div><div class="meta"><small>${p.cat} · Mobile app</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  e.innerHTML=`<div class="mos${p.hero?' wide':''}">${p.hero?`<div><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline preload="metadata"></video></div>`:''}${p.mos.map(i=>/\.mp4$/.test(i)?`<div><video src="assets/${p.dir}/${i}" autoplay muted loop playsinline preload="metadata"></video></div>`:`<div><img src="assets/${p.dir}/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${(p.cats||[p.cat]).join(' · ')}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta||"View the collage ↗"}</span></div>`;
@@ -452,9 +482,36 @@ function mzBalance(){cb.querySelectorAll('.col').forEach(c=>{const figs=[...c.qu
  figs.forEach(f=>{const im=f.querySelector('img');const ar=(im&&im.style.aspectRatio||'2/3').split('/').map(Number);const r=ar.length>1?ar[1]/ar[0]:1/ar[0];const k=h.indexOf(Math.min(...h));cols[k].appendChild(f);h[k]+=r});
  c.classList.add('mz');cols.forEach(d=>c.appendChild(d))})}
 addEventListener('resize',()=>{clearTimeout(window._mz);window._mz=setTimeout(()=>{if(cs.classList.contains('o'))mzBalance()},200)});
+function radsCase(p){const L=p.photos,ix=k=>L.findIndex(x=>x[0]===k),im=(k,c)=>`<figure class="rd-f${c?' '+c:''}" data-i="${ix(k)}"><img src="assets/rads/${k}.webp" alt="${L[ix(k)][1]}" loading="lazy"></figure>`;
+const CW=[['Rice cream','#FDFBE4','#B41F24'],['Turmeric','#FAB032','#B41F24'],['Jade mint','#98D4C4','#FDFBE4'],['Chilli red','#B41F24','#FDFBE4']];
+return `<header class="bk-head"><div><div class="eyebrow">Brand identity · Food &amp; beverage</div><h2>Rad’s Food Corner</h2><p class="bk-sub">Flavorful. Fresh. Fantastic. A cheerful identity for a mobile outlet serving Chinese street food.</p></div>
+<dl class="bk-meta"><div><dt>Category</dt><dd>Street food · Chinese cuisine</dd></div><div><dt>Format</dt><dd>Mobile food outlet</dd></div><div><dt>Scope</dt><dd>Naming · Logo · Mascot · Illustration</dd></div><div><dt>Applications</dt><dd>Menus · Packaging · Stationery</dd></div></dl></header>
+<figure class="bk-fig rd-hero"><video src="assets/rads/logo-anim.mp4" poster="assets/rads/logo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Rad’s Food Corner logo animation"></video><figcaption>Logo animation: the pattern slides in, the mascot pops up and the letters land one by one.</figcaption></figure>
+<div class="rd-story"><div><div class="eyebrow">Brand story</div><h3>Built on kindness, served hot.</h3><p>Three siblings set out to help their house help’s husband, who was out of work, earn a living of his own. Their shared love of authentic Chinese food gave them the idea: a mobile food outlet, run by him.</p><p>The brand keeps that warmth at its centre. Every touchpoint is meant to feel generous, cheerful and easy to love, one bite at a time.</p></div>
+<div class="rd-name"><small>The name</small><div class="rd-adr"><span>A</span><span>D</span><span>R</span></div><i>→</i><div class="rd-adr on"><span>R</span><span>A</span><span>D</span></div><p>The outlet began as <b>ADR Foods</b>, from the siblings’ initials: Aryan, Divyanshi and Ritik. Shuffling the letters made <b>RAD</b>, slang for very good, cool and appealing.</p></div></div>
+<div class="bk-sec"><h3>Moodboard</h3><span>Lattice tiles, lacquer red, jade and temple murals</span></div>
+<div class="rd-two">${im('moodboard')}<div class="rd-note"><p>The look borrows from Chinese visual culture: carved lattice motifs, lacquered reds, jade greens and the warm yellows of temple murals, then turns it playful for the street.</p></div></div>
+<div class="bk-sec"><h3>The logo</h3><span>A custom wordmark built from circles</span></div>
+<div class="rd-two">${im('construction')}${im('lockups')}</div>
+<div class="bk-sec"><h3>Colourways</h3><span>Four colours, one cheerful system</span></div>
+<div class="rd-cw">${CW.map(c=>`<div style="background:${c[1]}"><i style="background:${c[2]}"></i><span style="color:${c[2]}"><b>${c[0]}</b>${c[1]}</span></div>`).join('')}</div>
+${im('type','rd-type')}
+<div class="bk-sec"><h3>Mascots</h3><span>Tap any to enlarge</span></div>
+<div class="rd-masc"><figure class="rd-f rd-m" data-i="${ix('mascot')}" style="background:#FDFBE4"><img src="assets/rads/mascot.webp" alt="${L[ix('mascot')][1]}" loading="lazy"><figcaption>The face of Rad’s</figcaption></figure><figure class="rd-f rd-m" data-i="${ix('momo')}" style="background:#FAB032"><img src="assets/rads/momo.webp" alt="${L[ix('momo')][1]}" loading="lazy"><figcaption>The momo</figcaption></figure>${im('mascot-board')}</div>
+<div class="bk-sec"><h3>Illustration</h3><span>Mural, characters and street scenes</span></div>
+${im('mural','rd-wide')}
+<div class="rd-two">${im('chef','rd-tall')}${im('street','rd-tall')}</div>
+<div class="bk-sec"><h3>Menus</h3><span>Table tents, posters and the menu board</span></div>
+<div class="rd-two">${im('menu-set')}${im('menu-standee')}</div>
+<div class="bk-sec"><h3>Packaging &amp; applications</h3><span>From fries cartons to the storefront</span></div>
+${im('collection','rd-wide')}
+<div class="rd-two">${im('fries-pack')}${im('pattern')}</div>
+${im('stationery','rd-wide')}
+${im('identity-board','rd-wide')}
+<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`}
 function closeCase(){if(cur&&cur.id&&(location.hash==='#'+cur.id||(cur.layout==='ai'&&AIF.some(f=>'#'+f.id===location.hash))))history.replaceState(null,'',location.pathname);cs.querySelectorAll('video').forEach(v=>v.pause());cs.classList.remove('o');document.body.classList.remove('lock')}
 function openCase(p){cur=p;if(cb.dataset.b!==p.dir||p.layout==='ai'||p.layout==='film'){cb.dataset.b=p.dir;
- cb.innerHTML=p.layout==='film'?aiFilm(AIF.find(x=>x.id===p.film)):p.layout==='ai'?aiHub():p.layout==='fan'?fanCase(p):p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
+ cb.innerHTML=p.layout==='rads'?radsCase(p):p.layout==='film'?aiFilm(AIF.find(x=>x.id===p.film)):p.layout==='ai'?aiHub():p.layout==='fan'?fanCase(p):p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
  document.getElementById('cb2').onclick=closeCase;mzBalance();if(p.layout==='ai'||p.layout==='film')aiBind();
  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
  cb.querySelectorAll('figure').forEach(f=>io?io.observe(f):f.classList.add('in'))}
