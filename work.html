@@ -167,6 +167,42 @@ body.lock{overflow:hidden}
 .end .btn{margin:0 6px}
 @media(max-width:900px){.fb-col,.fb-two{grid-template-columns:1fr}.fb-looks{grid-template-columns:1fr 1fr}.fb-grid,.fb-grid.c3,.fb-grid.c5{grid-template-columns:repeat(3,1fr);max-width:none}}
 @media(max-width:600px){.fb-grid,.fb-grid.c3,.fb-grid.c5{grid-template-columns:1fr 1fr}.fb-looks{grid-template-columns:1fr}}
+
+/* ---- AI Commercials ---- */
+.card.feat .mos.ai{grid-template-columns:1fr;grid-template-rows:1fr}.mos.ai div{aspect-ratio:auto}.mos.ai video{width:100%;height:100%;object-fit:cover;display:block}
+.ai-films{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ai-film{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .4s,border-color .4s}
+.ai-film:hover{transform:translateY(-6px);border-color:var(--fa)}
+.ai-film-m{position:relative;aspect-ratio:16/9;background:#000}.ai-film-m video{width:100%;height:100%;object-fit:cover;display:block}
+.ai-play{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(5,7,26,.55);backdrop-filter:blur(8px);color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.25)}
+.ai-film-t{padding:20px 22px 24px}.ai-film-t small{color:var(--fa);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:500}
+.ai-film-t h3{font:800 clamp(24px,2.4vw,34px)/1.1 "Plus Jakarta Sans",sans-serif;margin:6px 0}.ai-film-t p{color:var(--mut);margin:0}
+#aib{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line);padding:10px 20px}#aib:hover{border-color:var(--acc)}
+.ai-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(30px,4vw,50px)}.ai-top span{color:var(--mut);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.ai-hero{text-align:center;position:relative;padding:clamp(10px,2vw,30px) 0 clamp(26px,3vw,40px)}
+.ai-hero:before{content:"";position:absolute;inset:-40px 10% 0;background:radial-gradient(50% 60% at 50% 40%,color-mix(in srgb,var(--fa) 22%,transparent),transparent 70%);z-index:-1;pointer-events:none}
+.ai-hero .eyebrow{display:inline-block;padding:6px 14px;border-radius:30px;border:1px solid var(--line)}
+.ai-hero h2{font-size:clamp(44px,7vw,110px);line-height:1;margin:14px 0 18px}
+.ai-pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.ai-pills span{color:#070B36;font-weight:600;padding:7px 18px;border-radius:30px;font-size:15px}
+.ai-hero .bk-sub{margin:18px auto 0}
+.ai-vid video{aspect-ratio:16/9;object-fit:cover;background:#000}
+.ai-cards{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:clamp(30px,4vw,50px)}
+.ai-cards small{color:var(--fa)}.ai-cards p{margin:0;color:var(--mut)}.ai-dir{color:var(--ink)!important;font-size:18px}
+.ai-cards ul{list-style:none;padding:0;margin:0}.ai-cards li{padding:6px 0;border-bottom:1px solid var(--line)}.ai-cards li:last-child{border:0}
+.ai-sb{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ai-sb button{all:unset;cursor:pointer;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .35s,border-color .35s}
+.ai-sb button:hover{transform:translateY(-4px);border-color:var(--fa)}
+.ai-sb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ai-sb span{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13px;color:var(--mut)}
+.ai-sb b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--fa);color:#fff;font-size:11px}
+.ai-next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px dashed var(--line);margin-top:clamp(40px,5vw,70px);padding-top:28px}
+.ai-next>button:first-child,.ai-next>div{all:unset;cursor:pointer;display:grid;grid-template-columns:auto auto;column-gap:18px;align-items:center}
+.ai-next>div{cursor:default}
+.ai-next small{grid-column:1;color:var(--mut);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.ai-next b{grid-column:1;font:800 clamp(26px,3vw,40px)/1.1 "Plus Jakarta Sans",sans-serif}
+.ai-next i{grid-column:2;grid-row:1/3;font-style:normal;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+@media(max-width:900px){.ai-films{grid-template-columns:1fr}.ai-cards{grid-template-columns:1fr}.ai-sb{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.ai-sb{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
 <link rel="stylesheet" href="assets/type.css?v=3">
@@ -207,9 +243,17 @@ const FAN=[["f01","Look 1: lunging low with a blade and chain"],["f02","Look 1: 
 ["f09","Look 2, back: denim vest and satin pants"],["f10","Look 2: standing with a katana"],["f11","Look 2, detail: fan, chains and two hilts"],["f12","Look 2: a gold hilt across the shoulder"],["f13","Look 2: a blade resting on the shoulder"],["f14","Look 2: seated cross-legged with a fan"],
 ["f15","Look 4: kneeling in the silk dress with a blade"],["f16","Look 4: a fan raised to the face"],["f17","Look 4, detail: gold cuffs and the fan"],["f18","Look 4: standing in the dress and dupatta"],["f19","Look 4: fan and blade raised"],["f20","Look 4: holding a katana across the body"],["f21","Look 4, detail: the strapped neckline, chain belt and gold hilt"],["f22","Look 4: looking up, a red scabbard across the body"],["f23","Look 4: seated, a fan hiding half the face"],["f24","Look 4: reclining, fan raised over one eye"],
 ["moodboard","Moodboard: silk fans, kutch embroidery and blades"],["colour","Colour story board"],["flats","Flats and fabric for the five looks"],["lineup","The five looks illustrated against a desert sky"],["characters","Title board with the character in three outfits"],["looks-a","Looks 1, 2 and 3, illustrated"],["looks-b","Looks 4 and 5, illustrated"],["styling","Styling board: the shoot as a collage"]];
+const AIF=[{id:'mogu-mogu',name:'Mogu Mogu',brand:'Mogu Mogu Watermelon',tag:'A little sip. A lot of fun.',pills:[['Sip.','#FFFFFF'],['Chew.','#F49AA8'],['Repeat.','#7FBF6A']],accent:'#F2C94C',accent2:'#E8586E',
+ video:'assets/ai/mogu.mp4',poster:'assets/ai/mogu-poster.jpg',len:'10 s',
+ overview:'A playful commercial concept that brings the refreshing world of Mogu Mogu Watermelon to life, with vibrant colour, juicy textures and energetic compositions that capture the fun of its sip-and-chew experience.',
+ direction:'Playful · Vibrant · Experimental',contrib:['Concept development','Art direction','Storyboarding','AI video generation'],
+ storyLine:'A burst of colour, flavour and playful product storytelling.',
+ frames:[[0.3,'0:00','mogu-1','The watermelon slice'],[2,'0:02','mogu-2','The bottle bursts through a watermelon splash'],[5,'0:05','mogu-3','Pouring over ice: chew, sip, refresh'],[7,'0:07','mogu-4','A first sip at a summer café'],[9.8,'0:10','mogu-5','The end card']]}];
+const AIPH=AIF.flatMap(f=>f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]));
 const P=[
  {id:'sher',layout:'book',cat:'Illustration',title:'Sher-o-Shakkar',client:'Akbar and Birbal’s Adventure · Phad painting',img:'',url:'',photos:SHER,dir:'sher',unit:'spreads',cta:'View the project ↗',blurb:'An illustrated storybook that retells Akbar and Birbal’s tales in the visual language of Phad painting, with a book jacket and motion pieces.'},
  {id:'fanblade',layout:'fan',cat:'Styling',cats:['Styling','Photography','Illustration'],title:'Fanblade: Silk & Steel',client:'Summer ’25 collection · Five looks',img:'',url:'',photos:FAN,dir:'fanblade',mos:['f03','lineup','f14','f16','f01'],unit:'images',cta:'View the project ↗',blurb:'A streetwear collection that turns the folding fan into armour: research, styling, illustration and a studio photoshoot.'},
+ {id:'aicommercials',layout:'ai',cat:'AI films',title:'AI Commercials',client:'Mini-series · brand films',img:'',url:'',photos:AIPH,dir:'ai',unit:'frames',cta:'Watch the films ↗',blurb:'Brand films, each in its own visual world: concept, art direction, storyboarding and AI video generation.'},
  {cat:'Photography',title:'Men’s Fashion Weekend ’26, Jaipur',client:'6 frames · Backstage & portraits',img:'',url:'',photos:MFW,dir:'mfw26',mos:['03','01','04','05','06'],blurb:'Photographs from Men’s Fashion Weekend ’26 in Jaipur.'},
  {cat:'Photography',title:'Lakmé Fashion Week ’26',client:'19 frames · Backstage & portraits',img:'',url:'',photos:LFW,dir:'lfw26',mos:['13','02','11','05','19'],blurb:'A collage of photographs from Lakmé Fashion Week ’26.'},
  {cat:'Photography',title:'Lakmé Fashion Week ’25',client:'11 frames · Backstage & portraits',img:'',url:'',photos:L25,dir:'lfw25',mos:['08','03','05','06','10'],blurb:'A collage of photographs from Lakmé Fashion Week ’25.'},
@@ -245,6 +289,7 @@ draw('All');
 /* ---- featured photo projects + collage viewer ---- */
 const cs=document.getElementById('cs'),cb=document.getElementById('cb'),lb=document.getElementById('lb'),RAT=['2/3','1/1','3/4','2/3','4/5','2/3','1/1','3/4'];let li=0,cur=null;
 function feat(p){const e=document.createElement('button');e.type='button';e.className='card feat';
+ if(p.layout==='ai'){const f=AIF[0];e.innerHTML=`<div class="mos ai"><div><video src="${f.video}" poster="${f.poster}" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="meta"><small>${p.cat} · Mini-series</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='book'){e.innerHTML=`<div class="mos book"><div><video src="assets/sher/jacket.mp4" poster="assets/sher/jacket-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['01','07','03'].map(i=>`<div><img src="assets/sher/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat} · Publication</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='ux'){e.innerHTML=`<div class="mos ux"><div><img src="assets/nexgen/hero.webp" alt="" loading="lazy"></div></div><div class="meta"><small>${p.cat} · Mobile app</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  e.innerHTML=`<div class="mos${p.hero?' wide':''}">${p.hero?`<div><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline preload="metadata"></video></div>`:''}${p.mos.map(i=>`<div><img src="assets/${p.dir}/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${(p.cats||[p.cat]).join(' · ')}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta||"View the collage ↗"}</span></div>`;
@@ -326,10 +371,26 @@ ${bd('flats')}
 <div class="bk-sec"><h3>Styling board</h3><span>Scroll inside the frame</span></div>
 <div class="fb-scroll">${bd('styling')}</div>
 <div class="end"><a class="btn" href="https://www.behance.net/gallery/224374171/FANBLADE-a-summer25-collection" target="_blank" rel="noopener">View on Behance <b>↗</b></a> <button class="btn ghost" id="cb2">Back to all work</button></div>`}
-function closeCase(){if(cur&&cur.id&&location.hash==='#'+cur.id)history.replaceState(null,'',location.pathname);cs.querySelectorAll('video').forEach(v=>v.pause());cs.classList.remove('o');document.body.classList.remove('lock')}
-function openCase(p){cur=p;if(cb.dataset.b!==p.dir){cb.dataset.b=p.dir;
- cb.innerHTML=p.layout==='fan'?fanCase(p):p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
- document.getElementById('cb2').onclick=closeCase;
+function aiHub(){return `<header class="bk-head"><div><div class="eyebrow">Mini-series · AI films</div><h2>AI Commercials</h2><p class="bk-sub">Brand films, each in its own visual world.</p></div>
+<dl class="bk-meta"><div><dt>Films</dt><dd>${AIF.map(f=>f.name).join(' · ')}</dd></div><div><dt>Format</dt><dd>AI-generated commercials</dd></div><div style="grid-column:1/-1"><dt>My contribution</dt><dd>Concept development · Art direction · Storyboarding · AI video generation</dd></div></dl></header>
+<div class="ai-films">${AIF.map((f,i)=>`<button class="ai-film" data-f="${f.id}" style="--fa:${f.accent};--fb:${f.accent2}"><div class="ai-film-m"><video src="${f.video}" poster="${f.poster}" muted loop playsinline preload="metadata"></video><span class="ai-play">▶</span></div><div class="ai-film-t"><small>Film ${String(i+1).padStart(2,'0')}</small><h3>${f.name}</h3><p>${f.tag}</p></div></button>`).join('')}</div>
+<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`}
+function aiFilm(f){const i=AIF.indexOf(f),nx=AIF[(i+1)%AIF.length];return `<div class="ai-top"><button class="btn ghost" id="aib">← AI Commercials</button><span>Film ${String(i+1).padStart(2,'0')} / ${String(AIF.length).padStart(2,'0')}</span></div>
+<div class="ai-hero" style="--fa:${f.accent};--fb:${f.accent2}"><div class="eyebrow">${f.brand}</div><h2>${f.name}</h2><div class="ai-pills">${f.pills.map(x=>`<span style="background:${x[1]}">${x[0]}</span>`).join('')}</div><p class="bk-sub">${f.tag}</p></div>
+<figure class="bk-fig ai-vid"><video id="aiv" src="${f.video}" poster="${f.poster}" autoplay muted loop playsinline controls preload="metadata" aria-label="${f.brand} commercial"></video><figcaption>AI-generated commercial concept · ${f.len} · sound on for the full experience.</figcaption></figure>
+<div class="ai-cards" style="--fa:${f.accent}"><div class="bk-card"><small>Overview</small><p>${f.overview}</p></div><div class="bk-card"><small>Creative direction</small><p class="ai-dir">${f.direction}</p></div><div class="bk-card"><small>My contribution</small><ul>${f.contrib.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>
+<div class="bk-sec"><h3>Storyboard</h3><span>${f.storyLine} Tap a frame to jump there.</span></div>
+<div class="ai-sb" style="--fa:${f.accent2}">${f.frames.map((x,k)=>`<button data-t="${x[0]}"><img src="assets/ai/${x[2]}.webp" alt="${x[3]}" loading="lazy"><span><b>${k+1}</b>${x[1]}</span></button>`).join('')}</div>
+<div class="ai-next">${AIF.length>1?`<button data-f="${nx.id}"><small>Next film</small><b>${nx.name}</b><i>→</i></button>`:`<div><small>More films</small><b>Coming soon</b></div>`}<button class="btn" id="cb2">Back to all work</button></div>`}
+function aiShow(id){const f=AIF.find(x=>x.id===id);cb.dataset.b=f?'ai:'+id:'ai';cb.innerHTML=f?aiFilm(f):aiHub();cs.scrollTop=0;history.replaceState(null,'','#'+(f?id:'aicommercials'));aiBind()}
+function aiBind(){const b2=cb.querySelector('#cb2');if(b2)b2.onclick=closeCase;const bb=cb.querySelector('#aib');if(bb)bb.onclick=()=>aiShow('');
+ cb.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>aiShow(b.dataset.f));
+ cb.querySelectorAll('.ai-film').forEach(b=>{const v=b.querySelector('video');b.onmouseenter=()=>v.play().catch(()=>{});b.onmouseleave=()=>{v.pause()}});
+ const v=cb.querySelector('#aiv');cb.querySelectorAll('.ai-sb button').forEach(b=>b.onclick=()=>{if(v){v.currentTime=+b.dataset.t;v.play().catch(()=>{});v.scrollIntoView({behavior:'smooth',block:'center'})}})}
+function closeCase(){if(cur&&cur.id&&(location.hash==='#'+cur.id||(cur.layout==='ai'&&AIF.some(f=>'#'+f.id===location.hash))))history.replaceState(null,'',location.pathname);cs.querySelectorAll('video').forEach(v=>v.pause());cs.classList.remove('o');document.body.classList.remove('lock')}
+function openCase(p){cur=p;if(cb.dataset.b!==p.dir||p.layout==='ai'){cb.dataset.b=p.dir;
+ cb.innerHTML=p.layout==='ai'?aiHub():p.layout==='fan'?fanCase(p):p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
+ document.getElementById('cb2').onclick=closeCase;if(p.layout==='ai')aiBind();
  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
  cb.querySelectorAll('figure').forEach(f=>io?io.observe(f):f.classList.add('in'))}
  cs.classList.add('o');document.body.classList.add('lock');cs.scrollTop=0;if(p.id)history.replaceState(null,'','#'+p.id);cb.querySelectorAll('video[autoplay]').forEach(v=>{v.play&&v.play().catch(()=>{})})}
@@ -338,7 +399,7 @@ cb.addEventListener('click',e=>{const f=e.target.closest('figure[data-i]');if(f)
 lb.addEventListener('click',e=>{const b=e.target.closest('.lbn');if(b){showLb(li+(b.dataset.d==='p'?-1:1));return}lb.classList.remove('o')});
 document.getElementById('cx').onclick=closeCase;
 addEventListener('keydown',e=>{const o=lb.classList.contains('o');if(e.key==='Escape'){o?lb.classList.remove('o'):closeCase()}if(o&&e.key==='ArrowRight')showLb(li+1);if(o&&e.key==='ArrowLeft')showLb(li-1)});
-const byHash=()=>{const h=location.hash.slice(1),q=h&&P.find(x=>x.id===h);if(q)openCase(q)};byHash();addEventListener('hashchange',byHash);
+const byHash=()=>{const h=location.hash.slice(1),q=h&&P.find(x=>x.id===h);if(q){openCase(q);return}const f=h&&AIF.find(x=>x.id===h);if(f){const a=P.find(x=>x.layout==='ai');if(!cs.classList.contains('o')||cur!==a)openCase(a);if(cb.dataset.b!=='ai:'+h)aiShow(h)}};byHash();addEventListener('hashchange',byHash);
 const R=document.documentElement;
 document.getElementById('tg').onclick=()=>{R.dataset.theme=R.dataset.theme==='light'?'dark':'light'};
 </script>
