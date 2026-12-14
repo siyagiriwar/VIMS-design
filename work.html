@@ -173,7 +173,7 @@ body.lock{overflow:hidden}
 .ai-films{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .ai-film{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .4s,border-color .4s}
 .ai-film:hover{transform:translateY(-6px);border-color:var(--fa)}
-.ai-film-m{position:relative;aspect-ratio:16/9;background:#000}.ai-film-m video{width:100%;height:100%;object-fit:cover;display:block}
+.ai-film-m{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}.ai-film-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.ai-films.odd .ai-film:first-child{grid-column:1/-1}.ai-films.odd .ai-film:first-child .ai-film-m{aspect-ratio:21/9}
 .ai-play{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(5,7,26,.55);backdrop-filter:blur(8px);color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.25)}
 .ai-film-t{padding:20px 22px 24px}.ai-film-t small{color:var(--fa);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:500}
 .ai-film-t h3{font:800 clamp(24px,2.4vw,34px)/1.1 "Plus Jakarta Sans",sans-serif;margin:6px 0}.ai-film-t p{color:var(--mut);margin:0}
@@ -203,6 +203,20 @@ body.lock{overflow:hidden}
 .ai-next i{grid-column:2;grid-row:1/3;font-style:normal;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
 @media(max-width:900px){.ai-films{grid-template-columns:1fr}.ai-cards{grid-template-columns:1fr}.ai-sb{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.ai-sb{grid-template-columns:1fr 1fr}}
+
+.ai-sub{font:400 clamp(18px,1.6vw,22px)/1.3 Outfit,sans-serif;font-style:italic;color:var(--ink);margin:0}
+.ai-vid.v{max-width:420px;margin-left:auto;margin-right:auto}.ai-vid.v video{aspect-ratio:9/16}
+.ai-appr{font:500 clamp(19px,1.7vw,24px)/1.45 Outfit,sans-serif;max-width:820px;margin:clamp(40px,5vw,60px) 0 20px}
+.ai-notes{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);margin:0}
+.ai-notes div{padding:16px 16px 0 0}.ai-notes dt{color:var(--acc);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:500;margin-bottom:6px}.ai-notes dd{margin:0;color:var(--mut);font-size:14px}
+.ai-sb.c6{grid-template-columns:repeat(6,1fr)}
+.ai-sb.v img{aspect-ratio:9/16}
+.ai-sb b{width:auto!important;min-width:22px;padding:0 7px;border-radius:12px!important}
+.ai-sb em{display:block;padding:0 12px 12px;font-style:normal;font-size:13px;color:var(--ink)}
+.ai-still img{aspect-ratio:16/9;object-fit:cover;cursor:default}
+.ai-end{text-align:center;font:800 clamp(24px,3vw,40px)/1.2 "Plus Jakarta Sans",sans-serif;margin:clamp(30px,4vw,50px) 0 0}.ai-end small{display:block;font:500 11px Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+@media(max-width:900px){.ai-notes{grid-template-columns:1fr 1fr}.ai-sb.c6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.ai-sb.c6{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
 <link rel="stylesheet" href="assets/type.css?v=3">
@@ -248,8 +262,35 @@ const AIF=[{id:'mogu-mogu',name:'Mogu Mogu',brand:'Mogu Mogu Watermelon',tag:'A 
  overview:'A playful commercial concept that brings the refreshing world of Mogu Mogu Watermelon to life, with vibrant colour, juicy textures and energetic compositions that capture the fun of its sip-and-chew experience.',
  direction:'Playful · Vibrant · Experimental',contrib:['Concept development','Art direction','Storyboarding','AI video generation'],
  storyLine:'A burst of colour, flavour and playful product storytelling.',
- frames:[[0.3,'0:00','mogu-1','The watermelon slice'],[2,'0:02','mogu-2','The bottle bursts through a watermelon splash'],[5,'0:05','mogu-3','Pouring over ice: chew, sip, refresh'],[7,'0:07','mogu-4','A first sip at a summer café'],[9.8,'0:10','mogu-5','The end card']]}];
-const AIPH=AIF.flatMap(f=>f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]));
+ frames:[[0.3,'0:00','mogu-1','The watermelon slice'],[2,'0:02','mogu-2','The bottle bursts through a watermelon splash'],[5,'0:05','mogu-3','Pouring over ice: chew, sip, refresh'],[7,'0:07','mogu-4','A first sip at a summer café'],[9.8,'0:10','mogu-5','The end card']]},
+{id:'tanishq',name:'Tanishq',brand:'Tanishq Diamonds',sub:'The art of a moment',tag:'“A little light, forever yours.”',accent:'#D4B07A',accent2:'#9C7440',
+ video:'assets/ai/tanishq.mp4',poster:'assets/ai/tanishq-poster.jpg',len:'14 s',
+ overview:'A film that celebrates the quiet beauty of a woman and the little details that make her unforgettable. The diamond pendant becomes the centre of a fleeting, intimate moment: catching sunlight, reflecting movement and becoming part of her everyday elegance.',
+ direction:'Intimate · Sophisticated · Timeless',contrib:['Concept development','Art direction','Storyboarding','AI video generation'],
+ approach:'Rather than a conventional jewellery commercial, it is approached like a luxury fashion film: understated, sensual, elegant and deeply cinematic.',
+ notes:[['Palette','Champagne, warm ivory, antique gold and soft beige'],['Lighting','Natural golden-hour sunlight, realistic reflections and soft shadows'],['Textures','Silk, translucent curtains, skin, travertine and polished gold'],['Camera','Slow handheld movement, macro photography, shallow depth of field'],['Mood','Intimate, sophisticated, feminine and timeless']],
+ storyLine:'Six scenes, one special day: from a quiet preparation to the final brand line.',lab:'scene',
+ frames:[[0.4,'0:00','tanishq-1','The preparation'],[2,'0:02','tanishq-2','The reveal'],[5,'0:05','tanishq-3','The connection'],[7,'0:07','tanishq-4','The moment'],[10,'0:10','tanishq-5','The detail'],[13.5,'0:13','tanishq-6','End frame']],
+ still:['tanishq-still','The pendant'],endline:'A radiant part of you'},
+{id:'gucci-bloom',name:'Gucci Bloom',brand:'Gucci Bloom Parfum',sub:'A fragrance that blooms',tag:'An ode to the beauty of nature, bottled.',accent:'#A9C49A',accent2:'#C98F8F',
+ video:'assets/ai/gucci.mp4',poster:'assets/ai/gucci-poster.jpg',len:'13 s',
+ overview:'A cinematic exploration of fragrance through the language of nature, translating the delicate, feminine world of Gucci Bloom into an immersive visual experience through florals, textures and atmospheric storytelling.',
+ direction:'Luxury · Botanical · Cinematic',contrib:['Concept development','Art direction','Storyboarding','AI video generation'],
+ storyLine:'From nature-inspired imagery to the final product reveal.',lab:'roman',
+ frames:[[0.4,'0:00','gucci-1','Eyes closed among white blossoms'],[3,'0:03','gucci-2','The bottle on a sunlit stone ledge'],[6,'0:06','gucci-3','A hand brushing jasmine'],[9,'0:09','gucci-4','Walking through the garden'],[12.6,'0:13','gucci-5','The product reveal by the fountain']]},
+{id:'gully-labs',name:'Ghungroo',brand:'Gully Labs',sub:'Tradition on the move',tag:'Where heritage finds its rhythm.',accent:'#D9A441',accent2:'#B3242B',vertical:true,
+ video:'assets/ai/ghungru.mp4',poster:'assets/ai/ghungru-poster.jpg',len:'11 s, vertical',
+ overview:'A fashion-led product film exploring the meeting point of Indian heritage and contemporary sneaker culture, celebrating traditional influences through bold compositions, intricate details and modern visual storytelling.',
+ direction:'Cultural · Editorial · Contemporary',contrib:['Concept development','Art direction','Storyboarding','AI video generation'],
+ storyLine:'A journey through heritage, craftsmanship and contemporary expression.',lab:'no',
+ frames:[[0.4,'0:00','ghungru-1','Opening the box'],[2,'0:02','ghungru-2','Ghungroo bells on the sneaker'],[5,'0:05','ghungru-3','The stitched detail'],[8,'0:08','ghungru-4','Walking in a silk saree'],[10.5,'0:10','ghungru-5','The end frame']]},
+{id:'bluorng',name:'Bluorng',brand:'Bluorng · The Dragonfly Effect',sub:'Built to move different',tag:'Streetwear, staged like a gallery piece.',accent:'#E0453E',accent2:'#3E6FD1',
+ video:'assets/ai/bluorng.mp4',poster:'assets/ai/bluorng-poster.jpg',len:'15 s',
+ overview:'A moody streetwear film for Bluorng’s Dragonfly drop. A single figure in the red dragonfly tee moves through a bare concrete set: stepping through a circular portal, turning to show the back print, and settling into stillness under shafts of light.',
+ direction:'Moody · Architectural · Streetwear',contrib:['Concept development','Art direction','Storyboarding','AI video generation'],
+ storyLine:'Five beats, from the entrance to the brand line.',lab:'num',
+ frames:[[0.4,'0:00','bluorng-1','Stepping through the circular portal'],[3,'0:03','bluorng-2','The dragonfly back print'],[6,'0:06','bluorng-3','Close-up with the cap'],[10,'0:10','bluorng-4','Seated under shafts of light'],[14.5,'0:14','bluorng-5','The brand line']]}];
+const AIPH=AIF.flatMap(f=>f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]).concat(f.still?[[f.still[0],f.name+': '+f.still[1]]]:[]));
 const P=[
  {id:'sher',layout:'book',cat:'Illustration',title:'Sher-o-Shakkar',client:'Akbar and Birbal’s Adventure · Phad painting',img:'',url:'',photos:SHER,dir:'sher',unit:'spreads',cta:'View the project ↗',blurb:'An illustrated storybook that retells Akbar and Birbal’s tales in the visual language of Phad painting, with a book jacket and motion pieces.'},
  {id:'fanblade',layout:'fan',cat:'Styling',cats:['Styling','Photography','Illustration'],title:'Fanblade: Silk & Steel',client:'Summer ’25 collection · Five looks',img:'',url:'',photos:FAN,dir:'fanblade',mos:['f03','lineup','f14','f16','f01'],unit:'images',cta:'View the project ↗',blurb:'A streetwear collection that turns the folding fan into armour: research, styling, illustration and a studio photoshoot.'},
@@ -371,17 +412,18 @@ ${bd('flats')}
 <div class="bk-sec"><h3>Styling board</h3><span>Scroll inside the frame</span></div>
 <div class="fb-scroll">${bd('styling')}</div>
 <div class="end"><a class="btn" href="https://www.behance.net/gallery/224374171/FANBLADE-a-summer25-collection" target="_blank" rel="noopener">View on Behance <b>↗</b></a> <button class="btn ghost" id="cb2">Back to all work</button></div>`}
-function aiHub(){return `<header class="bk-head"><div><div class="eyebrow">Mini-series · AI films</div><h2>AI Commercials</h2><p class="bk-sub">Brand films, each in its own visual world.</p></div>
+function aiHub(){return `<header class="bk-head"><div><div class="eyebrow">Mini-series · AI films</div><h2>AI Commercials</h2><p class="bk-sub">${[,"One","Two","Three","Four","Five","Six","Seven"][AIF.length]} brand films, ${["","one","two","three","four","five","six","seven"][AIF.length]} visual worlds.</p></div>
 <dl class="bk-meta"><div><dt>Films</dt><dd>${AIF.map(f=>f.name).join(' · ')}</dd></div><div><dt>Format</dt><dd>AI-generated commercials</dd></div><div style="grid-column:1/-1"><dt>My contribution</dt><dd>Concept development · Art direction · Storyboarding · AI video generation</dd></div></dl></header>
-<div class="ai-films">${AIF.map((f,i)=>`<button class="ai-film" data-f="${f.id}" style="--fa:${f.accent};--fb:${f.accent2}"><div class="ai-film-m"><video src="${f.video}" poster="${f.poster}" muted loop playsinline preload="metadata"></video><span class="ai-play">▶</span></div><div class="ai-film-t"><small>Film ${String(i+1).padStart(2,'0')}</small><h3>${f.name}</h3><p>${f.tag}</p></div></button>`).join('')}</div>
+<div class="ai-films${AIF.length%2?' odd':''}">${AIF.map((f,i)=>`<button class="ai-film" data-f="${f.id}" style="--fa:${f.accent};--fb:${f.accent2}"><div class="ai-film-m"><video src="${f.video}" poster="${f.poster}" muted loop playsinline preload="metadata"></video><span class="ai-play">▶</span></div><div class="ai-film-t"><small>Film ${String(i+1).padStart(2,'0')}</small><h3>${f.name}</h3><p>${f.tag}</p></div></button>`).join('')}</div>
 <div class="end"><button class="btn" id="cb2">Back to all work</button></div>`}
 function aiFilm(f){const i=AIF.indexOf(f),nx=AIF[(i+1)%AIF.length];return `<div class="ai-top"><button class="btn ghost" id="aib">← AI Commercials</button><span>Film ${String(i+1).padStart(2,'0')} / ${String(AIF.length).padStart(2,'0')}</span></div>
-<div class="ai-hero" style="--fa:${f.accent};--fb:${f.accent2}"><div class="eyebrow">${f.brand}</div><h2>${f.name}</h2><div class="ai-pills">${f.pills.map(x=>`<span style="background:${x[1]}">${x[0]}</span>`).join('')}</div><p class="bk-sub">${f.tag}</p></div>
-<figure class="bk-fig ai-vid"><video id="aiv" src="${f.video}" poster="${f.poster}" autoplay muted loop playsinline controls preload="metadata" aria-label="${f.brand} commercial"></video><figcaption>AI-generated commercial concept · ${f.len} · sound on for the full experience.</figcaption></figure>
+<div class="ai-hero" style="--fa:${f.accent};--fb:${f.accent2}"><div class="eyebrow">${f.brand}</div><h2>${f.name}</h2>${f.pills?`<div class="ai-pills">${f.pills.map(x=>`<span style="background:${x[1]}">${x[0]}</span>`).join('')}</div>`:`<p class="ai-sub">${f.sub}</p>`}<p class="bk-sub">${f.tag}</p></div>
+<figure class="bk-fig ai-vid${f.vertical?' v':''}"><video id="aiv" src="${f.video}" poster="${f.poster}" autoplay muted loop playsinline controls preload="metadata" aria-label="${f.brand} commercial"></video><figcaption>AI-generated commercial concept · ${f.len} · sound on for the full experience.</figcaption></figure>
 <div class="ai-cards" style="--fa:${f.accent}"><div class="bk-card"><small>Overview</small><p>${f.overview}</p></div><div class="bk-card"><small>Creative direction</small><p class="ai-dir">${f.direction}</p></div><div class="bk-card"><small>My contribution</small><ul>${f.contrib.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>
-<div class="bk-sec"><h3>Storyboard</h3><span>${f.storyLine} Tap a frame to jump there.</span></div>
-<div class="ai-sb" style="--fa:${f.accent2}">${f.frames.map((x,k)=>`<button data-t="${x[0]}"><img src="assets/ai/${x[2]}.webp" alt="${x[3]}" loading="lazy"><span><b>${k+1}</b>${x[1]}</span></button>`).join('')}</div>
+${f.approach?`<p class="ai-appr">${f.approach}</p>`:''}${f.notes?`<dl class="ai-notes">${f.notes.map(n=>`<div><dt>${n[0]}</dt><dd>${n[1]}</dd></div>`).join('')}</dl>`:''}<div class="bk-sec"><h3>Storyboard</h3><span>${f.storyLine} Tap a frame to jump there.</span></div>
+<div class="ai-sb${f.vertical?' v':''}${f.frames.length>5?' c6':''}" style="--fa:${f.accent2}">${f.frames.map((x,k)=>`<button data-t="${x[0]}"><img src="assets/ai/${x[2]}.webp" alt="${x[3]}" loading="lazy"><span><b class="l-${f.lab||'num'}">${aiLab(f.lab,k)}</b>${x[1]}</span>${f.lab==='scene'?`<em>${x[3]}</em>`:''}</button>`).join('')}</div>${f.still?`<div class="bk-sec"><h3>Stills</h3><span>${f.still[1]}</span></div><figure class="bk-fig ai-still"><img src="assets/ai/${f.still[0]}.webp" alt="${f.still[1]}" loading="lazy"></figure>${f.endline?`<p class="ai-end"><small>End line</small>${f.endline}</p>`:''}`:''}
 <div class="ai-next">${AIF.length>1?`<button data-f="${nx.id}"><small>Next film</small><b>${nx.name}</b><i>→</i></button>`:`<div><small>More films</small><b>Coming soon</b></div>`}<button class="btn" id="cb2">Back to all work</button></div>`}
+function aiLab(l,k){const n=k+1;return l==='scene'?'Scene '+String(n).padStart(2,'0'):l==='roman'?['i','ii','iii','iv','v','vi','vii'][k]+'.':l==='no'?'No. '+String(n).padStart(2,'0'):n}
 function aiShow(id){const f=AIF.find(x=>x.id===id);cb.dataset.b=f?'ai:'+id:'ai';cb.innerHTML=f?aiFilm(f):aiHub();cs.scrollTop=0;history.replaceState(null,'','#'+(f?id:'aicommercials'));aiBind()}
 function aiBind(){const b2=cb.querySelector('#cb2');if(b2)b2.onclick=closeCase;const bb=cb.querySelector('#aib');if(bb)bb.onclick=()=>aiShow('');
  cb.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>aiShow(b.dataset.f));
