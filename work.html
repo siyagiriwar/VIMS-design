@@ -6,13 +6,13 @@
 <title>Work — VIMS design</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b36;--bg2:#0d1560;--ink:#fff;--mut:#a9b2de;--acc:#5cb8ff;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.14);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="light"]{--bg:#f1f4ff;--bg2:#dbe4ff;--ink:#0a1040;--mut:#4a547f;--acc:#1f5fff;--card:rgba(10,16,64,.05);--line:rgba(10,16,64,.15);color-scheme:light}
 *{box-sizing:border-box;margin:0}
-body{background:radial-gradient(120% 60% at 85% 0,var(--bg2),var(--bg) 60%) no-repeat,var(--bg);color:var(--ink);font:300 17px/1.6 Outfit,system-ui,sans-serif;min-height:100vh;transition:background .4s,color .4s}
-h1,h3,.logo{font-family:"Plus Jakarta Sans",Outfit,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+body{background:radial-gradient(120% 60% at 85% 0,var(--bg2),var(--bg) 60%) no-repeat,var(--bg);color:var(--ink);font:300 17px/1.6 Inter,system-ui,sans-serif;min-height:100vh;transition:background .4s,color .4s}
+h1,h3,.logo{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
 a{color:inherit;text-decoration:none}.acc{color:var(--acc)}
 .wrap{padding:0 clamp(20px,5vw,90px)}
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,3vw,44px)}
@@ -26,13 +26,13 @@ header{padding:clamp(40px,7vw,90px) 0 30px}
 h1{font-size:clamp(44px,8vw,110px);margin-bottom:18px}
 header p{color:var(--mut);max-width:520px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 40px}
-.filters button{font:400 15px Outfit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:40px;padding:9px 20px;cursor:pointer;transition:background .25s,border-color .25s}
+.filters button{font:400 15px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:40px;padding:9px 20px;cursor:pointer;transition:background .25s,border-color .25s}
 .filters button:hover{border-color:var(--acc)}
 .filters button.on{background:var(--acc);border-color:var(--acc);color:#070b36}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding-bottom:110px}
 .card{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
 .card:hover{transform:translateY(-6px);border-color:var(--acc)}
-.pic{aspect-ratio:4/5;display:grid;place-items:center;font:800 clamp(56px,9vw,96px) "Plus Jakarta Sans";color:rgba(255,255,255,.85);background-size:cover;background-position:center}
+.pic{aspect-ratio:4/5;display:grid;place-items:center;font:800 clamp(56px,9vw,96px) "Bricolage Grotesque",sans-serif;color:rgba(255,255,255,.85);background-size:cover;background-position:center}
 .pic.has{color:transparent}
 .meta{padding:18px 20px 22px}
 .meta small{color:var(--acc);font-weight:500;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
@@ -40,7 +40,7 @@ header p{color:var(--mut);max-width:520px}
 .meta span{color:var(--mut);font-size:15px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:500}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:50px;background:var(--ink);color:var(--bg);font:500 15px Outfit,sans-serif;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:50px;background:var(--ink);color:var(--bg);font:500 15px Inter,sans-serif;border:0;cursor:pointer}
 .card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
 .card.feat .meta{padding:clamp(22px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:8px;order:-1}
 .card.feat .meta h3{font-size:clamp(28px,3.6vw,54px);margin:8px 0 2px}
@@ -55,15 +55,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 .card.feat:hover .mos img{transform:scale(1.06)}
 #cs{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s}
 #cs.o{transform:none;visibility:visible;transition:transform .8s cubic-bezier(.7,0,.2,1)}
-#cx{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,44px);z-index:5;height:46px;padding:0 20px;border-radius:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);color:var(--ink);font:500 14px Outfit,sans-serif;cursor:pointer}
+#cx{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,44px);z-index:5;height:46px;padding:0 20px;border-radius:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .cw{padding:clamp(84px,11vh,120px) clamp(16px,4vw,70px) 80px;max-width:1500px;margin:0 auto}
-.cw h2{font:800 clamp(34px,6vw,84px)/1.05 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:14px 0 14px}
+.cw h2{font:800 clamp(34px,6vw,84px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:14px 0 14px}
 .lead{color:var(--mut);max-width:none;margin-bottom:40px}
 .col{columns:3;column-gap:14px}
 .col.wide{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;columns:auto}.col.wide figure{margin:0}.col.wide{grid-auto-flow:dense}.col.wide img{object-position:50% 50%}
 .hero{margin:0 0 14px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;width:100%;background:#000}.hero video{width:100%;height:100%;display:block;object-fit:cover}
 .mos.wide{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;aspect-ratio:auto}.mos.wide div{aspect-ratio:16/9}.mos.wide div:first-child{grid-row:auto;grid-column:1/-1}.mos.wide video{width:100%;height:100%;object-fit:cover;display:block}.mos.wide img{object-position:50% 50%}
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:34px clamp(24px,5vw,80px);border-top:1px solid var(--line);padding-top:34px;margin:0 0 48px;max-width:none}.story h3{font:700 clamp(22px,2.4vw,30px)/1.15 "Plus Jakarta Sans",Outfit,sans-serif}.story p{color:var(--mut);margin:0 0 12px;max-width:62ch}.col.wide figure.full{grid-column:1/-1}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:34px clamp(24px,5vw,80px);border-top:1px solid var(--line);padding-top:34px;margin:0 0 48px;max-width:none}.story h3{font:700 clamp(22px,2.4vw,30px)/1.15 "Bricolage Grotesque",Inter,sans-serif}.story p{color:var(--mut);margin:0 0 12px;max-width:62ch}.col.wide figure.full{grid-column:1/-1}
 @media(max-width:700px){.story{grid-template-columns:1fr;gap:10px}.story div{margin-bottom:22px}}
 @media(max-width:700px){.col.wide{grid-template-columns:1fr}.vids{grid-template-columns:1fr!important}}
 .col figure{break-inside:avoid;margin:0 0 14px;overflow:hidden;border-radius:16px;cursor:zoom-in;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
@@ -95,7 +95,7 @@ body.lock{overflow:hidden}
 .bk-hero{margin:0 0 clamp(50px,6vw,90px)}.bk-hero video{aspect-ratio:3676/1266;object-fit:cover}
 .bk-flip{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;margin:clamp(50px,6vw,90px) 0}
 .bk-flip video{aspect-ratio:16/9;object-fit:cover;background:#e9e9ec}
-.bk-flip h3,.bk-sec h3{font:800 clamp(24px,2.6vw,38px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:10px 0 12px}
+.bk-flip h3,.bk-sec h3{font:800 clamp(24px,2.6vw,38px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:10px 0 12px}
 .bk-flip p{color:var(--mut)}
 .bk-sec{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px;margin:clamp(50px,6vw,90px) 0 22px}
 .bk-sec span{color:var(--mut);font-size:14px}
@@ -124,7 +124,7 @@ body.lock{overflow:hidden}
 .mos.ux{grid-template-columns:1fr;aspect-ratio:auto}.mos.ux div{aspect-ratio:16/10}.mos.ux img{object-position:50% 40%}
 .ux-hero img{aspect-ratio:auto;border-radius:22px}
 .ux-feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ux-feat h4{font:800 clamp(20px,2vw,26px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:0}.ux-feat p{color:var(--mut);margin:0}
+.ux-feat h4{font:800 clamp(20px,2vw,26px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0}.ux-feat p{color:var(--mut);margin:0}
 .ux-b{display:grid;gap:clamp(16px,2.4vw,30px)}
 .ux-b figure{margin:0;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.ux-b figure.in{opacity:1;transform:none}
 .ux-b img{width:100%;height:auto;display:block;border-radius:18px;background:#0b0b10}
@@ -157,8 +157,8 @@ body.lock{overflow:hidden}
 .fb-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fb-two .fb-bd{margin:0}
 .fb-two+.bk-cap{margin:10px 0 14px}
 .fb-lead{color:var(--mut);max-width:620px;margin:-6px 0 26px}
-.fb-look{margin-bottom:34px}.fb-look h4{font:800 20px "Plus Jakarta Sans",sans-serif;margin:0 0 14px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.fb-look h4 span{font:400 14px Outfit,sans-serif;color:var(--mut)}
+.fb-look{margin-bottom:34px}.fb-look h4{font:800 20px "Bricolage Grotesque",sans-serif;margin:0 0 14px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.fb-look h4 span{font:400 14px Inter,sans-serif;color:var(--mut)}
 .fb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.fb-grid.c3{grid-template-columns:repeat(3,1fr);max-width:78%}.fb-grid.c5{grid-template-columns:repeat(5,1fr)}
 .fb-grid figure{margin:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#efece6;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .fb-grid figure.in{opacity:1;transform:none}
@@ -176,7 +176,7 @@ body.lock{overflow:hidden}
 .ai-film-m{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}.ai-film-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.ai-films.odd .ai-film:first-child{grid-column:1/-1}.ai-films.odd .ai-film:first-child .ai-film-m{aspect-ratio:21/9}
 .ai-play{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(5,7,26,.55);backdrop-filter:blur(8px);color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.25)}
 .ai-film-t{padding:20px 22px 24px}.ai-film-t small{color:var(--fa);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:500}
-.ai-film-t h3{font:800 clamp(24px,2.4vw,34px)/1.1 "Plus Jakarta Sans",sans-serif;margin:6px 0}.ai-film-t p{color:var(--mut);margin:0}
+.ai-film-t h3{font:800 clamp(24px,2.4vw,34px)/1.1 "Bricolage Grotesque",sans-serif;margin:6px 0}.ai-film-t p{color:var(--mut);margin:0}
 #aib{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line);padding:10px 20px}#aib:hover{border-color:var(--acc)}
 .ai-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(30px,4vw,50px)}.ai-top span{color:var(--mut);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .ai-hero{text-align:center;position:relative;padding:clamp(10px,2vw,30px) 0 clamp(26px,3vw,40px)}
@@ -199,14 +199,14 @@ body.lock{overflow:hidden}
 .ai-next>button:first-child,.ai-next>div{all:unset;cursor:pointer;display:grid;grid-template-columns:auto auto;column-gap:18px;align-items:center}
 .ai-next>div{cursor:default}
 .ai-next small{grid-column:1;color:var(--mut);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
-.ai-next b{grid-column:1;font:800 clamp(26px,3vw,40px)/1.1 "Plus Jakarta Sans",sans-serif}
+.ai-next b{grid-column:1;font:800 clamp(26px,3vw,40px)/1.1 "Bricolage Grotesque",sans-serif}
 .ai-next i{grid-column:2;grid-row:1/3;font-style:normal;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
 @media(max-width:900px){.ai-films{grid-template-columns:1fr}.ai-cards{grid-template-columns:1fr}.ai-sb{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.ai-sb{grid-template-columns:1fr 1fr}}
 
-.ai-sub{font:400 clamp(18px,1.6vw,22px)/1.3 Outfit,sans-serif;font-style:italic;color:var(--ink);margin:0}
+.ai-sub{font:400 clamp(18px,1.6vw,22px)/1.3 Inter,sans-serif;font-style:italic;color:var(--ink);margin:0}
 .ai-vid.v{max-width:420px;margin-left:auto;margin-right:auto}.ai-vid.v video{aspect-ratio:9/16}
-.ai-appr{font:500 clamp(19px,1.7vw,24px)/1.45 Outfit,sans-serif;max-width:820px;margin:clamp(40px,5vw,60px) 0 20px}
+.ai-appr{font:500 clamp(19px,1.7vw,24px)/1.45 Inter,sans-serif;max-width:820px;margin:clamp(40px,5vw,60px) 0 20px}
 .ai-notes{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);margin:0}
 .ai-notes div{padding:16px 16px 0 0}.ai-notes dt{color:var(--acc);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:500;margin-bottom:6px}.ai-notes dd{margin:0;color:var(--mut);font-size:14px}
 .ai-sb.c6{grid-template-columns:repeat(6,1fr)}
@@ -214,7 +214,7 @@ body.lock{overflow:hidden}
 .ai-sb b{width:auto!important;min-width:22px;padding:0 7px;border-radius:12px!important}
 .ai-sb em{display:block;padding:0 12px 12px;font-style:normal;font-size:13px;color:var(--ink)}
 .ai-still img{aspect-ratio:16/9;object-fit:cover;cursor:default}
-.ai-end{text-align:center;font:800 clamp(24px,3vw,40px)/1.2 "Plus Jakarta Sans",sans-serif;margin:clamp(30px,4vw,50px) 0 0}.ai-end small{display:block;font:500 11px Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.ai-end{text-align:center;font:800 clamp(24px,3vw,40px)/1.2 "Bricolage Grotesque",sans-serif;margin:clamp(30px,4vw,50px) 0 0}.ai-end small{display:block;font:500 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 @media(max-width:900px){.ai-notes{grid-template-columns:1fr 1fr}.ai-sb.c6{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.ai-sb.c6{grid-template-columns:1fr 1fr}}
 

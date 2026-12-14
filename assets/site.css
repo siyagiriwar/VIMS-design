@@ -3,8 +3,8 @@
 :root[data-theme="light"]{--bg:#f1f4ff;--bg2:#dbe4ff;--ink:#0a1040;--mut:#4a547f;--acc:#1f5fff;--card:rgba(10,16,64,.05);--line:rgba(10,16,64,.15);color-scheme:light}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:300 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
-h1,h2,h3,.d{font-family:"Plus Jakarta Sans",Outfit,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+h1,h2,h3,.d{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
 a{color:inherit;text-decoration:none}
 .acc{color:var(--acc)}
 .wrap{padding:0 clamp(20px,5vw,90px)}
@@ -13,7 +13,7 @@ section{padding:clamp(70px,11vw,150px) 0;position:relative}
 /* loader */
 #ld{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
 #ld.go{transform:translateY(-100%)}
-#ld b{font:800 clamp(60px,14vw,180px) "Plus Jakarta Sans";letter-spacing:-.03em}
+#ld b{font:800 clamp(60px,14vw,180px) "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
 #ld small{display:block;text-align:center;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--mut)}
 /* cursor */
 #cd,#cr{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;display:none}
@@ -24,7 +24,7 @@ section{padding:clamp(70px,11vw,150px) 0;position:relative}
 /* nav */
 nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,3vw,44px);transition:background .4s,backdrop-filter .4s}
 nav.s{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px)}
-.logo{font:800 24px "Plus Jakarta Sans";letter-spacing:-.03em}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
 .links{display:flex;gap:34px;font-weight:400;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .links a{position:relative}
 .links a:after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .4s}
@@ -33,7 +33,7 @@ nav.s{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:bl
 .tg{width:68px;height:38px;border-radius:30px;border:1px solid var(--line);background:var(--card);position:relative;cursor:pointer;color:var(--ink)}
 .tg i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:var(--ink);transition:transform .45s cubic-bezier(.6,0,.2,1)}
 :root[data-theme="light"] .tg i{transform:translateX(30px)}
-.btn{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 26px;border-radius:50px;background:#fff;color:#070b36;font-weight:500;border:0;font:500 16px Outfit;cursor:pointer;will-change:transform}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 26px;border-radius:50px;background:#fff;color:#070b36;font-weight:500;border:0;font:500 16px Inter,sans-serif;cursor:pointer;will-change:transform}
 :root[data-theme="light"] .btn:not(.ghost){background:#0a1040;color:#fff}
 .btn b{width:42px;height:42px;border-radius:50%;background:#070b36;color:#fff;display:grid;place-items:center;font-weight:400;transition:transform .5s cubic-bezier(.6,0,.2,1)}
 :root[data-theme="light"] .btn:not(.ghost) b{background:#fff;color:#0a1040}
@@ -67,7 +67,7 @@ nav .tg.sp i:after{animation:sp .7s cubic-bezier(.2,.9,.3,1.2)}
 .ch{display:inline-block;transform:translateY(110%) rotate(8deg);opacity:0;transition:transform 1s cubic-bezier(.2,.9,.2,1),opacity 1s}
 .in .ch{transform:none;opacity:1}
 .mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
-#hero p{font:800 clamp(18px,min(2.4vw,3.6vh),32px)/1.15 "Plus Jakarta Sans";letter-spacing:-.015em;margin:20px 0 26px;position:relative}
+#hero p{font:800 clamp(18px,min(2.4vw,3.6vh),32px)/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em;margin:20px 0 26px;position:relative}
 #rot{display:block;color:var(--acc);height:1.2em;overflow:hidden}
 #rot span{display:block;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .hb{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative}
@@ -76,7 +76,7 @@ nav .tg.sp i:after{animation:sp .7s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes ln{50%{transform:scaleX(.2);transform-origin:left}}
 /* marquee */
 .mq{overflow:hidden;background:#fff;color:#1f5fff;border-block:1px solid rgba(10,16,64,.12);padding:18px 0;white-space:nowrap}
-.mq div{display:inline-flex;gap:40px;animation:mq 30s linear infinite;font:800 clamp(22px,3vw,40px) "Plus Jakarta Sans";letter-spacing:-.03em;text-transform:uppercase}
+.mq div{display:inline-flex;gap:40px;animation:mq 30s linear infinite;font:800 clamp(22px,3vw,40px) "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;text-transform:uppercase}
 .mq:hover div{animation-play-state:paused}
 .mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px #1f5fff}
 .mqw{position:relative;height:clamp(118px,9vw,150px);overflow:hidden}
@@ -96,7 +96,7 @@ nav .tg.sp i:after{animation:sp .7s cubic-bezier(.2,.9,.3,1.2)}
 .stat{display:flex;gap:16px;align-items:flex-end;position:relative}
 .stat:before{content:"";position:absolute;top:-37px;left:0;height:1px;width:0;background:var(--acc);transition:width 1.4s}
 .rv.in .stat:before,.stats.in .stat:before{width:100%}
-.stat b{font:800 clamp(60px,8vw,110px)/.8 "Plus Jakarta Sans";color:var(--acc);letter-spacing:-.03em}
+.stat b{font:800 clamp(60px,8vw,110px)/.8 "Bricolage Grotesque",sans-serif;color:var(--acc);letter-spacing:-.03em}
 .stat span{font-size:15px;max-width:130px;color:var(--mut);line-height:1.3}
 .ul{margin-left:auto;border-bottom:1px solid var(--ink);padding-bottom:4px;font-weight:400}
 .dg{display:inline-block;height:1em;overflow:hidden}
@@ -108,20 +108,20 @@ nav .tg.sp i:after{animation:sp .7s cubic-bezier(.2,.9,.3,1.2)}
 
 .chips{display:flex;gap:14px;margin-top:70px;overflow:hidden}
 .chips div{display:flex;gap:14px;animation:mq 28s linear infinite}
-.chips span{flex:none;width:210px;height:84px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card),transparent);display:grid;place-items:center;font:800 15px "Plus Jakarta Sans";letter-spacing:.04em;color:var(--mut);transition:.4s}
+.chips span{flex:none;width:210px;height:84px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card),transparent);display:grid;place-items:center;font:800 15px "Bricolage Grotesque",sans-serif;letter-spacing:.04em;color:var(--mut);transition:.4s}
 .chips span:hover{color:var(--ink);border-color:var(--acc);transform:translateY(-6px)}
 /* work */
 #work .box{border:1px solid var(--line);border-radius:44px;background:linear-gradient(135deg,var(--bg2),var(--bg) 60%);margin:0 clamp(10px,1.5vw,24px);padding:clamp(30px,5vw,90px) clamp(22px,4vw,90px);display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:30px;align-items:center;overflow:hidden}
 h2{font-size:clamp(40px,6vw,92px)}
 .sub{color:var(--mut);margin:26px 0 50px;max-width:460px}
 #cnt{color:var(--acc);letter-spacing:.2em;font-size:14px}
-#wt{font:800 clamp(30px,4vw,56px) "Plus Jakarta Sans";letter-spacing:-.02em;margin:8px 0 4px}
+#wt{font:800 clamp(30px,4vw,56px) "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:8px 0 4px}
 .ar{display:flex;gap:14px;align-items:center;margin-top:34px;flex-wrap:wrap}
 .ar button{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:.3s}
 .ar button:hover{background:var(--ink);color:var(--bg);transform:scale(1.08)}
 .stage{position:relative;height:clamp(420px,46vw,600px);perspective:1400px}
 .ph{position:absolute;left:50%;top:50%;width:min(300px,55%);aspect-ratio:9/16;margin:calc(min(300px,55%)*-.89) 0 0 calc(min(300px,55%)/-2);border-radius:26px;border:1px solid var(--line);overflow:hidden;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;cursor:pointer}
-.ph em{font:800 clamp(50px,7vw,100px)/.85 "Plus Jakarta Sans";opacity:.9;font-style:normal;letter-spacing:-.02em;word-break:break-all}
+.ph em{font:800 clamp(50px,7vw,100px)/.85 "Bricolage Grotesque",sans-serif;opacity:.9;font-style:normal;letter-spacing:-.02em;word-break:break-all}
 .ph small{letter-spacing:.16em;text-transform:uppercase;font-size:11px;margin-top:10px;opacity:.85}
 .bars{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px;opacity:0;transition:.4s}
 .ph.act .bars{opacity:1}
@@ -182,7 +182,7 @@ h2{font-size:clamp(40px,6vw,92px)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
 .st{border:1px solid var(--line);border-radius:28px;padding:30px;background:var(--card);transition:transform .5s,border-color .5s,opacity .8s;min-height:340px;display:flex;flex-direction:column}
 .st:hover{transform:translateY(-10px);border-color:var(--acc)}
-.st .n{font:800 70px "Plus Jakarta Sans";background:linear-gradient(180deg,var(--acc),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:46px}
+.st .n{font:800 70px "Bricolage Grotesque",sans-serif;background:linear-gradient(180deg,var(--acc),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:46px}
 .st h3{font-size:32px;margin-bottom:12px}
 .st p{color:var(--mut);margin-bottom:auto}
 .st small{border-top:1px solid var(--line);padding-top:14px;margin-top:20px;color:var(--mut);font-size:14px}
@@ -193,7 +193,7 @@ h2{font-size:clamp(40px,6vw,92px)}
 #cta h2 a:hover{letter-spacing:.01em;color:var(--acc)}
 footer{border-top:1px solid var(--line);padding:50px 0 30px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;color:var(--mut);font-size:15px}
 footer a:hover{color:var(--acc)}
-footer h4{font:500 12px Outfit;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+footer h4{font:500 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
 footer ul{list-style:none;padding:0}
 .wa{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;z-index:60;animation:pu 3s infinite;font-size:26px}
 @keyframes pu{50%{box-shadow:0 0 0 14px rgba(92,184,255,.12)}}
@@ -207,7 +207,7 @@ footer ul{list-style:none;padding:0}
 .fc figure{aspect-ratio:9/10;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center}
 .fc img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .fc:hover img{transform:scale(1.04)}
-.fc .mono{font:800 clamp(70px,10vw,150px) "Plus Jakarta Sans",Outfit,sans-serif;color:var(--acc);letter-spacing:-.04em}
+.fc .mono{font:800 clamp(70px,10vw,150px) "Bricolage Grotesque",Inter,sans-serif;color:var(--acc);letter-spacing:-.04em}
 .fc h3{font-size:clamp(26px,2.6vw,38px);margin-top:22px}
 .fc p{color:var(--mut);margin-top:10px;max-width:46ch}
 .fc a.ul{display:inline-block;margin:16px 0 0}
@@ -232,7 +232,7 @@ body.fo{overflow:hidden}
 .bg{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;place-items:center;line-height:1}
 #mm{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 28px;transform:translateY(-100%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
 #mm.o{transform:none}
-#mm a{font:800 clamp(34px,11vw,56px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+#mm a{font:800 clamp(34px,11vw,56px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
 #mm a.c{color:var(--acc)}
 body.lock{overflow:hidden}
 @media(min-width:801px){#mm{display:none}}
@@ -270,7 +270,7 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 }
 #cs{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .9s cubic-bezier(.7,0,.2,1),visibility 0s .9s}
 #cs.o{transform:none;visibility:visible;transition:transform .9s cubic-bezier(.7,0,.2,1)}
-#cx{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,44px);z-index:5;height:46px;padding:0 20px;border-radius:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);color:var(--ink);font:500 14px Outfit,sans-serif;cursor:pointer}
+#cx{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:clamp(16px,3vw,44px);z-index:5;height:46px;padding:0 20px;border-radius:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .cw{padding:clamp(84px,11vh,130px) clamp(20px,5vw,90px) 90px;max-width:1500px;margin:0 auto}
 .c1{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,70px);align-items:center}
 .c1 h2{font-size:clamp(32px,4.6vw,70px);margin:16px 0}
@@ -285,7 +285,7 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 .c2 p{color:var(--mut);margin-bottom:14px;max-width:760px}
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:26px 0 20px}
 .feats>div{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
-.feats h4{font:800 20px "Plus Jakarta Sans",sans-serif;margin:6px 0 8px;letter-spacing:-.015em}
+.feats h4{font:800 20px "Bricolage Grotesque",sans-serif;margin:6px 0 8px;letter-spacing:-.015em}
 .feats p{color:var(--mut);font-size:15px}
 .chap{margin-top:90px}
 .chap h3{font-size:clamp(28px,3.6vw,52px)}
