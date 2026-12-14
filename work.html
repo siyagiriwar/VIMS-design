@@ -260,6 +260,59 @@ body.lock{overflow:hidden}
 .rd-masc .rd-f:last-child img{object-position:50% 50%}
 @media(max-width:900px){.rd-story{grid-template-columns:1fr}.rd-cw{grid-template-columns:1fr 1fr}.rd-masc{grid-template-columns:1fr 1fr}.rd-masc .rd-f:last-child{grid-column:1/-1;aspect-ratio:1}}
 @media(max-width:600px){.rd-two{grid-template-columns:1fr}}
+/* Mitéra Crafts */
+.mos.mt>div:first-child{background:#F3EEE4}.mos.mt>div:first-child>video{object-fit:cover}
+.mt{--mc:#F7F2E8;--ms:#6A7A3F;--mp:#B5C16B;--mm:#F4B55A;--mtc:#D96A3A;--mo:#4F5219}
+.mt .se{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:0}
+.mt .jo{font-family:Jost,Inter,sans-serif}
+.mt-f{margin:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--mc)}.mt-f img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}.mt-f:hover img{transform:scale(1.03)}
+.mt-wide{margin:14px 0 0}.mt-wide img{height:auto}
+.mt-hero video{aspect-ratio:16/9;object-fit:cover;background:#F3EEE4}
+.mt-story{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:clamp(40px,5vw,70px)}
+.mt-name{background:var(--ms);color:var(--mc);border-radius:22px;padding:clamp(28px,3.4vw,50px);display:flex;flex-direction:column;justify-content:space-between;min-height:380px}
+.mt-name small,.mt-k{font:500 11px Jost,Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.mt-name b{display:block;font:500 clamp(64px,8vw,120px)/.9 "Cormorant Garamond",Georgia,serif;margin:auto 0 14px}
+.mt-name i{font:italic 500 clamp(20px,1.8vw,26px) "Cormorant Garamond",Georgia,serif;opacity:.9}
+.mt-txt{padding:clamp(6px,1vw,12px) 0 0 clamp(0px,2vw,30px)}.mt-txt h3{font:800 clamp(28px,3vw,44px)/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:12px 0 18px}.mt-txt p{color:var(--mut);margin:0 0 14px}
+.mt-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.mt-duo div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card)}.mt-duo b{display:block;font:600 16px Inter,sans-serif;margin:6px 0 4px}.mt-duo p{font-size:14px;margin:0}.mt-duo .mt-k{color:var(--acc)}
+.mt-quote{background:var(--mtc);color:var(--mc);border-radius:22px;padding:clamp(34px,5vw,80px);margin-top:14px}
+.mt-quote q{display:block;font:italic 500 clamp(26px,3.2vw,48px)/1.18 "Cormorant Garamond",Georgia,serif;max-width:900px;quotes:"“" "”"}
+.mt-quote p{margin:22px 0 0;opacity:.85}
+.mt-vals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.mt-vals div{background:var(--mc);color:var(--mo);border-radius:18px;padding:22px}.mt-vals b{display:block;font:600 clamp(24px,2vw,30px) "Cormorant Garamond",Georgia,serif}.mt-vals p{margin:6px 0 0;font:400 14px/1.5 Jost,Inter,sans-serif;color:#6B472F}
+.mt-mark{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mt-mk{background:var(--mc);border-radius:22px;display:grid;place-items:center;aspect-ratio:1}.mt-mk img{width:56%;height:auto}
+.mt-mean{display:flex;flex-direction:column;justify-content:center;gap:0;border-top:1px solid var(--line)}.mt-mean div{border-bottom:1px solid var(--line);padding:clamp(18px,2.4vw,30px) 0;display:grid;grid-template-columns:48px 1fr;gap:6px 14px}
+.mt-mean span{grid-row:1/3;font:500 13px Jost,Inter,sans-serif;color:var(--acc);padding-top:6px}.mt-mean b{font:800 clamp(20px,1.8vw,26px) "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}.mt-mean p{margin:0;color:var(--mut)}
+.mt-fam{display:grid;grid-template-columns:1.4fr 1.4fr 1fr 1fr 1fr;grid-auto-rows:clamp(220px,21vw,300px);gap:14px}
+.mt-fam figure{margin:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;position:relative;overflow:hidden}
+.mt-fam figcaption{position:absolute;left:18px;bottom:14px;font:500 11px Jost,Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.mt-fam .mk{display:block;aspect-ratio:629/593;-webkit-mask:url(assets/mitera/mark-mono.svg) center/contain no-repeat;mask:url(assets/mitera/mark-mono.svg) center/contain no-repeat}
+.mt-fam .wm{display:block;width:84%;aspect-ratio:1680/279;-webkit-mask:url(assets/mitera/wordmark.svg) center/contain no-repeat;mask:url(assets/mitera/wordmark.svg) center/contain no-repeat}
+.mt-fam img{display:block;height:auto}
+.mt-fam .tl{white-space:nowrap;font:500 clamp(7px,.65vw,9px) Jost,Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:10px}
+.mt-fam .bd{padding:8px}.mt-fam .bd img{width:100%;height:100%;object-fit:contain}
+.mt-pal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mt-pal div{aspect-ratio:3/4.4;border-radius:999px 999px 18px 18px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 0 0 1px rgba(79,82,25,.1)}
+.mt-pal b{font:600 clamp(20px,1.7vw,26px) "Cormorant Garamond",Georgia,serif}.mt-pal span{font:500 12px Jost,Inter,sans-serif;letter-spacing:.14em;margin-top:2px}
+.mt-bal{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:22px 0 10px}.mt-bal i{display:block}
+.mt-balk{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mut);font-size:13px}
+.mt-neu{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mt-neu span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}.mt-neu i{width:22px;height:22px;border-radius:7px;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.mt-type{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mt-type>div{border-radius:22px;padding:clamp(26px,3vw,44px);min-height:320px;display:flex;flex-direction:column;justify-content:space-between}
+.mt-type .aa{font-size:clamp(90px,10vw,150px);line-height:.9}.mt-type h4{font-size:clamp(26px,2.4vw,34px);margin:18px 0 6px;font-weight:500}.mt-type p{margin:0;font-size:15px;opacity:.85}
+.mt-masc{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px}.mt-masc .mt-f{aspect-ratio:1}
+.mt-mc{background:var(--mc);color:var(--mo);border-radius:18px;padding:clamp(24px,2.6vw,38px);display:flex;flex-direction:column;justify-content:space-between}
+.mt-mc h4{font:500 clamp(28px,2.6vw,40px)/1.05 "Cormorant Garamond",Georgia,serif;margin:10px 0 14px}.mt-mc p{margin:0 0 10px;font:400 15px/1.55 Jost,Inter,sans-serif;color:#6B472F}.mt-mc .mt-k{color:var(--mtc)}
+.mt-mc em{font:italic 500 20px "Cormorant Garamond",Georgia,serif;color:var(--mtc)}
+.mt-pat{aspect-ratio:3.2/1}.mt-pat img{object-position:50% 40%}
+.mt-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mt-tags{background:#fff}.mt-tags img{height:auto}
+.mt-soc{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.mt-soc .mt-f{aspect-ratio:auto}.mt-soc img{height:100%}
+.mt-end{background:var(--ms);color:var(--mc);border-radius:22px;padding:clamp(40px,6vw,96px) 24px;text-align:center;margin-top:14px}
+.mt-end i{display:block;width:84px;aspect-ratio:629/593;margin:0 auto 24px;background:var(--mc);-webkit-mask:url(assets/mitera/mark-mono.svg) center/contain no-repeat;mask:url(assets/mitera/mark-mono.svg) center/contain no-repeat}
+.mt-end b{display:block;font:500 clamp(34px,4.4vw,64px)/1.05 "Cormorant Garamond",Georgia,serif}.mt-end span{display:block;margin-top:16px;font:500 12px Jost,Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;opacity:.8}
+@media(max-width:1100px){.mt-fam{grid-template-columns:1fr 1fr 1fr}.mt-fam figure:nth-child(-n+2){grid-column:span 1}}
+@media(max-width:900px){.mt-story,.mt-mark,.mt-type,.mt-soc{grid-template-columns:1fr}.mt-vals{grid-template-columns:1fr 1fr}.mt-pal{grid-template-columns:repeat(3,1fr)}.mt-masc{grid-template-columns:1fr 1fr}.mt-masc .mt-mc{grid-column:1/-1}.mt-txt{padding:10px 0 0}.mt-mk{aspect-ratio:4/3}}
+@media(max-width:600px){.mt-two,.mt-duo{grid-template-columns:1fr}.mt-fam{grid-template-columns:1fr 1fr}.mt-pal{grid-template-columns:1fr 1fr}.mt-pat{aspect-ratio:2/1}}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
 <link rel="stylesheet" href="assets/type.css?v=3">
@@ -334,9 +387,11 @@ const AIF=[{id:'mogu-mogu',name:'Mogu Mogu',brand:'Mogu Mogu Watermelon',tag:'A 
  storyLine:'Five beats, from the entrance to the brand line.',lab:'num',
  frames:[[0.4,'0:00','bluorng-1','Stepping through the circular portal'],[3,'0:03','bluorng-2','The dragonfly back print'],[6,'0:06','bluorng-3','Close-up with the cap'],[10,'0:10','bluorng-4','Seated under shafts of light'],[14.5,'0:14','bluorng-5','The brand line']]}];
 const AIPH=AIF.flatMap(f=>f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]).concat(f.still?[[f.still[0],f.name+': '+f.still[1]]]:[]));
+const MIT=[["bloom","A crochet bouquet wrapped in kraft paper, with the Mitéra Crafts identity beside it"],["mascot-t","Craft Buddy, the mascot, in terracotta"],["mascot-s","Craft Buddy in sage"],["badge","The badge logo inside a scalloped flower"],["pattern","The flourish pattern in sage and marigold"],["tags","Swing tags in sage, cream and terracotta"],["card","Contact card: logo, tagline, Instagram and WhatsApp"],["card-qr","Contact card with a scan-to-follow code"],["instagram","Instagram posts: launch, new look, tags, Craft Buddy, what we create, handmade happiness"],["post","Launch post: a new beginning for Mitéra Crafts"],["product-sheet","Product sheet: The Garden Embrace bouquet with its recipe and price"],["board-b","Identity board: packaging, tags, stickers, yarn bands and tote"],["board-a","Identity board: bouquet, logo variations, palette, type and stationery"]];
 const RAD=[["collection","Applications: storefront, apron, menu stand, bags, bowls, cups, chopstick sleeves, coasters and boxes"],["identity-board","Identity board: logo system, palette, type, pattern and illustration in use"],["moodboard","Moodboard: lattice tiles, lacquer red, jade and temple murals"],["construction","Logo and logo construction"],["lockups","Lockups in the four colourways"],["type","Typography: Bahnschrift and OCR-B 10 BT"],["mascot","The mascot: a laughing girl with momos and a Rad’s box"],["momo","The momo character"],["mascot-board","Mascot on brand colours, and with the wordmark"],["mural","Illustration mural of diners with fries, momos and chopsticks"],["chef","Illustration: a chef tossing noodles"],["street","Illustration: street food at the stall"],["menu-set","Menu on a table tent, poster and leaflets"],["menu-standee","Menu board, standee and the badge logo"],["fries-pack","Fries cartons and box sleeves"],["stationery","Stationery: visiting cards, stickers, sleeves and the mural band"],["pattern","Lockup on the line-art food pattern"]];
 const P=[
  {id:'rads',layout:'rads',cat:'Brand identity',cats:['Brand identity','Illustration'],title:'Rad’s Food Corner',client:'Street food · Chinese cuisine',img:'',url:'',photos:RAD,dir:'rads',unit:'boards',cta:'View the project ↗',blurb:'A playful identity for a mobile Chinese food outlet: name, logo, mascot, illustration, menus and packaging.'},
+ {id:'mitera',layout:'mitera',cat:'Brand identity',cats:['Brand identity'],title:'Mitéra Crafts',client:'Handmade crochet studio',img:'',url:'',photos:MIT,dir:'mitera',unit:'boards',cta:'View the project ↗',blurb:'A warm identity for a home crochet studio: story, logo, mascot, palette and packaging.'},
  {id:'sher',layout:'book',cat:'Illustration',title:'Sher-o-Shakkar',client:'Akbar and Birbal’s Adventure · Phad painting',img:'',url:'',photos:SHER,dir:'sher',unit:'spreads',cta:'View the project ↗',blurb:'An illustrated storybook that retells Akbar and Birbal’s tales in the visual language of Phad painting, with a book jacket and motion pieces.'},
  {id:'fanblade',layout:'fan',cat:'Styling',cats:['Styling','Photography','Illustration'],title:'Fanblade: Silk & Steel',client:'Summer ’25 collection · Five looks',img:'',url:'',photos:FAN,dir:'fanblade',mos:['f03','sky.mp4','f14','f16','f01'],unit:'images',cta:'View the project ↗',blurb:'A streetwear collection that turns the folding fan into armour: research, styling, illustration and a studio photoshoot.'},
  ...AIF.map(f=>({id:f.id,layout:'film',film:f.id,cat:'AI films',title:f.name,client:'AI commercial · '+f.len,img:'',url:'',photos:f.frames.map(x=>[x[2],f.name+', '+x[1]+': '+x[3]]),dir:'ai-'+f.id,unit:'frames',cta:'Watch the film ↗',blurb:f.overview})),
@@ -376,6 +431,7 @@ draw('All');
 const cs=document.getElementById('cs'),cb=document.getElementById('cb'),lb=document.getElementById('lb'),RAT=['2/3','1/1','3/4','2/3','4/5','2/3','1/1','3/4'];let li=0,cur=null;
 function feat(p){const e=document.createElement('button');e.type='button';e.className='card feat';
  if(p.layout==='film'){const f=AIF.find(x=>x.id===p.film);e.innerHTML=`<div class="mos ai"><div><img src="${f.poster}" alt="" loading="lazy"><video src="${f.video}" muted loop playsinline preload="none"></video><span class="ai-play">▶</span></div></div><div class="meta"><small>AI film · ${f.brand}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;const v=e.querySelector('video');e.onmouseenter=()=>{v.play().then(()=>v.classList.add('on')).catch(()=>{})};e.onmouseleave=()=>{v.pause();v.classList.remove('on')};e.onclick=()=>openCase(p);return e}
+ if(p.layout==='mitera'){e.innerHTML=`<div class="mos rd mt"><div><video src="assets/mitera/brand-intro.mp4" poster="assets/mitera/brand-intro-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['bloom','mascot-t'].map(i=>`<div><img src="assets/mitera/${i}.webp" alt="" loading="lazy"${i==='bloom'?' style="object-position:78% 50%"':''}></div>`).join('')}</div><div class="meta"><small>${p.cats.join(' · ')}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='rads'){e.innerHTML=`<div class="mos rd"><div><video src="assets/rads/logo-anim.mp4" poster="assets/rads/logo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['collection','menu-set'].map(i=>`<div><img src="assets/rads/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cats.join(' · ')}</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='book'){e.innerHTML=`<div class="mos book"><div><video src="assets/sher/jacket.mp4" poster="assets/sher/jacket-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>${['01','07','03'].map(i=>`<div><img src="assets/sher/${i}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="meta"><small>${p.cat} · Publication</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
  if(p.layout==='ux'){e.innerHTML=`<div class="mos ux"><div><img src="assets/nexgen/hero.webp" alt="" loading="lazy"></div></div><div class="meta"><small>${p.cat} · Mobile app</small><h3>${p.title}</h3><span>${p.client}</span><p>${p.blurb}</p><span class="vw">${p.cta}</span></div>`;e.onclick=()=>openCase(p);return e}
@@ -482,6 +538,50 @@ function mzBalance(){cb.querySelectorAll('.col').forEach(c=>{const figs=[...c.qu
  figs.forEach(f=>{const im=f.querySelector('img');const ar=(im&&im.style.aspectRatio||'2/3').split('/').map(Number);const r=ar.length>1?ar[1]/ar[0]:1/ar[0];const k=h.indexOf(Math.min(...h));cols[k].appendChild(f);h[k]+=r});
  c.classList.add('mz');cols.forEach(d=>c.appendChild(d))})}
 addEventListener('resize',()=>{clearTimeout(window._mz);window._mz=setTimeout(()=>{if(cs.classList.contains('o'))mzBalance()},200)});
+function miteraCase(p){const L=p.photos,ix=k=>L.findIndex(x=>x[0]===k),im=(k,c)=>`<figure class="mt-f${c?' '+c:''}" data-i="${ix(k)}"><img src="assets/mitera/${k}.webp" alt="${L[ix(k)][1]}" loading="lazy"></figure>`;
+const PAL=[['Sage','#6A7A3F','#F7F2E8'],['Pistachio','#B5C16B','#4F5219'],['Cream','#F7F2E8','#4F5219'],['Marigold','#F4B55A','#4F5219'],['Terracotta','#D96A3A','#F7F2E8']],NEU=[['Bark','#6B472F'],['Jute','#CCB194'],['Linen','#E8D4BB'],['Olive ink','#4F5219']],
+BAL=[['#F7F2E8',55,'Cream 55% · backgrounds'],['#6A7A3F',20,'Sage 20%'],['#D96A3A',12,'Terracotta 12%'],['#F4B55A',8,'Marigold 8%'],['#B5C16B',5,'Pistachio 5%']];
+return `<div class="mt"><header class="bk-head"><div><div class="eyebrow">Brand identity · Handmade crafts</div><h2>Mitéra Crafts</h2><p class="bk-sub">Handmade with love. A warm identity for a home crochet studio, where a mother makes every piece and her daughter carries it to the people who receive it.</p></div>
+<dl class="bk-meta"><div><dt>Category</dt><dd>Crochet studio · Handmade gifts</dd></div><div><dt>Market</dt><dd>Instagram-led · Ships across India</dd></div><div><dt>Scope</dt><dd>Story · Logo · Mascot · Colour · Type</dd></div><div><dt>Applications</dt><dd>Tags · Cards · Packaging · Social</dd></div></dl></header>
+<figure class="bk-fig mt-hero"><video src="assets/mitera/logo-reveal.mp4" poster="assets/mitera/logo-reveal-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Mitéra Crafts logo reveal"></video><figcaption>Logo reveal: the curls unfurl, the leaves grow from one stem and the star lights the way.</figcaption></figure>
+<div class="mt-story"><div class="mt-name"><small>The name</small><b>Mitéra</b><i>μητέρα · the Greek word for mother</i></div>
+<div class="mt-txt"><div class="eyebrow">Brand story</div><h3>Made with a mother’s love.</h3><p>Mitéra Crafts began at home, with a crochet hook, a basket of yarn and a mother who has always made things for the people she loves: toys for the children, flowers that never fade, small pieces of warmth for every corner of the home.</p><p>The studio is named after the person at its heart, and the identity is built to keep her visible in everything it touches.</p>
+<div class="mt-duo"><div><span class="mt-k">The artist</span><b>Mom</b><p>Every stitch is hers: the yarn, each petal, every finish.</p></div><div><span class="mt-k">The handler</span><b>Her daughter</b><p>Messages, orders, photos, packing and delivery.</p></div></div></div></div>
+${im('bloom','mt-wide')}
+<div class="bk-sec"><h3>What we believe</h3><span>Philosophy and values</span></div>
+<div class="mt-quote"><q>A stitch is a small act of patience. A hundred become a flower. A thousand become a gift that holds someone’s love long after the moment has passed.</q><p>Essence: a mother’s love, made to hold.</p></div>
+<div class="mt-vals">${[['Patience','Good things take time.'],['Warmth','Everything should feel like a hug.'],['Honesty','Real hands, real yarn, fair prices.'],['Care','From the first message to the final bow.']].map(v=>`<div><b>${v[0]}</b><p>${v[1]}</p></div>`).join('')}</div>
+<div class="bk-sec"><h3>The mark</h3><span>A star, two leaves and a pair of curls</span></div>
+<div class="mt-mark"><div class="mt-mk"><img src="assets/mitera/mark.svg" alt="The Mitéra Crafts mark: a star above two leaves rising between two curls" width="629" height="593"></div>
+<div class="mt-mean"><div><span>01</span><b>The star</b><p>A guiding light: the spark of an idea, and the way a mother lights the path.</p></div><div><span>02</span><b>The two leaves</b><p>Mother and child, growing from one stem and one root.</p></div><div><span>03</span><b>The curls</b><p>Loops of yarn on a hook, and arms opening into an embrace.</p></div></div></div>
+<div class="bk-sec"><h3>The logo family</h3><span>Five ways to sign the work</span></div>
+<div class="mt-fam">
+<figure style="background:#F7F2E8;color:#4F5219"><img src="assets/mitera/mark.svg" alt="" style="width:34%"><img src="assets/mitera/wordmark.svg" alt="Stacked logo" style="width:84%;margin-top:14px"><span class="tl">Handmade with love</span><figcaption>Stacked</figcaption></figure>
+<figure style="background:#E8D4BB;color:#4F5219"><i class="wm" style="background:#4F5219"></i><figcaption>Wordmark</figcaption></figure>
+<figure style="background:#6A7A3F;color:#F7F2E8"><i class="mk" style="width:58%;background:#F7F2E8"></i><figcaption>Mark</figcaption></figure>
+<figure class="bd mt-f" data-i="${ix('badge')}" style="background:#fff;color:#4F5219"><img src="assets/mitera/badge.webp" alt="${L[ix('badge')][1]}" loading="lazy"><figcaption>Badge</figcaption></figure>
+<figure style="background:#D96A3A;color:#F7F2E8"><i class="mk" style="width:40%;background:#F7F2E8"></i><i class="wm" style="background:#F7F2E8;margin-top:14px"></i><figcaption>Reversed</figcaption></figure></div>
+<div class="bk-sec"><h3>Colours from the garden</h3><span>Five colours, mostly cream</span></div>
+<div class="mt-pal">${PAL.map(c=>`<div style="background:${c[1]};color:${c[2]}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('')}</div>
+<div class="mt-bal">${BAL.map(b=>`<i style="background:${b[0]};flex:${b[1]}"></i>`).join('')}</div>
+<div class="mt-balk"><span>${BAL.map(b=>b[2]).join(' · ')}</span><div class="mt-neu">${NEU.map(n=>`<span><i style="background:${n[1]}"></i>${n[0]}</span>`).join('')}</div></div>
+<div class="bk-sec"><h3>Typography</h3><span>Soft letters, clear words</span></div>
+<div class="mt-type"><div class="se" style="background:#F7F2E8;color:#4F5219"><span class="aa se">Aa</span><div><h4 class="se">Cormorant Garamond</h4><p class="jo">Headings, names and short lines. An elegant serif that echoes the wordmark; italic for quotes and warm notes.</p></div></div>
+<div class="jo" style="background:#6A7A3F;color:#F7F2E8"><span class="aa jo" style="font-weight:400">Aa</span><div><h4 class="jo" style="font-weight:400">Jost</h4><p class="jo" style="letter-spacing:.28em;text-transform:uppercase;font-size:12px;margin:0 0 8px">Handmade with love</p><p class="jo">Text, prices and spaced capital labels. A calm, round sans that stays easy to read.</p></div></div></div>
+<div class="bk-sec"><h3>Craft Buddy</h3><span>The mascot is a portrait of Mom</span></div>
+<div class="mt-masc">${im('mascot-t')}${im('mascot-s')}<div class="mt-mc"><div><span class="mt-k">Meet the heart behind every stitch</span><h4>Round glasses, a bun of curls and a playful wink.</h4><p>Two daisies tucked in her hair and rosy cheeks: a reminder that a real person makes everything you receive. Terracotta for celebrations, sage for calm everyday moments.</p></div><em>Warm · Playful · Wise</em></div></div>
+<div class="bk-sec"><h3>Pattern</h3><span>For wrapping paper, box liners and tissue. Never behind text.</span></div>
+${im('pattern','mt-pat')}
+<div class="bk-sec"><h3>In use</h3><span>Everything that ships with an order</span></div>
+${im('tags','mt-wide mt-tags')}
+<div class="mt-two">${im('card')}${im('card-qr')}</div>
+<div class="bk-sec"><h3>On Instagram</h3><span>Warm light, real hands, soft cream backgrounds</span></div>
+<div class="mt-soc">${im('instagram')}${im('post')}</div>
+${im('product-sheet','mt-wide')}
+<div class="bk-sec"><h3>The identity, together</h3><span>Tap any board to enlarge</span></div>
+<div class="mt-two" style="margin-top:0">${im('board-b')}${im('board-a')}</div>
+<div class="mt-end"><i></i><b>Thank you for supporting handmade.</b><span>@miteracrafts · Handmade with love</span></div>
+<div class="end"><button class="btn" id="cb2">Back to all work</button></div></div>`}
 function radsCase(p){const L=p.photos,ix=k=>L.findIndex(x=>x[0]===k),im=(k,c)=>`<figure class="rd-f${c?' '+c:''}" data-i="${ix(k)}"><img src="assets/rads/${k}.webp" alt="${L[ix(k)][1]}" loading="lazy"></figure>`;
 const CW=[['Rice cream','#FDFBE4','#B41F24'],['Turmeric','#FAB032','#B41F24'],['Jade mint','#98D4C4','#FDFBE4'],['Chilli red','#B41F24','#FDFBE4']];
 return `<header class="bk-head"><div><div class="eyebrow">Brand identity · Food &amp; beverage</div><h2>Rad’s Food Corner</h2><p class="bk-sub">Flavorful. Fresh. Fantastic. A cheerful identity for a mobile outlet serving Chinese street food.</p></div>
@@ -511,7 +611,8 @@ ${im('identity-board','rd-wide')}
 <div class="end"><button class="btn" id="cb2">Back to all work</button></div>`}
 function closeCase(){if(cur&&cur.id&&(location.hash==='#'+cur.id||(cur.layout==='ai'&&AIF.some(f=>'#'+f.id===location.hash))))history.replaceState(null,'',location.pathname);cs.querySelectorAll('video').forEach(v=>v.pause());cs.classList.remove('o');document.body.classList.remove('lock')}
 function openCase(p){cur=p;if(cb.dataset.b!==p.dir||p.layout==='ai'||p.layout==='film'){cb.dataset.b=p.dir;
- cb.innerHTML=p.layout==='rads'?radsCase(p):p.layout==='film'?aiFilm(AIF.find(x=>x.id===p.film)):p.layout==='ai'?aiHub():p.layout==='fan'?fanCase(p):p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
+ if(p.layout==='mitera'&&!document.getElementById('mtf')){const l=document.createElement('link');l.id='mtf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap';document.head.appendChild(l)}
+ cb.innerHTML=p.layout==='mitera'?miteraCase(p):p.layout==='rads'?radsCase(p):p.layout==='film'?aiFilm(AIF.find(x=>x.id===p.film)):p.layout==='ai'?aiHub():p.layout==='fan'?fanCase(p):p.layout==='book'?bookCase(p):p.layout==='ux'?uxCase(p):`<div class="eyebrow">${p.cat} · ${p.photos.length} ${p.unit||'frames'}</div><h2>${p.title}</h2><p class="lead">${p.lead||p.blurb}</p>${p.credit?`<p class="credit"><b>Muse</b> ${p.credit}</p>`:''}${p.hero?`<div class="hero"><video src="assets/${p.dir}/${p.hero}.mp4" autoplay muted loop playsinline controls aria-label="Logo animation"></video></div>`:''}${p.story?`<div class="story">${p.story.map(t=>`<h3>${t[0]}</h3><div>${t[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`:''}<div class="col${p.ratio?' wide':''}">${p.photos.map((x,i)=>`<figure data-i="${i}"${x[3]?' class="full"':''}><img src="assets/${p.dir}/${x[0]}.webp?v=4" width="800" height="1200" alt="${x[1]}" loading="lazy" style="aspect-ratio:${x[2]||p.ratio||RAT[i%RAT.length]}"></figure>`).join('')}</div>${p.videos?`<div class="vids">${p.videos.map(v=>`<figure><video style="aspect-ratio:${v[2]}" src="assets/${p.dir}/${v[0]}.mp4" controls playsinline preload="metadata" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}<div class="end"><button class="btn" id="cb2">Back to all work</button></div>`;
  document.getElementById('cb2').onclick=closeCase;mzBalance();if(p.layout==='ai'||p.layout==='film')aiBind();
  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
  cb.querySelectorAll('figure').forEach(f=>io?io.observe(f):f.classList.add('in'))}
