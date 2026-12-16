@@ -541,7 +541,7 @@ const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1800);set(1-
 new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{threshold:.5}).observe(stt)})();
 /* parallax: scroll depth layers + mouse depth in hero (uses CSS `translate`, so it never fights other transforms) */
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const hero=$('#hero'),ht=$('#ht'),hp=hero.querySelector('p'),hb=hero.querySelector('.hb'),tp=$('#topo'),L=[];
+const hero=$('#hero'),ht=$('#ht'),hp=hero.querySelector('p'),hd=hero.querySelector('p.hd'),hb=hero.querySelector('.hb'),tp=$('#topo'),L=[];
 const add=(els,s)=>[...els].forEach((e,i)=>L.push([e,typeof s==='function'?s(i):s]));
 add(document.querySelectorAll('.pn .bgp'),-.12);
 add(ph,i=>i%2?.07:-.05);
@@ -552,8 +552,9 @@ hero.addEventListener('mousemove',e=>{nx=e.clientX/innerWidth-.5;ny=e.clientY/in
 hero.addEventListener('mouseleave',()=>{nx=ny=0});
 (function f(){requestAnimationFrame(f);const y=scrollY,vh=innerHeight;cx+=(nx-cx)*.07;cy+=(ny-cy)*.07;
 if(y<vh*1.3){const o=Math.max(0,1-y/(vh*.75));
-ht.style.translate=`${cx*-26}px ${y*.3+cy*-16}px`;hp.style.translate=`${cx*-12}px ${y*.2}px`;hb.style.translate=`0 ${y*.14}px`;
-ht.style.opacity=hp.style.opacity=hb.style.opacity=o;tp.style.translate=`${cx*22}px ${y*.15+cy*14}px`}
+/* layers keep their order: each one lower down drifts a little faster, so gaps only open and text never overlaps */
+ht.style.translate=`${cx*-26}px ${y*.12+cy*-16}px`;hp.style.translate=`${cx*-12}px ${y*.16}px`;hd.style.translate=`${cx*-8}px ${y*.2}px`;hb.style.translate=`0 ${y*.24}px`;
+ht.style.opacity=hp.style.opacity=hd.style.opacity=hb.style.opacity=o;tp.style.translate=`${cx*22}px ${y*.15+cy*14}px`}
 for(const[e,s]of L){if(innerWidth<800){e.style.translate='';continue}const r=e.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;e.style.translate=`0 ${(r.top+r.height/2-vh/2)*s}px`}})();
 })();
 /* founders page: hash route */
