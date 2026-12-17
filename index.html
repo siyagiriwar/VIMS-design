@@ -331,6 +331,33 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 .lbn[data-d=p]{left:18px}.lbn[data-d=n]{right:18px}
 @media(max-width:800px){.c1,.c2{grid-template-columns:1fr}.c2{gap:10px;margin:40px 0}.chap{margin-top:60px}.lbn{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+/* Zyno-style hero: powered-on light arc, wide wordmark, staged reveal */
+#hero{background:radial-gradient(70% 55% at 50% 42%,#04061f 0%,var(--bg) 70%)}
+#arc{position:absolute;left:50%;top:-74vh;width:min(92vw,1400px);height:124vh;translate:-50% 0;pointer-events:none;opacity:0;transform:scale(.94);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.8,.2,1)}
+#arc i{position:absolute;inset:0;border-radius:50%}
+#arc .a1{border:clamp(60px,9vw,150px) solid #3a2cff;filter:blur(clamp(40px,6vw,90px));opacity:.85}
+#arc .a2{border:clamp(18px,2.6vw,42px) solid #7d6bff;filter:blur(clamp(10px,1.6vw,24px))}
+#arc .a3{border:clamp(6px,.9vw,14px) solid #fff;filter:blur(clamp(4px,.6vw,9px));-webkit-mask:linear-gradient(#000 0 62%,transparent 96%);mask:linear-gradient(#000 0 62%,transparent 96%)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(48% 40% at 50% 38%,rgba(2,3,20,.85),transparent 75%),linear-gradient(transparent 70%,var(--bg))}
+#hero.on #arc{opacity:1;transform:none;animation:pw 2.2s ease-out .15s both}
+@keyframes pw{0%{filter:brightness(.15)}18%{filter:brightness(.9)}24%{filter:brightness(.35)}40%{filter:brightness(1.15)}100%{filter:brightness(1)}}
+#hero h1{font-size:clamp(56px,min(12vw,20vh),200px);line-height:1;display:flex;justify-content:space-between;width:min(78vw,1150px);letter-spacing:0;margin-top:4vh}
+#ht .zl{display:inline-block;opacity:0;transform:translateY(.35em) scale(1.08);filter:blur(14px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.9,.2,1),filter 1.1s ease;text-shadow:0 0 40px rgba(125,107,255,.45)}
+#ht.in .zl{opacity:1;transform:none;filter:none}
+.ztag{position:relative;font:500 12px/1 Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--mut);margin-top:14px;opacity:0;transition:opacity 1s ease 1.6s}
+#hero.on .ztag{opacity:1}
+#hero>p,#hero .hb,#hero .hf{transform:translateY(22px);filter:blur(8px) opacity(0);transition:transform 1s cubic-bezier(.2,.9,.2,1),filter 1s ease}
+#hero>p{transition-delay:1.8s}#hero>p.hd{transition-delay:2s}#hero .hb{transition-delay:2.2s}#hero .hf{transition-delay:2.5s}
+#hero.on>p,#hero.on .hb,#hero.on .hf{transform:none;filter:blur(0) opacity(1)}
+#nav{opacity:0;transform:translateY(-14px);transition:opacity .9s ease 1.4s,transform .9s cubic-bezier(.2,.9,.2,1) 1.4s,background .4s,backdrop-filter .4s}
+body.hon #nav{opacity:1;transform:none}
+:root[data-theme="light"] #hero{background:radial-gradient(70% 55% at 50% 42%,#fff 0%,var(--bg) 70%)}
+:root[data-theme="light"] #vig{background:radial-gradient(48% 40% at 50% 38%,rgba(255,255,255,.8),transparent 75%),linear-gradient(transparent 70%,var(--bg))}
+:root[data-theme="light"] #arc .a3{border-color:#1f5fff}
+:root[data-theme="light"] #ht .zl{text-shadow:none}
+@media(max-width:800px){#arc{width:128vw;top:-62vh;height:100vh}#hero h1{width:86vw;font-size:clamp(52px,20vw,110px);margin-top:10vh}}
+@media(prefers-reduced-motion:reduce){#arc,#ht .zl,#hero>p,#hero .hb,#hero .hf,#nav,.ztag{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
 <link rel="stylesheet" href="assets/type.css?v=3">
@@ -351,7 +378,9 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 <header id="hero">
   <svg id="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <canvas id="bend" aria-hidden="true"></canvas>
+  <div id="arc" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div><div id="vig" aria-hidden="true"></div>
   <h1 id="ht" aria-label="VIMS design"></h1>
+  <div class="ztag">Design studio</div>
   <p>Ideas take shape.<span id="rot"><span>Brands move forward.</span></span></p>
   <p class="hd">We build distinctive brand identities, thoughtful digital experiences and compelling visual communication that help businesses connect with people and move their ideas forward.</p>
   <div class="hb"><a href="contact.html" class="btn mag">Start a project <b>↗</b></a><a href="work.html" class="btn ghost mag">Explore our work <b>→</b></a></div>
@@ -439,9 +468,9 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 const $=s=>document.querySelector(s),R=document.documentElement;
 /* loader */
 (()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fonts=Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,2500))]);
-Promise.all([fonts,new Promise(r=>setTimeout(r,rm?200:1750))]).then(()=>{$('#ld').classList.add('go');setTimeout(()=>$('#ht').classList.add('in'),rm?0:420)})})();
+Promise.all([fonts,new Promise(r=>setTimeout(r,rm?200:1750))]).then(()=>{$('#ld').classList.add('go');setTimeout(()=>{$('#ht').classList.add('in');$('#hero').classList.add('on');document.body.classList.add('hon')},rm?0:420)})})();
 /* hero title: letter reveal */
-$('#ht').innerHTML=['VIMS','design'].map((w,i)=>`<span class="mask">${[...w].map((l,j)=>`<span class="ch" style="transition-delay:${(i*4+j)*70}ms">${l}</span>`).join('')}</span>`).join(' ');
+$('#ht').innerHTML=[...'VIMS'].map((l,j)=>`<span class="zl" style="transition-delay:${900+j*120}ms">${l}</span>`).join('');
 /* topo lines */
 (()=>{let h='';for(let k=0;k<22;k++){const r=40+k*34,cx=300+Math.sin(k)*40,cy=400+Math.cos(k*.7)*30;let d='';for(let a=0;a<=64;a++){const t=a/64*Math.PI*2,m=1+.18*Math.sin(t*3+k*.5)+.1*Math.cos(t*2-k*.3);d+=(a?'L':'M')+(cx+Math.cos(t)*r*m*1.5).toFixed(1)+' '+(cy+Math.sin(t)*r*m).toFixed(1)}h+=`<path d="${d}Z"/>`}$('#topo').innerHTML=h})();
 /* bending space grid: cursor = gravity well, click = shockwave, idle = slow waves */
@@ -557,7 +586,7 @@ hero.addEventListener('mouseleave',()=>{nx=ny=0});
 if(y<vh*1.3){const o=Math.max(0,1-y/(vh*.75));
 /* layers keep their order: each one lower down drifts a little faster, so gaps only open and text never overlaps */
 ht.style.translate=`${cx*-26}px ${y*.12+cy*-16}px`;hp.style.translate=`${cx*-12}px ${y*.16}px`;hd.style.translate=`${cx*-8}px ${y*.2}px`;hb.style.translate=`0 ${y*.24}px`;
-ht.style.opacity=hp.style.opacity=hd.style.opacity=hb.style.opacity=o;tp.style.translate=`${cx*22}px ${y*.15+cy*14}px`}
+ht.style.opacity=hp.style.opacity=hd.style.opacity=hb.style.opacity=o;tp.style.translate=`${cx*22}px ${y*.15+cy*14}px`;const A=$('#arc');A.style.translate=`calc(-50% + ${cx*30}px) ${y*.3+cy*18}px`;if(hero.classList.contains('on'))A.style.opacity=Math.max(0,1-y/(vh*.9))}
 for(const[e,s]of L){if(innerWidth<800){e.style.translate='';continue}const r=e.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;e.style.translate=`0 ${(r.top+r.height/2-vh/2)*s}px`}})();
 })();
 /* founders page: hash route */
