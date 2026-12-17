@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VIMS design — Design & marketing agency</title>
-<meta name="claude:search" content="Single-page agency site for VIMS design, a design and marketing studio. Scroll through a hero with animated contour lines, an about section with counters, a story-style work carousel, expanding service panels and a four-step process timeline, plus an About the founders page with Viswa Saahar and Siya Giriwar. Dark navy look with a light-mode toggle, similar to a modern social-media agency landing page.">
+<meta name="claude:search" content="Single-page agency site for VIMS design, a design and marketing studio. Scroll through a hero with animated contour lines, a story-style work carousel, expanding service panels and a four-step process timeline, plus an About the founders page with Viswa Saahar and Siya Giriwar. Dark navy look with a light-mode toggle, similar to a modern social-media agency landing page.">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -389,10 +389,10 @@ body.hon #nav{opacity:1;transform:none}
 
 <nav id="nav">
   <a href="#hero" class="logo">VIMS<span class="acc">.</span></a>
-  <div class="links"><a href="work.html">Work</a><a href="services.html">Services</a><span class="dd"><a href="about.html">About</a><span class="ddm"><a href="about.html#philosophy">Philosophy</a><a href="about.html#vision">Vision &amp; mission</a><a href="about.html#values">Values</a><a href="about.html#commitment">Commitment</a><a href="about.html#team">Founders</a><a href="about.html#why">Why VIMS</a></span></span><a href="contact.html">Contact</a></div>
+  <div class="links"><a href="work.html">Work</a><a href="services.html">Services</a><span class="dd"><a href="about.html">About</a><span class="ddm"><a href="about.html#team">Founders</a><a href="about.html#philosophy">Philosophy</a><a href="about.html#vision">Vision &amp; mission</a><a href="about.html#values">Values</a><a href="about.html#commitment">Commitment</a><a href="about.html#why">Why VIMS</a></span></span><a href="contact.html">Contact</a></div>
   <div class="nr"><button class="tg" id="tg" aria-label="Toggle theme"><i></i></button><a href="contact.html" class="btn mag">Let’s talk <b>↗</b></a><button class="bg" id="bg" aria-label="Menu">☰</button></div>
 </nav>
-<div id="mm"><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><div class="mms"><a href="about.html#philosophy">Philosophy</a><a href="about.html#vision">Vision &amp; mission</a><a href="about.html#values">Values</a><a href="about.html#team">Founders</a><a href="about.html#why">Why VIMS</a></div><a href="contact.html" class="c">Let’s talk ↗</a></div>
+<div id="mm"><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><div class="mms"><a href="about.html#team">Founders</a><a href="about.html#philosophy">Philosophy</a><a href="about.html#vision">Vision &amp; mission</a><a href="about.html#values">Values</a><a href="about.html#why">Why VIMS</a></div><a href="contact.html" class="c">Let’s talk ↗</a></div>
 
 <header id="hero">
   <svg id="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -408,20 +408,6 @@ body.hon #nav{opacity:1;transform:none}
 
 <div class="mqw"><div class="mq" aria-hidden="true"><div id="mq1"></div></div>
 <div class="mq b2" aria-hidden="true"><div id="mq2"></div></div></div>
-
-<section id="about"><div class="wrap">
-  <div class="eyebrow">Who we are</div>
-  <h2 id="st" style="font-size:clamp(24px,min(3vw,5.4vh),46px)" data-t="We bring ideas, strategy and design together to create *brands that have something to say.*"></h2>
-  <div class="wa-txt rv"><p>VIMS DESIGN is an independent multidisciplinary creative studio working across branding, digital design, visual communication and creative marketing. We partner with businesses to understand their ambitions, identify opportunities and translate their ideas into thoughtful creative solutions.</p><p>From defining a brand’s identity to shaping how it communicates across digital and physical touchpoints, we approach every project with curiosity, strategic thinking and attention to detail. Effective design should do more than look good: it should communicate clearly, create recognition and contribute to the bigger picture.</p></div>
-  <div class="wa-st rv"><p>Different perspectives. Connected thinking. <span class="acc">One creative direction.</span></p><a class="ul" href="about.html">More about VIMS ↗</a></div>
-  <div class="stats caps rv">
-    <div class="stat"><b>05</b><span>Creative disciplines</span></div>
-    <div class="stat"><b>End-to-end</b><span>Creative execution</span></div>
-    <div class="stat"><b>Multi-industry</b><span>Experience</span></div>
-    <div class="stat"><b>India &amp; international</b><span>Reach</span></div>
-  </div>
-  <div class="chips" style="display:none"><div id="chips"></div></div>
-</div></section>
 
 <section id="work"><div class="wwrap">
   <div class="whd rv">
@@ -518,10 +504,6 @@ requestAnimationFrame(fr)})();
 const mqt=['Brand strategy','Visual identity','Digital experiences','Creative campaigns','Content'];
 $('#mq1').innerHTML=Array(4).fill(mqt.map(t=>`<span>${t}</span><span>✦</span>`).join('')).join('');
 $('#mq2').innerHTML=Array(4).fill([...mqt].reverse().map(t=>`<span>${t}</span><span>✦</span>`).join('')).join('');
-const cl=['Branding &amp; Identity','Digital &amp; UI/UX','Campaigns &amp; Advertising','Photography &amp; Film','Visual Communication'];
-$('#chips').innerHTML=[...cl,...cl].map(t=>`<span>${t}</span>`).join('');
-/* word-by-word statement */
-(()=>{const e=$('#st');let a=0,h='';e.dataset.t.split(' ').forEach(w=>{if(w.startsWith('*'))a=1;const clean=w.replace(/\*/g,'');h+=`<span class="w${a?' a':''}">${clean}</span> `;if(w.endsWith('*')||/\*[,.]?$/.test(w))a=0});e.innerHTML=h})();
 /* photobook case study */
 const PB={"title": "Photography portfolio", "tag": "Fashion weeks, test shoots, products, events and travel: two years behind the camera, edited into one book.", "kicker": "Photobook · 58 spreads · 2025–26", "meta": [["Format", "Photobook, 58 spreads"], ["Chapters", "Fashion and lifestyle, product, event coverage, travel"], ["Featured", "Lakmé Fashion Week 2025 and 2026, India Men’s Fashion Weekend, Raymond, KITH Talents"], ["Role", "Photography, styling and book design"]], "sections": [["Overview", ["A photobook of photography from 2025 and 2026, from the noise of fashion week backstage to quiet product still lifes and wide travel landscapes.", "Every spread is one shoot or one event, credited underneath with the muse, the designer or the brand, so the book reads as a record of collaborations as much as a portfolio."]], ["Behind the camera", ["Most of the fashion work is test shoots and collaborations: styling a look around a reference like Zendaya, Billie Eilish or the Japanese fox spirit, or shooting graduation collections for NIFT fashion and leather design students.", "Alongside that sits commissioned work: runway coverage, campaigns for Raymond and KITH Talents, product shoots for small brands, and events for NGOs and community groups."]]], "featuresTitle": "Four chapters", "features": [["Fashion and lifestyle", "Runway and backstage at fashion weeks, test shoots, concept shoots and designer collaborations."], ["Product", "Jewellery, bags and home decor for Shop Sovna, Khushi Kashyap, Taabiir and The WhiteWord."], ["Event coverage", "Vrikshit Foundation and 4cleanindia drives, Comic Con ’25, a charity evening at the Leela Palace and Onam Sandhya."], ["Travel", "Temples, mountains, sunsets and small details collected on the road."]], "chapters": [{"t": "Fashion and lifestyle", "d": "Runways, test shoots and collaborations with young designers.", "f": [["spread-03", "Photobook spread: Runway and backstage photos from Lakmé Fashion Week 2025 and 2026, India Men’s Fashion Weekend and Jaipur ’26"], ["spread-04", "Photobook spread: Fashion week backstage: models in bold printed and checked looks, alone and in groups"], ["spread-05", "Photobook spread: Fashion week looks in pink, red and patchwork prints, with oversized white sunglasses"], ["spread-06", "Photobook spread: Fashion week backstage portraits in low, warm light"], ["spread-07", "Photobook spread: Backstage portraits in black, cream and gold, with hats and sunglasses"], ["spread-16", "Photobook spread: Shoot for TwinStrings: musicians in black and embellished jackets, with guitars on stage"], ["spread-18", "Photobook spread: Test shoot with Navee Rautela in sunglasses and a black jacket, indoors and on a terrace"], ["spread-19", "Photobook spread: Black and white test shoot with Ashish Rauthan: close portraits in soft window light"], ["spread-21", "Photobook spread: Warm amber shoot of garments by Mahira, NIFT fashion design ’25"], ["spread-23", "Photobook spread: Beyond the Archway, a black and white test shoot with Nandini framed by stone arches"], ["spread-27", "Photobook spread: Concept test shoot inspired by the Japanese fox spirit, with a red mask and fox ears"]]}, {"t": "Product", "d": "Jewellery, bags and home decor, lit for the details.", "f": [["spread-41", "Photobook spread: Jewellery product shoot for Shop Sovna on leaves and stone"], ["spread-42", "Photobook spread: Handbag product shoot with Khushi Kashyap"], ["spread-45", "Photobook spread: Moody home decor still lifes for The WhiteWord"]]}, {"t": "Event coverage", "d": "NGO drives for the Vrikshit Foundation and 4cleanindia, a birthday celebration and a charity evening at the Leela Palace.", "f": [["spread-47", "Photobook spread: Events for the Vrikshit Foundation with the Lieutenant Governor of Delhi, and a 4cleanindia march with flags and megaphones"], ["spread-48", "Photobook spread: Volunteers in green T-shirts planting trees for the Vrikshit Foundation"], ["spread-50", "Photobook spread: A birthday party: friends in party hats, a cake, and the birthday girl in silver"], ["spread-51", "Photobook spread: A TwoForkingGood charity evening at the Leela Palace"]]}, {"t": "Travel", "d": "Light, landscapes and small details from the road.", "f": [["spread-56", "Photobook spread: Travel: a temple roof, misty mountain valleys and a stone archway"], ["spread-57", "Photobook spread: Travel: a sunset silhouette, green hills and a river"], ["spread-58", "Photobook spread: Travel: yellow wildflowers, a red sandstone minaret, leaves and a fiery orange glow"]]}], "pdf": "https://www.siyagiriwar.com/assets/photobook/siya-giriwar-photobook.pdf"};
 let openCase;
@@ -577,13 +559,6 @@ addEventListener('scroll',onS,{passive:true});onS();
 /* reveal + counters */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(n=>{const T=+n.dataset.n,s=n.dataset.s||'',t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600);n.textContent=Math.round(T*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(t0)});io.unobserve(e.target)}),{threshold:.2});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-/* stat counters: count up when the row is in view, reset when it leaves so it replays */
-(()=>{const s=$('.stats'),bs=[...s.querySelectorAll('b[data-c]')];let raf;
-const set=k=>bs.forEach(b=>b.textContent=Math.round(+b.dataset.c*k)+(b.dataset.s||''));
-new IntersectionObserver(es=>es.forEach(e=>{cancelAnimationFrame(raf);if(!e.isIntersecting){set(0);return}
-const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1800);set(1-Math.pow(1-k,4));if(k<1)raf=requestAnimationFrame(f)})(t0)}),{threshold:.6}).observe(s)})();
-(()=>{const stt=$('.stats');stt.querySelectorAll('b[data-n]').forEach(b=>{const v=b.dataset.n+(b.dataset.s||'');b.removeAttribute('data-n');b.setAttribute('aria-label',v);b.innerHTML=[...v].map((ch,i)=>/\d/.test(ch)?`<span class="dg"><span class="rl" style="--d:${10+ +ch};transition-delay:${i*160}ms">${'0123456789'.repeat(2).replace(/\d/g,'<i>$&</i>')}</span></span>`:`<span class="pl" style="transition-delay:${v.length*160+600}ms">${ch}</span>`).join('')});
-new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{threshold:.5}).observe(stt)})();
 
 /* project wall: three drifting rows of looping films and photo slideshows */
 (()=>{const T='assets/tiles/',V=(id,f,t,c,r)=>({v:T+f+'.mp4',id,t,c,r:r||'16/9'}),S=(id,dir,ims,t,c,r)=>({s:ims.map(x=>`assets/${dir}/${x}.webp`),id,t,c,r:r||'4/5'});

@@ -172,3 +172,7 @@ footer .ft-nw{color:var(--acc);letter-spacing:.16em;text-transform:uppercase;fon
 .pr-close{margin-top:clamp(56px,6vw,90px)}
 .wa-txt+.stats.caps{margin-top:clamp(56px,5vw,74px)}
 #cta h2+footer{margin-top:clamp(40px,5vw,70px)}
+
+/* about: founders section is now first on the page */
+#team{padding-top:clamp(110px,11vw,150px)}
+#team+#about{padding-top:clamp(30px,5vw,70px)}
