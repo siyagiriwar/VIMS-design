@@ -354,6 +354,29 @@ body.hon #nav{opacity:1;transform:none}
 :root[data-theme="light"] #ht .zl{text-shadow:none}
 @media(max-width:800px){#arc{width:128vw;top:-62vh;height:100vh}#hero h1{width:auto;font-size:clamp(52px,20vw,110px);margin-top:10vh}}
 @media(prefers-reduced-motion:reduce){#arc,#ht .zl,#hero>p,#hero .hb,#hero .hf,#nav,.ztag{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+
+/* project wall */
+#work{padding-left:0;padding-right:0;overflow:hidden}
+#work .wwrap{width:100%}
+.whd{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,5vw,80px);align-items:end;padding:0 clamp(20px,5vw,80px);margin-bottom:clamp(30px,4vw,56px)}
+.whd .sub{margin:0}
+.wall{--th:clamp(120px,min(15vw,21vh),220px);display:grid;gap:12px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wrow{overflow:hidden}
+.wtr{display:flex;gap:12px;width:max-content;animation:wmv var(--d) linear infinite}
+.wtr.rv2{animation-direction:reverse}
+.wcl{display:contents}
+.wall:hover .wtr{animation-play-state:paused}
+@keyframes wmv{to{transform:translateX(-50%)}}
+.wt{position:relative;display:block;height:var(--th);border-radius:18px;overflow:hidden;background:#0d1560;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transform:translateZ(0)}
+.wt video,.wt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .9s ease}
+.wt img{opacity:0}.wt img.on{opacity:1}
+.wt:hover video,.wt:hover img{transform:scale(1.06)}
+.wt span{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:12px;background:rgba(7,11,54,.72);backdrop-filter:blur(10px);color:#fff;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.wt span b{font:600 14px/1.2 Inter,sans-serif}.wt span small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5cb8ff}
+.wt:hover span,.wt:focus-visible span{opacity:1;transform:none}
+@media(hover:none){.wt span{opacity:1;transform:none;padding:6px 9px}.wt span b{font-size:12px}}
+@media(max-width:800px){.whd{grid-template-columns:1fr}.wall{--th:120px;gap:8px}.wtr{gap:8px}.wt{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.wtr{animation:none}.wrow{overflow-x:auto}}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=2">
 <link rel="stylesheet" href="assets/type.css?v=3">
@@ -400,15 +423,14 @@ body.hon #nav{opacity:1;transform:none}
   <div class="chips" style="display:none"><div id="chips"></div></div>
 </div></section>
 
-<section id="work"><div class="box rv">
-  <div>
-    <div class="eyebrow">Selected projects</div>
-    <h2 style="margin-top:20px">Thoughtfully made. <span class="acc">Purposefully designed.</span></h2>
-    <p class="sub">A selection of creative work exploring how strategy, design and visual storytelling come together to solve different brand and communication challenges.</p>
-    <div id="cnt">1 / 6</div><div id="wt"></div><div id="wm" style="color:var(--mut)"></div>
-    <a class="ul" id="op" href="#" style="margin:22px 18px 0 0;display:none">Explore project ↗</a><a class="ul" style="margin:22px 0 0;display:inline-block" href="work.html">View all projects →</a>
+<section id="work"><div class="wwrap">
+  <div class="whd rv">
+    <div><div class="eyebrow">Selected projects</div>
+    <h2 style="margin-top:20px">Thoughtfully made. <span class="acc">Purposefully designed.</span></h2></div>
+    <div><p class="sub">A selection of creative work exploring how strategy, design and visual storytelling come together to solve different brand and communication challenges.</p>
+    <a class="ul" style="margin-top:18px;display:inline-block" href="work.html">View all projects →</a></div>
   </div>
-  <div class="right"><div class="stage" id="stage"></div><div class="ar"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button></div></div>
+  <div class="wall" id="wall" aria-label="Selected projects"></div>
 </div></section>
 
 <section id="services"><div class="wrap">
@@ -518,7 +540,7 @@ const lbShow=()=>{const m=lb.querySelector('img');m.src=list[li][0];m.alt=list[l
 cb.addEventListener('click',e=>{const t=e.target.closest('img[data-k]');if(t){li=+t.dataset.k;lbShow();lb.classList.add('o')}});
 lb.addEventListener('click',e=>{const b=e.target.closest('.lbn');if(b){li=(li+(b.dataset.d==='p'?-1:1)+list.length)%list.length;lbShow();return}lb.classList.remove('o')});
 addEventListener('keydown',e=>{const o=lb.classList.contains('o');if(e.key==='Escape'){o?lb.classList.remove('o'):close()}if(o&&e.key==='ArrowRight'){li=(li+1)%list.length;lbShow()}if(o&&e.key==='ArrowLeft'){li=(li-1+list.length)%list.length;lbShow()}});
-$('#cx').onclick=close;$('#op').onclick=e=>{if(W[cur]&&W[cur][6])return;e.preventDefault();openCase()};
+$('#cx').onclick=close;
 })();
 /* mobile menu */
 const shut=()=>{$('#mm').classList.remove('o');$('#bg').textContent='☰';document.body.classList.remove('lock')};
@@ -539,11 +561,6 @@ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.transform=`t
 document.addEventListener('mouseover',e=>cr.classList.toggle('h',!!e.target.closest('a,button,.pn,.ph,.chips span')));
 document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
 /* work carousel — placeholders until real projects are added */
-const W=[['Photography', 'Photobook: a photography portfolio', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/photobook/cover.webp) center /cover', '', 'case', 'Photography · 58 spreads · 2025–26'], ['Brand identity', 'BRCH. Brioche Sandos', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/brch/01.webp) center /cover', '', '', 'Brand identity · Packaging · Motion', 'work.html#brch'], ['Photography', 'Zendaya in VOGUE', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/vogue/04.webp) center 20% /cover', '', '', 'Photography · Editorial shoot', 'work.html#vogue'], ['Social', 'Travdor: Social Media', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/travdor/19.webp) center /cover', '', '', 'Social media · Posts, carousels and reels', 'work.html#travdor'], ['UI / UX', 'Portfolio Station', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/station/dome.webp) center /cover', '', '', 'UI / UX · 3D portfolio website', 'work.html#station'], ['Brand identity', 'Rad’s Food Corner', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/rads/collection.webp) center /cover', '', '', 'Brand identity · Mascot · Packaging', 'work.html#rads'], ['Photography', 'Label Bhavika Sharma', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/bhavika/07.webp) center 25% /cover', '', '', 'Photography · Designer lookbook', 'work.html#bhavika'], ['AI films', 'AI commercials', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/ai/gucci-poster.jpg) center /cover', '', '', 'AI films · Five product commercials', 'work.html#aicommercials'], ['Illustration', 'Sher-o-Shakkar', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/sher/cover-tall.webp) center /cover', '', '', 'Illustration · Publication · Phad painting', 'work.html#sher'], ['3D', 'Sula Vineyards: A Store Walkthrough', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/sula/05.webp) center /cover', '', '', 'Retail design · 3D store and walkthrough', 'work.html#sula'], ['Styling', 'Fanblade: Silk & Steel', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/fanblade/f03.webp) center 20% /cover', '', '', 'Styling · Photography · Illustration', 'work.html#fanblade'], ['Brand identity', 'Kani: A Piece of Kashmir', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/kani/14.webp) center /cover', '', '', 'Brand identity · Packaging · Motifs', 'work.html#kani'], ['Social', 'Layers: Social Media', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/layers/05.webp) center top /cover', '', '', 'Social media · Women’s Day 2026', 'work.html#layers'], ['Illustration', 'Lee Cooper: T-shirt Print', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/leecooper/03.webp) center 30% /cover', '', '', 'Illustration · Apparel graphic', 'work.html#leecooper'], ['UI / UX', 'NexGen Hub', 'linear-gradient(180deg,rgba(7,11,54,0) 45%,rgba(7,11,54,.9)),url(assets/nexgen/board-01.webp) center top /cover', '', '', 'UI / UX · Mobile app', 'work.html#nexgen']];
-const st=$('#stage');st.innerHTML=W.map((w,i)=>`<div class="ph" data-i="${i}" style="background:${w[2]}"><div class="bars">${W.map(()=>'<i></i>').join('')}</div><em>${w[3]}</em><small>${w[0]}</small></div>`).join('');
-let cur=0,tm;const ph=[...st.children];
-function show(n){cur=(n+W.length)%W.length;ph.forEach((p,i)=>{let o=i-cur;if(o>W.length/2)o-=W.length;if(o<-W.length/2)o+=W.length;const a=Math.abs(o);p.classList.toggle('act',!o);p.style.zIndex=10-a;p.style.opacity=a>2?0:1-a*.28;p.style.filter=o?'brightness(.55)':'none';p.style.transform=`translateX(${o*58}%) translateZ(${-a*120}px) rotateY(${-o*14}deg) scale(${1-a*.1})`;p.querySelectorAll('.bars i').forEach((b,j)=>{b.className=!o?'':'';if(!o)b.className=j<cur?'d':j===cur?'r':''})});$('#cnt').textContent=`${cur+1} / ${W.length}`;$('#wt').textContent=W[cur][1];$('#wm').textContent=W[cur][5]||W[cur][0]+' · Placeholder';$('#op').style.display=W[cur][4]||W[cur][6]?'inline-block':'none';$('#op').href=W[cur][6]||'#';clearTimeout(tm);tm=setTimeout(()=>show(cur+1),5000)}
-$('#nx').onclick=()=>show(cur+1);$('#pv').onclick=()=>show(cur-1);ph.forEach(p=>p.onclick=()=>{const i=+p.dataset.i;i===cur&&W[i][6]?location.href=W[i][6]:i===cur&&W[i][4]?openCase():show(i)});show(0);
 /* services accordion */
 const S=[['Brand Strategy &amp; Identity',8,'<strong>Building brands with a clear point of view.</strong> We develop the strategic and visual foundations that give businesses a recognisable identity and a consistent way to communicate.','linear-gradient(160deg,#1F5FFF -10%,#0D1560 45%,#070B36)',['Brand strategy','Positioning','Naming','Logo design','Visual identity','Brand guidelines','Rebranding','Packaging']],['Digital Experiences',7,'<strong>Designing digital interactions with purpose.</strong> We create intuitive, engaging digital experiences that balance visual quality, usability and business objectives.','linear-gradient(160deg,#0D1560,#070B36 70%)',['Website design','UI/UX design','E-commerce','Landing pages','Digital products','Interaction design','Prototyping']],['Graphic &amp; Visual Communication',7,'<strong>Making complex ideas easier to see and understand.</strong> We translate information, concepts and brand messages into considered visual communication across digital and physical platforms.','linear-gradient(160deg,#2B4DB8 -10%,#0D1560 45%,#070B36)',['Graphic design','Editorial design','Print collateral','Presentations','Illustrations','Infographics','Campaign design']],['Social Media &amp; Creative Marketing',6,'<strong>Creating communication that builds recognition and connection.</strong> We develop visual content and creative campaigns that help brands maintain a consistent presence and communicate effectively with their audiences.','linear-gradient(160deg,#5CB8FF -40%,#0D1560 40%,#070B36)',['Social media strategy','Content creation','Creative direction','Campaign design','Digital advertising','Marketing creatives']],['Film, Photography &amp; Motion',8,'<strong>Giving ideas a visual story.</strong> We bring products, people and brands to life through thoughtful art direction, photography, moving images and visual storytelling.','linear-gradient(160deg,#16226E,#070B36 70%)',['Art direction','Product photography','Commercial films','Video production','Video editing','Motion graphics','Storyboarding','AI-assisted visual production']]];
 $('#sv').innerHTML=S.map((s,i)=>`<div class="pn${i?'':' o'}"><div class="bgp" style="background:${s[3]}"></div><div class="pt"><span>0${i+1} — ${s[1]} services</span><u>+</u></div><h3>${s[0]}</h3><p>${s[2]}</p><ul class="ls">${s[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -567,12 +584,25 @@ new IntersectionObserver(es=>es.forEach(e=>{cancelAnimationFrame(raf);if(!e.isIn
 const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1800);set(1-Math.pow(1-k,4));if(k<1)raf=requestAnimationFrame(f)})(t0)}),{threshold:.6}).observe(s)})();
 (()=>{const stt=$('.stats');stt.querySelectorAll('b[data-n]').forEach(b=>{const v=b.dataset.n+(b.dataset.s||'');b.removeAttribute('data-n');b.setAttribute('aria-label',v);b.innerHTML=[...v].map((ch,i)=>/\d/.test(ch)?`<span class="dg"><span class="rl" style="--d:${10+ +ch};transition-delay:${i*160}ms">${'0123456789'.repeat(2).replace(/\d/g,'<i>$&</i>')}</span></span>`:`<span class="pl" style="transition-delay:${v.length*160+600}ms">${ch}</span>`).join('')});
 new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{threshold:.5}).observe(stt)})();
+
+/* project wall: three drifting rows of looping films and photo slideshows */
+(()=>{const T='assets/tiles/',V=(id,f,t,c,r)=>({v:T+f+'.mp4',id,t,c,r:r||'16/9'}),S=(id,dir,ims,t,c,r)=>({s:ims.map(x=>`assets/${dir}/${x}.webp`),id,t,c,r:r||'4/5'});
+const R=[[V('brch','brch','BRCH. Brioche Sandos','Brand identity'),S('lfw26','lfw26',['13','02','11','05','19','08','16'],'Lakmé Fashion Week ’26','Photography'),V('mogu','mogu','Mogu Mogu: Watermelon','AI film'),S('kani','kani',['14','01','05','09'],'Kani: A Piece of Kashmir','Brand identity','3/2'),V('station','station','Portfolio Station','UI / UX'),S('layers','layers',['05','02','06','09','01'],'Layers: Social Media','Social')],
+[V('fanblade','fanblade','Fanblade: Silk & Steel','Styling'),S('vogue','vogue',['04','08','06','10','01'],'Zendaya in VOGUE','Photography'),V('rads','rads','Rad’s Food Corner','Brand identity'),V('gucci','gucci','Gucci Bloom','AI film'),V('bhavika','bhavika','Label Bhavika Sharma','Photography','9/16'),V('sher','sher','Sher-o-Shakkar','Illustration','29/10'),S('leecooper','leecooper',['03','04','06','07'],'Lee Cooper: T-shirt Print','Illustration')],
+[V('sula','sula','Sula Vineyards','Retail design'),V('mitera','mitera','Mitéra Crafts','Brand identity'),V('travdor','travdor','Travdor: Social Media','Social','9/16'),V('tanishq','tanishq','Tanishq','AI film'),{s:['assets/photobook/cover.webp'],id:'book',t:'Photobook','c':'Photography',r:'2/1'},V('bluorng','bluorng','Bluorng','AI film'),V('flipbook','flipbook','Sher-o-Shakkar: the book','Publication')]];
+const tile=(o)=>`<a class="wt" href="${o.id==='book'?'#':'work.html#'+o.id}" data-id="${o.id}" style="aspect-ratio:${o.r}">${o.v?`<video src="${o.v}" muted loop playsinline preload="metadata"></video>`:o.s.map((u,k)=>`<img src="${u}" alt="" loading="lazy"${k?'':' class="on"'}>`).join('')}<span><b>${o.t}</b><small>${o.c}</small></span></a>`;
+const w=$('#wall');w.innerHTML=R.map((r,i)=>{const h=r.map(tile).join('');return`<div class="wrow" style="--d:${[70,85,78][i]}s"><div class="wtr${i%2?' rv2':''}">${h}<div class="wcl" aria-hidden="true">${h}</div></div></div>`}).join('');
+w.querySelectorAll('a[data-id="book"]').forEach(a=>a.onclick=e=>{e.preventDefault();openCase()});
+w.querySelectorAll('.wcl a').forEach(a=>a.tabIndex=-1);
+const vids=[...w.querySelectorAll('video')];new IntersectionObserver(es=>es.forEach(e=>vids.forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause())),{rootMargin:'100px'}).observe(w);
+const sl=[...w.querySelectorAll('.wt')].filter(t=>t.querySelectorAll('img').length>1);let n=0;
+setInterval(()=>{if(document.hidden)return;n++;sl.forEach((t,k)=>{if((n+k)%2)return;const im=[...t.querySelectorAll('img')],c=im.findIndex(x=>x.classList.contains('on'));im[c].classList.remove('on');im[(c+1)%im.length].classList.add('on')})},900);
+})();
 /* parallax: scroll depth layers + mouse depth in hero (uses CSS `translate`, so it never fights other transforms) */
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const hero=$('#hero'),ht=$('#ht'),hp=hero.querySelector('p'),hd=hero.querySelector('p.hd'),hb=hero.querySelector('.hb'),tp=$('#topo'),L=[];
 const add=(els,s)=>[...els].forEach((e,i)=>L.push([e,typeof s==='function'?s(i):s]));
 add(document.querySelectorAll('.pn .bgp'),-.12);
-add(ph,i=>i%2?.07:-.05);
 add(document.querySelectorAll('section h2'),.05);
 add(document.querySelectorAll('.st'),i=>[0,.06,0,.06][i%4]);
 let nx=0,ny=0,cx=0,cy=0;
