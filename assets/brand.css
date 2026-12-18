@@ -31,8 +31,13 @@ footer .logo{height:52px}
 .links .ddm a:after{display:none}
 .links .ddm a:hover{color:var(--ink);padding-left:28px}
 .links .dd:hover .ddm,.links .dd:focus-within .ddm{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
-#mm .mms{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-4px 0 10px}
-#mm .mms a{font:400 16px Inter,sans-serif;letter-spacing:0;color:var(--mut)}
+/* mobile menu: centred but scrollable on short screens; About's sub-links as an indented list; current page highlighted */
+body #mm{justify-content:flex-start;gap:8px;padding:84px 28px 32px;overflow-y:auto}
+body #mm:before,body #mm:after{content:"";flex:1 0 0}
+#mm .mms{display:flex;flex-direction:column;gap:0;margin:-2px 0 10px 3px;padding-left:16px;border-left:1px solid var(--line)}
+#mm .mms a{font:500 18px/1.2 Inter,sans-serif;letter-spacing:0;color:var(--mut);padding:7px 0}
+#mm a[aria-current=page]{color:var(--acc)}
+#mm a[aria-current=page]:after{content:"";display:inline-block;width:10px;height:10px;margin-left:12px;border-radius:50%;background:var(--acc);vertical-align:middle;transform:translateY(-2px)}
 
 /* ---------- lime: the sparing spark ---------- */
 mark.lime{white-space:nowrap;background:var(--lime);color:#070B36;padding:0 .22em;border-radius:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}

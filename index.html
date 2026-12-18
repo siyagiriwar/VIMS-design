@@ -329,7 +329,7 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 
 /* Zyno-style hero: powered-on light arc, wide wordmark, staged reveal */
-#hero{background:radial-gradient(70% 55% at 50% 42%,#04061f 0%,var(--bg) 70%)}
+#hero{position:relative;background:radial-gradient(70% 55% at 50% 42%,#04061f 0%,var(--bg) 70%)}
 #arc{position:absolute;left:50%;top:-74vh;width:min(92vw,1400px);height:124vh;translate:-50% 0;pointer-events:none;opacity:0;transform:scale(.94);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.8,.2,1)}
 #arc i{position:absolute;inset:0;border-radius:50%}
 #arc .a1{border:clamp(60px,9vw,150px) solid #3a2cff;filter:blur(clamp(40px,6vw,90px));opacity:.85}
@@ -353,6 +353,8 @@ body.hon #nav{opacity:1;transform:none}
 :root[data-theme="light"] #arc .a3{border-color:#1f5fff}
 :root[data-theme="light"] #ht .zl{text-shadow:none}
 @media(max-width:800px){#arc{width:128vw;top:-62vh;height:100vh}#hero h1{width:auto;font-size:clamp(52px,20vw,110px);margin-top:10vh}}
+/* mobile services cards: header is in flow here, so drop the desktop top padding; show every service in a compact 2-column list inside the same card size */
+@media(max-width:800px){#services .pn,#services .pn.o{flex:none}#services .pn{padding:20px 20px 22px}#services .pn .pt{margin-bottom:12px}#services .pn h3{font-size:clamp(22px,6.4vw,28px);margin-bottom:8px}#services .pn p{font-size:15px;line-height:1.5}#services .pn.o .ls{max-height:260px;grid-template-columns:1fr 1fr;column-gap:16px;margin-top:12px}#services .pn.o .ls li{font-size:14px;line-height:1.25;padding:9px 0}}
 @media(prefers-reduced-motion:reduce){#arc,#ht .zl,#hero>p,#hero .hb,#hero .hf,#nav,.ztag{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
 /* project wall */
@@ -380,7 +382,7 @@ body.hon #nav{opacity:1;transform:none}
 </style>
 <link rel="stylesheet" href="assets/glass.css?v=5">
 <link rel="stylesheet" href="assets/type.css?v=3">
-<link rel="stylesheet" href="assets/brand.css?v=3">
+<link rel="stylesheet" href="assets/brand.css?v=5">
 <script defer src="assets/glass.js?v=2"></script>
 </head>
 <body>
