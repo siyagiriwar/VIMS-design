@@ -94,3 +94,6 @@ nav:has(.back) .links a:hover{color:var(--acc)}
 .cg .cc{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
 .cg .cc a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:16px;font-size:clamp(15px,1.5vw,17px);box-shadow:none}
 .cg .cc a small{margin:0}
+/* floating WhatsApp button */
+.wa{background:#25D366!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important;text-decoration:none}
+.wa svg{width:56%;height:56%;display:block}
