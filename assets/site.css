@@ -301,3 +301,5 @@ footer>div:first-child,footer>div:last-child{grid-column:1/-1}
 .lbn[data-d=p]{left:18px}.lbn[data-d=n]{right:18px}
 @media(max-width:800px){.c1,.c2{grid-template-columns:1fr}.c2{gap:10px;margin:40px 0}.chap{margin-top:60px}.lbn{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+.em-br{display:none}
+@media(max-width:700px){.em-br{display:inline}}

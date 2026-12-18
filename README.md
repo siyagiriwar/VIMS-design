@@ -22,4 +22,4 @@ Works on any static host: GitHub Pages, Netlify, Cloudflare Pages, Vercel.
 ## To do before launch
 - Replace the placeholder work cards with real projects
 - Replace the placeholder client names
-- Set the real email (`hello@vimsdesign.com`) and WhatsApp link
+- Set the real WhatsApp link (the email is set: `vimsdesign26@gmail.com`)
