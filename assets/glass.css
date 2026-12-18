@@ -85,3 +85,12 @@ nav:has(.back) .links a:hover{color:var(--acc)}
 /* mobile fixes: stat lines no longer cut through the numbers, no custom cursor on touch, room for the WhatsApp button */
 @media(max-width:800px){.stat{padding:24px 0 30px}.stat b{line-height:.95;padding-bottom:6px}#about{padding-bottom:110px}}
 @media(hover:none),(pointer:coarse){#cd,#cr{display:none!important}}
+/* contact: single centered card */
+#reach .wrap{text-align:center}
+#reach h2{text-wrap:balance}
+#reach .sub{margin-left:auto;margin-right:auto}
+.cg{display:grid;grid-template-columns:1fr;gap:18px;width:100%;max-width:480px;margin:clamp(22px,3vw,34px) auto 0;padding:clamp(20px,3vw,30px);text-align:left;border:1px solid var(--gl-bd);border-radius:28px;background:var(--gl-bg);box-shadow:var(--gl-hi),var(--gl-sh);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
+.cg .cfm .btn{justify-self:stretch;width:100%;justify-content:space-between}
+.cg .cc{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.cg .cc a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:16px;font-size:clamp(15px,1.5vw,17px);box-shadow:none}
+.cg .cc a small{margin:0}
