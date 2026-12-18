@@ -181,3 +181,16 @@ footer .ft-nw{color:var(--acc);letter-spacing:.16em;text-transform:uppercase;fon
 /* about: founders section is now first on the page */
 #team{padding-top:clamp(110px,11vw,150px)}
 #team+#about{padding-top:clamp(30px,5vw,70px)}
+
+/* touch screens: no sticky hover (lime fill, scale, rotated arrow) after a tap; give a short clean pressed state instead */
+a,button{-webkit-tap-highlight-color:transparent}
+.btn,.tg,.ar button,.filters button,#cx,.lbn,.wa{touch-action:manipulation}
+@media(hover:none),(pointer:coarse){
+.btn:hover,.ar button:hover,.filters button:hover,#cx:hover,.lbn:hover,.wa:hover{scale:1}
+.btn:hover b{transform:none}
+.hb .btn.ghost:hover{background:var(--gl-bg);color:var(--ink)}
+.hb .btn.ghost:hover b{color:var(--lime)}
+:root[data-theme="light"] .hb .btn.ghost:hover{background:var(--gl-bg);border-color:#8CC21E}
+:root[data-theme="light"] .hb .btn.ghost:hover b{color:#6E9E14}
+.btn:active,.ar button:active,.filters button:active,#cx:active,.lbn:active,.wa:active{scale:.96;opacity:.85;transition-duration:.12s}
+}
