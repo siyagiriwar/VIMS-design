@@ -194,3 +194,34 @@ a,button{-webkit-tap-highlight-color:transparent}
 :root[data-theme="light"] .hb .btn.ghost:hover b{color:#6E9E14}
 .btn:active,.ar button:active,.filters button:active,#cx:active,.lbn:active,.wa:active{scale:.96;opacity:.85;transition-duration:.12s}
 }
+/* services panels: headings never collide with the label row */
+@media(min-width:801px){
+  /* the label row (01 - 8 services + circle) sits absolutely at the top: keep the content below it */
+  #services .pn{padding-top:76px!important;container-type:inline-size}
+  /* closed panels are narrow: slimmer side padding, label row aligned to it */
+  #services .pn:not(.o){padding-left:14px!important;padding-right:14px!important}
+  #services .pn:not(.o) .pt{left:14px!important;right:14px!important}
+  #services .pn{transition:flex .9s cubic-bezier(.7,0,.2,1),padding .6s}
+  #services .pn .pt{transition:left .6s,right .6s}
+  /* closed titles: size follows the panel width, so the longest word (Communication) always fits unbroken */
+  #services .pn:not(.o) h3{font-size:clamp(11px,1.35vw,17px)!important;overflow-wrap:break-word!important;hyphens:auto}
+  @supports(width:1cqw){#services .pn:not(.o) h3{font-size:clamp(9px,calc(100cqw / 7.9),21px)!important}}
+  /* the open list is never cut off, even when items wrap to two lines */
+  #services .pn.o .ls{max-height:460px!important}
+  /* tall enough for the longest open panel at this width; on tall screens the existing flex:1 still fills the viewport */
+  #services .sv{min-height:clamp(550px,calc(1215px - 61vw),760px)!important}
+}
+@media(min-width:801px) and (max-width:1100px){
+  /* narrow closed panels: a smaller label and circle so the label row fits */
+  #services .pn:not(.o) .pt{font-size:11px;letter-spacing:.1em;gap:8px}
+  #services .pn:not(.o) .pt u{width:34px;height:34px;flex:none}
+}
+@media(min-width:801px) and (max-width:1020px){
+  /* too narrow for the circle: the whole card stays clickable */
+  #services .pn:not(.o) .pt u{display:none}
+}
+@media(max-width:800px){
+  /* stacked layout: panels size to their content, so the open list is never cut off */
+  #services .pn{flex:none!important}
+  #services .pn.o .ls{max-height:640px!important;flex-shrink:0}
+}
