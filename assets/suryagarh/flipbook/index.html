@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Last Star of Suryagarh: read the storybook</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a1c4a;--gold:#f7cc5a;--deep:#1c2352}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#d98a78 url(table.jpg) center/cover;color:var(--ink);font:400 17px/1.4 Kalam,"Comic Sans MS",cursive;overflow:hidden;display:flex;flex-direction:column}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{flex:1;min-height:0;position:relative}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab;outline:none}
+#c:active{cursor:grabbing}
+#c:focus-visible{box-shadow:inset 0 0 0 3px var(--deep)}
+#bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 16px max(12px,env(safe-area-inset-bottom,0px))}
+button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--deep);color:#fff3da;display:grid;place-items:center;cursor:pointer}
+button:hover{background:#33418a}button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #fff3da;outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#mid{width:min(420px,46vw);text-align:center;font-weight:700}
+#mid output{display:block;line-height:1.2}
+input{width:100%;height:24px;margin:0;accent-color:var(--deep);cursor:pointer;display:block}
+@media(max-width:420px){#full{display:none}}
+</style></head><body>
+<h1 class="sr">The Last Star of Suryagarh</h1>
+<div id="stage"><canvas id="c" tabindex="0" role="img" aria-label="Open picture book. Use the left and right arrow keys to turn pages."></canvas></div>
+<p class="sr" id="say" aria-live="polite"></p>
+<div id="bar">
+<button id="snd" aria-label="Page sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/></svg></button>
+<button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="mid"><output id="lab">Cover</output><input id="seek" type="range" min="0" max="17" value="0" aria-label="Go to page"></div>
+<button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<script>
+{
+// 34 page faces: 0 = front cover, then left/right halves of 16 spreads, 33 = back cover.
+// Leaf k has face 2k on its front and 2k+1 on its back. pos = how many leaves are turned.
+const TEXT=[
+"The Last Star of Suryagarh, a story about one good thing. Front cover.",
+"Patterned endpapers.",
+"Title page. For everyone who said sorry first. A tale in the manner of an Indian folktale. Dupatta: a long scarf. Diya: a little clay lamp. Baoli: a stepwell. Jhilmil: twinkling. Tara: star.",
+"At the edge of the desert, where the sand goes to bed in gold, stood the kingdom of Suryagarh. Its walls were pink as rose sherbet. Its mangoes were so sweet that the ants wrote them thank-you letters. And its king wore a turban so enormous that a family of sparrows had moved in, and never once paid rent.",
+"But the greatest treasure of Suryagarh was not in the palace. It was at the bottom of the old stepwell, one hundred and one steps down, where the water is cool and your voice comes back to you. A star lived there. A real one. Her name was Jhilmil. She made the river run and the wheat grow tall. The steps were worn as smooth as spoons. Nobody remembered why.",
+"Then one evening, between the last temple bell and the first cricket, Jhilmil went out. Phuss! Like a diya in the wind. The river shrank to a ribbon. The mangoes forgot how to be sweet. The camels sighed. Even the echo in the stepwell packed its suitcase and left.",
+"“FIND MY STAR!” roared the king, so loudly that the sparrows fell out of his turban. “I will give an elephant’s weight in gold!” Bhim Singh searched the highest mountain. He found a cold. Roop Singh searched the deepest lake. He met a fish who had lost something too. Zor Singh climbed the tallest ladder with a butterfly net. We think he is still up there.",
+"That night, an owl landed on Tara’s roof. (He’d aimed for the tree.) Tara was eight. She owned one yellow dupatta and about a hundred questions. “Listen carefully, child,” said the owl, Ghugghu-ji. “I am very old and very wise, and I know a very important secret. The star was not stolen. The star was . . .” Tara held her breath.",
+"The owl had left her a little copper compass, warm as a roti. It did not care about north. Tik-tik . . . tun! Round went the needle, and pointed into the old banyan forest, where the trees have beards. “To the star!” said Tara, and off she ran.",
+"Tik-tik . . . tun! It pointed to a potter whose cart was stuck in the mud. “You are not a star,” said Tara. But she pushed. Heave! Tik-tik . . . tun! It pointed to a baby goat stuck up a tree. “You are definitely not a star.” But she climbed. Tik-tik . . . tun! It pointed to a grandmother, too tired to carry her water. “This compass is broken,” sighed Tara. But she carried both pots. On her head. Each time, something small and golden settled on her dupatta. Tara did not notice. Did you?",
+"In the very middle of the forest, where even the paths get lost, stood a temple wearing a shawl of roots. And in front of it stood a peacock, admiring himself in a puddle. “You are late,” said Mayur Maharaj. “By about a hundred years. I have a hundred eyes in my tail, child, and every one of them remembers. Come. See what Suryagarh forgot.”",
+"There, on the oldest wall, was the stepwell. And it was full of people! Every evening, long ago, they had come down the steps, and each one had told the star one good thing. “I shared my mango.” “I said sorry first.” “Somebody waited for me.” That is what stars eat for supper. “. . . FORGOTTEN!” shouted Ghugghu-ji, waking up. “The star was forgotten! What did I miss?”",
+"“Jhilmil wasn’t stolen,” said Tara. “She was hungry!” On her dupatta sat three sparks: one for the potter, one for the goat, one for the grandmother. Three sparks are not a star. But they are a start. So Tara told the children. The children told the grandmothers. The grandmothers told everybody, twice. They swept. They planted. And the king unwound his enormous turban, which made a very good rope for buckets. The sparrows supervised.",
+"When the lamps were lit, everybody came down the hundred and one steps, and told the water one good thing. “He fixed my kite.” “She saved me a seat.” “My turban is finally useful,” said the king. And from every good thing rose a spark. Ten! A hundred! A thousand! They swirled, they whirled, and . . .",
+"“An elephant’s weight in gold!” said the king. “It is yours.” “Thank you,” said Tara, “but gold can’t tell a story or grow a mango. I would like a library, a garden and a school for every child.” “Is that one wish or three?” asked the king. “One good thing,” said Tara.",
+"So if you ever go to Suryagarh, walk down the hundred and one steps, and tell Jhilmil one good thing that happened today. She’ll be hungry. And if Suryagarh is too far, never mind. Any star will do. As for Ghugghu-ji, he knows exactly what stars dream about. He will tell you now. Stars dream about . . . khrrrrrr.",
+"My one good thing. One star for every evening this week. Write or draw one good thing in each.",
+"Back cover. Who switched off the star? When the magic star at the bottom of Suryagarh’s stepwell goes phuss!, the king offers an elephant’s weight in gold to get it back. Tara has only a yellow dupatta, a hundred questions, an owl who falls asleep in the middle of important sentences, and a compass that points to everything except the star. Or does it?"
+];
+const N=17, RATIO=1088/1224, $=i=>document.getElementById(i), c=$('c'), g=c.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const img=[]; let pos=0, side=1, cam=1, single=false, W=0,Hh=0,pw=0,ph=0,cy=0, anim=null, drag=null, sound=true, ac=null, raf=0;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+
+function load(i){ if(i<0||i>33||img[i])return; const m=new Image(); m.onload=()=>{m.ok=true;draw()}; m.src=`p/${String(i).padStart(2,'0')}.jpg`; img[i]=m; }
+function near(){ const k=Math.round(pos)*2; for(let d=-3;d<=6;d++)load(k+d); }
+
+function size(){
+  const r=$('stage').getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;g.setTransform(d,0,0,d,0,0);
+  single=W/Hh<1.15;
+  const mw=single?W*.92:W*.465, mh=Hh*(single?.94:.86);
+  pw=Math.min(mw,mh*RATIO);ph=pw/RATIO;cy=Hh/2+(single?0:ph*.015);
+  if(!single)cam=0; else cam=side; draw();
+}
+// x of the spine: a closed book sits centred, an open one is centred on its spine
+function spine(){
+  if(single)return W/2-cam*pw/2;
+  return W/2-pw/2*(1-ease(clamp(pos,0,1)))+pw/2*ease(clamp(pos-16,0,1));
+}
+function face(i,x,y,w,h){ if(img[i]?.ok)g.drawImage(img[i],x,y,w,h); else{g.fillStyle=i==0||i==33?'#28306a':'#fbf3e2';g.fillRect(x,y,w,h);} }
+function grad(x0,x1,stops){const q=g.createLinearGradient(x0,0,x1,0);for(const[a,b]of stops)q.addColorStop(a,b);return q;}
+
+function flat(i,sx,right){ // a page lying flat, with paper shading near the fold
+  const cover=i==0||i==33, x=right?sx:sx-pw, y=cy-ph/2;
+  face(i,x,y,pw,ph);
+  const o=right?sx:sx-pw, e=right?sx+pw:sx, f=(a,b)=>right?[a,b]:[1-a,b];
+  g.fillStyle=cover?grad(o,e,[f(0,'rgba(0,0,0,.35)'),f(.025,'rgba(255,255,255,.16)'),f(.045,'rgba(0,0,0,.28)'),f(.07,'rgba(0,0,0,0)')].sort((a,b)=>a[0]-b[0]))
+    :grad(o,e,[f(0,'rgba(30,12,40,.5)'),f(.05,'rgba(30,12,40,.2)'),f(.16,'rgba(30,12,40,.03)'),f(.3,'rgba(255,255,255,.07)'),f(1,'rgba(30,12,40,.05)')].sort((a,b)=>a[0]-b[0]));
+  g.fillRect(x,y,pw,ph);
+}
+function boards(sx,l,r){ // hard cover edge, page block and shadow on the table
+  const o=pw*.014,y=cy-ph/2,t=pw*.03, x0=sx-(l?pw+o:o*.4), x1=sx+(r?pw+o:o*.4);
+  g.save();g.shadowColor='rgba(70,20,40,.55)';g.shadowBlur=pw*.09;g.shadowOffsetX=pw*.02;g.shadowOffsetY=pw*.05;g.fillStyle='#1c2352';
+  g.beginPath();g.roundRect(x0,y-o,x1-x0,ph+2*o,pw*.008);g.fill();g.restore();
+  const p=clamp(pos/N,0,1), edge=(w,right)=>{const n=Math.max(1,Math.round(w/1.6));for(let i=n;i>0;i--){const d=w*i/n;g.fillStyle=i%2?'#f1e4c6':'#d9c6a2';g.fillRect(right?sx:sx-pw-d*.35,y+d*.3,pw+d*.35,ph-d*.2)}};
+  if(l&&pos>1)edge(t*.45*p,false); if(r&&pos<16)edge(t*.45*(1-p),true);
+}
+function leaf(k,t,sx){ // a leaf in the air, bent like paper and drawn as thin strips
+  const hard=k==0||k==16, n=hard?24:56, ds=pw/n, y=cy-ph/2, D=pw*4.2, S=[];
+  let x=0,z=0;
+  for(let i=0;i<n;i++){
+    const u=(i+.5)/n, a=Math.PI*(hard?t:clamp(ease2(clamp(t*1.42-.42*u*(1-.35*t),0,1)),0,1));
+    const nx=x+Math.cos(a)*ds, nz=z+Math.sin(a)*ds; S.push([x,z,nx,nz,a,i]); x=nx; z=nz;
+  }
+  // shadow it throws on both sides
+  const q=Math.sin(Math.PI*t), tip=clamp(x,-pw,pw);
+  g.save();g.beginPath();g.rect(sx-(k>0?pw:0),y,(k>0?pw:0)+(k<16?pw:0),ph);g.clip();
+  const s0=sx,s1=sx+tip+Math.sign(tip||1)*pw*.28*q; g.fillStyle=grad(Math.min(s0,s1),Math.max(s0,s1)+.01,tip>=0?[[0,`rgba(30,10,40,${.42*q})`],[.7,`rgba(30,10,40,${.22*q})`],[1,'rgba(30,10,40,0)']]:[[0,'rgba(30,10,40,0)'],[.3,`rgba(30,10,40,${.22*q})`],[1,`rgba(30,10,40,${.42*q})`]]);
+  g.fillRect(Math.min(s0,s1),y,Math.abs(s1-s0),ph);g.restore();
+  S.sort((a,b)=>(a[1]+a[3])-(b[1]+b[3]));
+  for(const[a0,z0,a1,z1,a,i]of S){
+    const f0=D/(D-z0),f1=D/(D-z1),px0=sx+a0*f0,px1=sx+a1*f1, front=px1>px0, f=(f0+f1)/2, w=Math.abs(px1-px0); if(w<.05)continue;
+    const id=2*k+(front?0:1), m=img[id], X=Math.min(px0,px1), hh=ph*f, Y=cy-hh/2, W2=w+.7, u=front?i/n:1-(i+1)/n;
+    if(m?.ok)g.drawImage(m,u*m.width,0,m.width/n,m.height,X,Y,W2,hh); else{g.fillStyle=id==0||id==33?'#28306a':'#fbf3e2';g.fillRect(X,Y,W2,hh);}
+    const l=Math.cos(a), sh=front?.30*(1-l):.36*(1+l); g.fillStyle=`rgba(30,12,40,${sh})`; g.fillRect(X,Y,W2,hh);
+    const near=Math.max(0,1-(i/n)/.14); if(near&&!hard){g.fillStyle=`rgba(30,12,40,${.34*near*near})`;g.fillRect(X,Y,W2,hh)}
+    const gl=Math.exp(-(((a-(front?.75:2.5))/.38)**2))*.13; if(gl>.01){g.fillStyle=`rgba(255,250,235,${gl})`;g.fillRect(X,Y,W2,hh)}
+  }
+}
+const ease2=x=>x*x*(3-2*x);
+function draw(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(paint); }
+function paint(){
+  g.clearRect(0,0,W,Hh); const k=Math.min(16,Math.floor(pos+1e-6)), t=clamp(pos-k,0,1), sx=spine(), done=pos>=N-1e-6, moving=t>1e-4&&!done;
+  const L=done?33:2*k-1, R=done?-1:2*k+(moving?2:0), hasL=L>0, hasR=!done&&R<=32;
+  boards(sx,hasL,hasR&&(k>0||moving||true)&&!done);
+  if(hasL)flat(L,sx,false); if(hasR)flat(R,sx,true);
+  if(moving)leaf(k,t,sx);
+}
+function label(){
+  const k=Math.round(pos); $('seek').value=k; let s;
+  if(k==0)s='Front cover'; else if(k==17)s='Back cover'; else if(k==1)s='Endpapers'; else if(k==2)s='Title page'; else if(k==16)s='My one good thing'; else if(k==15)s='The end, almost';
+  else{const p=2*(k-2)-1; s=single?`Page ${side<0?p:p+1} of 24`:`Pages ${p} and ${p+1} of 24`;}
+  $('lab').textContent=s; $('seek').setAttribute('aria-valuetext',s); $('say').textContent=TEXT[k];
+  $('prev').disabled=k==0; $('next').disabled=k==17; near();
+}
+function rustle(v=1){
+  if(!sound)return; try{ ac??=new AudioContext(); const n=ac.sampleRate*.42|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0); let p=0;
+    for(let i=0;i<n;i++){const u=i/n; p=.6*p+.4*(Math.random()*2-1); d[i]=p*Math.sin(Math.PI*u)**1.5*(.55+.45*Math.sin(u*46+Math.sin(u*17)*3))}
+    const s=ac.createBufferSource(),f=ac.createBiquadFilter(),q=ac.createGain(); s.buffer=b;f.type='bandpass';f.frequency.value=2600;f.Q.value=.5;q.gain.value=.32*v;s.connect(f).connect(q).connect(ac.destination);s.start(); }catch{}
+}
+// animate page position and, on narrow screens, which half we look at
+function go(to,toSide=side,ms=950){
+  const p0=pos,c0=cam,c1=single?toSide:0; side=toSide; cancelAnimationFrame(anim); const need=Math.abs(to-p0);
+  if(calm||(!need&&c0==c1)){pos=to;cam=c1;label();draw();return;}
+  const T=need?ms*clamp(.35+.65*need,.35,1):420, s=performance.now(); 
+  const f=n=>{const u=clamp((n-s)/T,0,1),e=need<1&&drag===null&&need>0?1-(1-u)**3:ease2(u); pos=p0+(to-p0)*e; cam=c0+(c1-c0)*ease2(u); paint(); if(u<1)anim=requestAnimationFrame(f);else{pos=to;cam=c1;paint();label()}};
+  anim=requestAnimationFrame(f);
+}
+function step(d){
+  const k=Math.round(pos);
+  if(single&&k>0&&k<17&&side!=d){go(k,d);return;}
+  const to=clamp(k+d,0,17); if(to==k)return; const s=to==0?1:to==17?-1:-d; [-1,0,1,2,3].forEach(i=>load(2*to+i)); rustle(); go(to,s);
+}
+$('next').onclick=()=>step(1); $('prev').onclick=()=>step(-1);
+$('seek').oninput=e=>{cancelAnimationFrame(anim); pos=+e.target.value; side=pos==17?-1:pos==0?1:-1; cam=single?side:0; label(); draw();};
+addEventListener('keydown',e=>{ if(e.target.id=='seek')return; if(e.key=='ArrowRight'||e.key=='PageDown'){e.preventDefault();step(1)} else if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();step(-1)} else if(e.key=='Home')go(0,1) ; else if(e.key=='End')go(17,-1); });
+c.addEventListener('pointerdown',e=>{ if(e.button)return; const r=c.getBoundingClientRect(); cancelAnimationFrame(anim); pos=Math.round(pos); if(single)cam=side; const x=e.clientX-r.left, d=single?0:(pos==0?1:pos==17?-1:x>spine()?1:-1); drag={x,d,base:pos,moved:0,s:spine(),t0:performance.now(),lx:x,v:0}; near(); c.setPointerCapture(e.pointerId); });
+c.addEventListener('pointermove',e=>{ if(!drag)return; const x=e.clientX-c.getBoundingClientRect().left, dx=x-drag.x; drag.v=.6*drag.v+.4*(x-drag.lx); drag.lx=x; drag.moved=Math.max(drag.moved,Math.abs(dx)); if(drag.moved<6||single)return;
+  const u=clamp(-dx*drag.d/(pw*1.75),0,1); if((drag.d>0&&drag.base==17)||(drag.d<0&&drag.base==0))return; pos=drag.base+drag.d*Math.min(u,.999); draw(); });
+function up(e){ if(!drag)return; const q=drag; drag=null; const dx=q.lx-q.x;
+  if(single){ if(q.moved<8)step(q.x>W/2?1:-1); else if(Math.abs(dx)>30)step(dx<0?1:-1); return; }
+  if(e.type=='pointercancel'){go(q.base);return;}
+  if(q.moved<6){step(q.d);return;}
+  const u=Math.abs(pos-q.base), turn=u>.42||(u>.03&&-q.v*q.d>3); if(turn)rustle(.8); go(turn?q.base+q.d:q.base,side,700); }
+c.addEventListener('pointerup',up); c.addEventListener('pointercancel',up);
+$('snd').onclick=e=>{sound=!sound; e.currentTarget.setAttribute('aria-pressed',sound); $('wave').setAttribute('d',sound?'M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12':'M16.500 9.500l5 5M21.500 9.500l-5 5'); if(sound)rustle();};
+$('full').onclick=()=>{ (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{}); };
+const ro=new ResizeObserver(size); ro.observe($('stage'));
+size(); label();
+// fetch the rest quietly once the first pages are in, then lift the cover a little as an invitation
+addEventListener('load',()=>{ for(let i=0;i<34;i++)load(i);
+  if(!calm&&!single){const s=performance.now()+500; const f=n=>{ if(drag||pos>.13||(+$('seek').value))return; const u=clamp((n-s)/1500,0,1); pos=.085*Math.sin(Math.PI*u); paint(); if(u<1)anim=requestAnimationFrame(f); else{pos=0;paint()} }; anim=requestAnimationFrame(f);} });
+}
+</script></body></html>
